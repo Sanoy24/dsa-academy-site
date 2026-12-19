@@ -1,0 +1,64 @@
+// Entry: theme → shell → router → view (prologue, dashboard, chapter or "being written").
+import { el } from './core/dom.js';
+import { initTheme } from './layout/theme.js';
+import { createShell } from './layout/shell.js';
+import { onRoute } from './core/router.js';
+import { loadChapter } from './core/loader.js';
+import { renderPage, renderStub, renderLoading, renderLoadError } from './views/reader.js';
+import { renderChapter } from './views/chapter.js';
+import { renderDashboard } from './views/dashboard.js';
+import { runEnvChecks } from './core/env-check.js';
+import { chapterById } from './data/curriculum.js';
+import prologue from './content/prologue.js';
+
+window.__dsaBooted = true;
+
+const diagnostics = el('ul', { class: 'checks' });
+const addCheckRow = (name) => {
+  const dot = el('span', { class: 'dot wait' });
+  const detail = el('span', { class: 'detail' }, 'checking…');
+  diagnostics.append(el('li', {}, dot, el('span', {}, name, detail)));
+  return (status, msg) => { dot.className = `dot ${status}`; detail.textContent = msg; };
+};
+
+const shell = createShell({ themeButton: initTheme(), diagnostics });
+document.getElementById('app').replaceChildren(shell.node);
+
+let teardown = null;
+let token = 0;   // ignores a slow chapter load that finishes after the reader moved on
+
+function show(node, { id, crumbText }, destroy) {
+  teardown?.();
+  teardown = destroy ?? null;
+  shell.main.replaceChildren(node);
+  shell.setPage({ id, crumbText });
+  window.scrollTo(0, 0);
+}
+
+async function openChapter(id) {
+  const meta = chapterById.get(id);
+  const mine = ++token;
+  if (!meta.content) return show(renderStub(id), { id, crumbText: meta.title });
+  show(renderLoading(id), { id, crumbText: meta.title });
+  try {
+    const { chapter, problems } = await loadChapter(id);
+    if (mine !== token) return;
+    if (problems.length) console.warn(`Chapter ${id}:`, problems);
+    const view = renderChapter(meta, chapter, problems);
+    show(view.node, { id, crumbText: meta.title }, view.destroy);
+  } catch (e) {
+    console.error(e);
+    if (mine === token) show(renderLoadError(id, e, () => openChapter(id)), { id, crumbText: meta.title });
+  }
+}
+
+onRoute(({ view, id }) => {
+  if (view === 'chapter') return openChapter(id);
+  token++;
+  if (view === 'dashboard') {
+    const d = renderDashboard();
+    return show(d.node, { id: 'dashboard', crumbText: 'Your progress' }, d.destroy);
+  }
+  show(renderPage(prologue), { id: 'prologue', crumbText: prologue.title });
+});
+runEnvChecks(addCheckRow);

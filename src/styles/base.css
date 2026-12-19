@@ -1,0 +1,53 @@
+/* Base: element defaults and shared primitives (buttons, badges, code, focus). */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--text)/1.7 var(--font-read);
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "onum";
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-read); color: var(--ink); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent-soft); }
+button { font: inherit; color: inherit; }
+
+.label { font: 600 11px/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Code shows the exact characters a student types: no ligatures (<= must not become ≤). */
+code, pre, kbd, .mono, input.mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+  font: 500 var(--text-sm)/1 var(--font-ui); border-radius: var(--radius-2); border: 1px solid var(--line); background: var(--raised); color: var(--ink);
+  cursor: pointer; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); border-color: transparent; }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--muted); }
+.btn-quiet:hover { color: var(--ink); background: var(--surface); border-color: transparent; }
+.btn-icon { width: 38px; min-height: 38px; padding: 0; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+kbd { font: 500 11px/1 var(--font-mono); padding: 3px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; color: var(--muted); }
+
+.badge { display: inline-flex; align-items: center; font: 600 10px/1 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
+.badge.essential { color: var(--essential); background: var(--essential-soft); }
+.badge.advanced { color: var(--advanced); background: var(--advanced-soft); }
+.badge.assessment { color: var(--accent); background: var(--accent-soft); }
+
+.code { background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius-2); font: 400 13.5px/1.75 var(--font-mono); padding: var(--space-4) 0; overflow-x: auto; margin: 0; }
+.code .ln { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: var(--space-4); padding: 0 var(--space-5) 0 var(--space-3); white-space: pre; transition: background var(--dur) var(--ease); }
+.code .ln > span:first-child { color: var(--code-muted); text-align: right; user-select: none; }
+.code .ln.on { background: var(--code-line); box-shadow: inset 3px 0 0 var(--mark); }
+.code .k { color: var(--code-key); } .code .s { color: var(--code-str); } .code .n { color: var(--code-num); } .code .c { color: var(--code-muted); font-style: italic; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}

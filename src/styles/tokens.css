@@ -1,0 +1,95 @@
+/* Design tokens: the single source of color, type, spacing and motion.
+   Direction: an explorable textbook. White paper, a refined reading serif, one blue for
+   anything you can act on, a warm amber for "look here". Restraint over decoration.
+   Components never use literal colors. */
+:root {
+  --bg: #fdfdfc;
+  --surface: #f5f5f2;
+  --surface-2: #ececE8;
+  --raised: #ffffff;
+  --ink: #1a1a1f;
+  --ink-2: #3b3b44;
+  --muted: #6c6c78;
+  --line: #e4e4e0;
+  --accent: #2456d3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eefc;
+  --mark: #f2b134;
+  --mark-soft: #fdf1d6;
+  --mark-ink: #1a1a1f;
+  --good: #1d7a4e;
+  --good-soft: #e1f3e9;
+  --bad: #c03d2b;
+  --bad-soft: #fbe7e3;
+  --essential: #1d7a4e;
+  --essential-soft: #e1f3e9;
+  --advanced: #8d5a0c;
+  --advanced-soft: #f7ecd6;
+  --code-bg: #16161b;
+  --code-ink: #e4e4ea;
+  --code-muted: #7a7a88;
+  --code-key: #9db8ff;
+  --code-str: #f4c879;
+  --code-num: #84dcb4;
+  --code-line: rgba(242, 177, 52, .13);
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 10px 30px rgba(20, 20, 30, .08);
+  --scrim: rgba(20, 20, 28, .32);
+
+  --font-read: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text: 1.1875rem;        /* 19px reading size */
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --h1: clamp(2.3rem, 5.2vw, 3.3rem);
+  --h2: 1.75rem;
+  --h3: 1.3rem;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px;
+  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px;
+  --column: 680px;
+  --wide: 880px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 240ms;
+  --dur-fast: 140ms;
+
+  /* Type scale. Reading (serif): --text 19px body, --h1/--h2/--h3 headings, --lede for deks.
+     UI (sans): --ui-2xs 11px labels · --ui-xs 13px meta · --ui-sm 15px controls · --ui-md 17px · --ui-lg 22px.
+     Numerals: --num-lg for dashboard figures (tabular). Nothing in the app uses a size outside this list. */
+  --lede: 1.32rem;
+  --ui-2xs: 11px;
+  --ui-xs: 0.8125rem;
+  --ui-sm: 0.9375rem;
+  --ui-md: 1.0625rem;
+  --ui-lg: 1.375rem;
+  --num-lg: 2.25rem;
+  --lh-tight: 1.2;
+  --lh-ui: 1.45;
+
+  --radius-pill: 999px;
+  --toc: 200px;
+  --z-bar: 30; --z-drawer: 50; --z-toast: 60;
+  --focus-ring: 0 0 0 3px var(--accent-soft);
+  /* Status of a chapter: not started → in progress (accent) → mastered (good). */
+  --status-none: var(--line);
+  --status-progress: var(--accent);
+  --status-done: var(--good);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141417; --surface: #1c1c21; --surface-2: #25252b; --raised: #1f1f25; --ink: #ececf0; --ink-2: #c9c9d1; --muted: #9a9aa6;
+    --line: #2d2d34; --accent: #8db0ff; --accent-ink: #141417; --accent-soft: #1e2944; --mark: #f5c35a; --mark-soft: #3a2f16; --mark-ink: #141417;
+    --good: #6fd3a0; --good-soft: #15302a; --bad: #ff8d7a; --bad-soft: #3a1c17; --essential: #6fd3a0; --essential-soft: #15302a;
+    --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141417; --surface: #1c1c21; --surface-2: #25252b; --raised: #1f1f25; --ink: #ececf0; --ink-2: #c9c9d1; --muted: #9a9aa6;
+  --line: #2d2d34; --accent: #8db0ff; --accent-ink: #141417; --accent-soft: #1e2944; --mark: #f5c35a; --mark-soft: #3a2f16; --mark-ink: #141417;
+  --good: #6fd3a0; --good-soft: #15302a; --bad: #ff8d7a; --bad-soft: #3a1c17; --essential: #6fd3a0; --essential-soft: #15302a;
+  --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
+  color-scheme: dark;
+}

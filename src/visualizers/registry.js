@@ -1,0 +1,22 @@
+// Visualizer registry: chapters embed interactive pieces by id ({ t: 'viz', id, state }).
+// Each module exports mount(state) → HTMLElement. Algorithm logic lives in step generators
+// (e.g. binary-search.js steps()); mount functions only render and handle input.
+import { el } from '../core/dom.js';
+import { mount as findGame } from './find-game.js';
+import { mount as halvingScale } from './halving-scale.js';
+import { mount as bsStepper } from './bs-stepper.js';
+import { mount as growthPlot } from './growth-plot.js';
+
+const REGISTRY = {
+  'find-game': findGame,
+  'halving-scale': halvingScale,
+  'bs-stepper': bsStepper,
+  'growth-plot': growthPlot,
+};
+
+export function mountViz(id, state) {
+  const fn = REGISTRY[id];
+  if (!fn) return el('div', { class: 'viz-missing' }, `Interactive "${id}" is coming in a later stage.`);
+  try { return fn(state); }
+  catch (e) { console.error(e); return el('div', { class: 'viz-missing' }, `Interactive "${id}" failed to load.`); }
+}
