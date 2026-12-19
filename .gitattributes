@@ -1,0 +1,4 @@
+# Built output: store and check out with LF everywhere.
+* text=auto eol=lf
+*.png binary
+*.wasm binary
