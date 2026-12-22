@@ -81,11 +81,11 @@ export const CHAPTERS = [
   c('data-structures', 'avl-trees', 'Balanced Trees and AVL Rotations', 'Why height matters and how rotations restore balance.', A, ['binary-search-trees', 'analyzing-recursion'], { content: 'complete' }),
   c('data-structures', 'red-black-trees', 'Red-Black Trees', 'The balancing scheme behind most library ordered maps.', A, ['avl-trees'], { content: 'complete' }),
   c('data-structures', 'heaps', 'Heaps and Priority Queues', 'The heap property, sift up/down and O(n) heapify.', E, ['trees', 'arrays'], { viz: ['heap'], content: 'complete' }),
-  c('data-structures', 'tries', 'Tries', 'Prefix trees for words, autocomplete and prefix queries.', E, ['trees', 'hash-tables', 'strings']),
+  c('data-structures', 'tries', 'Tries', 'Prefix trees for words, autocomplete and prefix queries.', E, ['trees', 'hash-tables', 'strings'], { content: 'complete' }),
 
   // ── III Core Algorithms & Patterns
-  c('algorithms', 'binary-search', 'Linear and Binary Search', 'Halving the search space, with invariants that prevent off-by-one bugs.', E, ['arrays', 'correctness-and-invariants'], { viz: ['binary-search'] }),
-  c('algorithms', 'sorting-fundamentals', 'Sorting Fundamentals', 'Stability, in-place sorting, the Ω(n log n) bound and Python sorting.', E, ['arrays', 'asymptotic-notation'], { viz: ['sorting'] }),
+  c('algorithms', 'binary-search', 'Linear and Binary Search', 'Halving the search space, with invariants that prevent off-by-one bugs.', E, ['arrays', 'correctness-and-invariants'], { viz: ['binary-search'], content: 'complete' }),
+  c('algorithms', 'sorting-fundamentals', 'Sorting Fundamentals', 'Stability, in-place sorting, the Ω(n log n) bound and Python sorting.', E, ['arrays', 'asymptotic-notation'], { viz: ['sorting'], content: 'complete' }),
   c('algorithms', 'elementary-sorts', 'Bubble, Selection and Insertion Sort', 'Three quadratic sorts and when insertion sort still wins.', E, ['sorting-fundamentals', 'correctness-and-invariants'], { viz: ['sorting'] }),
   c('algorithms', 'divide-and-conquer', 'Divide and Conquer', 'Split, solve, combine, and how to analyze it.', E, ['recursion', 'analyzing-recursion']),
   c('algorithms', 'merge-sort', 'Merge Sort', 'Guaranteed O(n log n), stable, and the merge step.', E, ['divide-and-conquer', 'elementary-sorts'], { viz: ['sorting'] }),
