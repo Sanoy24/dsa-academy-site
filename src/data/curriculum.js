@@ -78,9 +78,9 @@ export const CHAPTERS = [
   c('data-structures', 'trees', 'Trees and Binary Trees', 'Terminology, shapes, heights and representations.', E, ['recursion', 'linked-lists'], { content: 'complete' }),
   c('data-structures', 'tree-traversals', 'Tree Traversals', 'Preorder, inorder, postorder and level order: recursive and iterative.', E, ['trees', 'stacks', 'queues-and-deques'], { viz: ['bst'], content: 'complete' }),
   c('data-structures', 'binary-search-trees', 'Binary Search Trees', 'The ordering invariant and search, insert and delete.', E, ['tree-traversals'], { viz: ['bst'], content: 'complete' }),
-  c('data-structures', 'avl-trees', 'Balanced Trees and AVL Rotations', 'Why height matters and how rotations restore balance.', A, ['binary-search-trees', 'analyzing-recursion']),
-  c('data-structures', 'red-black-trees', 'Red-Black Trees', 'The balancing scheme behind most library ordered maps.', A, ['avl-trees']),
-  c('data-structures', 'heaps', 'Heaps and Priority Queues', 'The heap property, sift up/down and O(n) heapify.', E, ['trees', 'arrays'], { viz: ['heap'] }),
+  c('data-structures', 'avl-trees', 'Balanced Trees and AVL Rotations', 'Why height matters and how rotations restore balance.', A, ['binary-search-trees', 'analyzing-recursion'], { content: 'complete' }),
+  c('data-structures', 'red-black-trees', 'Red-Black Trees', 'The balancing scheme behind most library ordered maps.', A, ['avl-trees'], { content: 'complete' }),
+  c('data-structures', 'heaps', 'Heaps and Priority Queues', 'The heap property, sift up/down and O(n) heapify.', E, ['trees', 'arrays'], { viz: ['heap'], content: 'complete' }),
   c('data-structures', 'tries', 'Tries', 'Prefix trees for words, autocomplete and prefix queries.', E, ['trees', 'hash-tables', 'strings']),
 
   // ── III Core Algorithms & Patterns

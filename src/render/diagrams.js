@@ -77,6 +77,9 @@ function gridDiagram(d) {
 function treeDiagram(d) {
   const byId = new Map(d.nodes.map((n) => [n.id, n]));
   const hl = new Set(d.highlight ?? []);
+  // Red-black colouring: with `red` given, listed nodes are red and every other node is drawn black.
+  const red = d.red ? new Set(d.red) : null;
+  const tone = (id) => (red ? (red.has(id) ? ' is-red' : ' is-black') : '');
   const pos = new Map();
   let nextX = 0, maxDepth = 0;
   // Leaves get consecutive x slots; a parent sits centred over its children.
@@ -96,16 +99,18 @@ function treeDiagram(d) {
   const W = 56, H = 64, R = 18, pad = 24;
   const width = Math.max(1, nextX) * W + pad, height = maxDepth * H + 2 * pad + R;
   const P = (p) => ({ cx: pad / 2 + W / 2 + p.x * W, cy: pad + R / 2 + p.y * H });
-  const g = svg('svg', { class: 'dg dg-svg', viewBox: `0 0 ${width} ${height}`, style: `max-width:${width}px`, role: 'img', 'aria-label': `tree with root ${byId.get(d.root)?.label}` });
+  const reds = red ? d.nodes.filter((n) => red.has(n.id)).map((n) => n.label) : [];
+  const label = `tree with root ${byId.get(d.root)?.label}` + (red ? `; red nodes: ${reds.join(', ') || 'none'}; all others black` : '');
+  const g = svg('svg', { class: 'dg dg-svg', viewBox: `0 0 ${width} ${height}`, style: `max-width:${width}px`, role: 'img', 'aria-label': label });
   for (const n of d.nodes) for (const k of n.children ?? []) {
     if (!pos.has(n.id) || !pos.has(k)) continue;
     const a = P(pos.get(n.id)), b = P(pos.get(k));
-    g.append(svg('line', { x1: a.cx, y1: a.cy, x2: b.cx, y2: b.cy, class: 'dg-edge' }));
+    g.append(svg('line', { x1: a.cx, y1: a.cy, x2: b.cx, y2: b.cy, class: `dg-edge${red?.has(k) ? ' is-red' : ''}` }));
   }
   for (const [id, p] of pos) {
     const { cx, cy } = P(p);
-    g.append(svg('circle', { cx, cy, r: R, class: `dg-vertex${hl.has(id) ? ' is-hl' : ''}` }),
-      svg('text', { x: cx, y: cy, class: 'dg-label', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, byId.get(id).label));
+    g.append(svg('circle', { cx, cy, r: R, class: `dg-vertex${tone(id)}${hl.has(id) ? ' is-hl' : ''}` }),
+      svg('text', { x: cx, y: cy, class: `dg-label${tone(id)}`, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, byId.get(id).label));
   }
   return el('div', { class: 'dg-scroll' }, g);
 }
