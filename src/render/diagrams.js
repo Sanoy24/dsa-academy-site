@@ -84,8 +84,11 @@ function treeDiagram(d) {
     const n = byId.get(id);
     if (!n) return 0;
     maxDepth = Math.max(maxDepth, depth);
-    const kids = (n.children ?? []).filter((k) => k && byId.has(k));
-    const x = kids.length ? kids.map((k) => place(k, depth + 1)).reduce((a, b) => a + b) / kids.length : nextX++;
+    const all = n.children ?? [];
+    const real = all.filter((k) => k && byId.has(k));
+    // A `null` child keeps an empty slot, so a lone child of a binary tree is drawn on its own side.
+    const xs = real.length ? all.map((k) => (k && byId.has(k) ? place(k, depth + 1) : k === null ? nextX++ : null)).filter((v) => v != null) : [];
+    const x = xs.length ? xs.reduce((a, b) => a + b) / xs.length : nextX++;
     pos.set(id, { x, y: depth });
     return x;
   };
