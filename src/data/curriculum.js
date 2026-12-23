@@ -101,9 +101,9 @@ export const CHAPTERS = [
   c('algorithms', 'binary-search-on-answer', 'Binary Search on the Answer', 'Searching a monotone yes/no space instead of an array.', E, ['binary-search'], { viz: ['binary-search'], content: 'complete' }),
   c('algorithms', 'monotonic-stack', 'Monotonic Stack', 'Next greater element and its many disguises.', E, ['stacks'], { viz: ['stack-queue'], content: 'complete' }),
   c('algorithms', 'monotonic-queue', 'Monotonic Queue', 'Sliding-window maximum in O(n).', E, ['queues-and-deques', 'sliding-window', 'monotonic-stack'], { content: 'complete' }),
-  c('algorithms', 'heap-patterns', 'Heap Patterns: Top-K, K-Way Merge, Two Heaps', 'The three heap patterns that cover most heap problems.', E, ['heaps'], { viz: ['heap'] }),
-  c('algorithms', 'intervals', 'Intervals', 'Sorting by start, merging, overlap and sweep lines.', E, ['sorting-fundamentals', 'heaps']),
-  c('algorithms', 'greedy', 'Greedy Algorithms and Their Proofs', 'When a local choice is safe, proved by exchange arguments.', E, ['sorting-fundamentals', 'correctness-and-invariants']),
+  c('algorithms', 'heap-patterns', 'Heap Patterns: Top-K, K-Way Merge, Two Heaps', 'The three heap patterns that cover most heap problems.', E, ['heaps'], { viz: ['heap'], content: 'complete' }),
+  c('algorithms', 'intervals', 'Intervals', 'Sorting by start, merging, overlap and sweep lines.', E, ['sorting-fundamentals', 'heaps'], { content: 'complete' }),
+  c('algorithms', 'greedy', 'Greedy Algorithms and Their Proofs', 'When a local choice is safe, proved by exchange arguments.', E, ['sorting-fundamentals', 'correctness-and-invariants'], { content: 'complete' }),
   c('algorithms', 'backtracking', 'Backtracking', 'Subsets, permutations and combinations, with pruning.', E, ['recursion']),
   c('algorithms', 'bit-manipulation', 'Bit Manipulation', 'Binary representation, masks, XOR tricks and subset enumeration.', E, ['math-foundations']),
 
