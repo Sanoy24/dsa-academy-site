@@ -104,11 +104,11 @@ export const CHAPTERS = [
   c('algorithms', 'heap-patterns', 'Heap Patterns: Top-K, K-Way Merge, Two Heaps', 'The three heap patterns that cover most heap problems.', E, ['heaps'], { viz: ['heap'], content: 'complete' }),
   c('algorithms', 'intervals', 'Intervals', 'Sorting by start, merging, overlap and sweep lines.', E, ['sorting-fundamentals', 'heaps'], { content: 'complete' }),
   c('algorithms', 'greedy', 'Greedy Algorithms and Their Proofs', 'When a local choice is safe, proved by exchange arguments.', E, ['sorting-fundamentals', 'correctness-and-invariants'], { content: 'complete' }),
-  c('algorithms', 'backtracking', 'Backtracking', 'Subsets, permutations and combinations, with pruning.', E, ['recursion']),
-  c('algorithms', 'bit-manipulation', 'Bit Manipulation', 'Binary representation, masks, XOR tricks and subset enumeration.', E, ['math-foundations']),
+  c('algorithms', 'backtracking', 'Backtracking', 'Subsets, permutations and combinations, with pruning.', E, ['recursion'], { content: 'complete' }),
+  c('algorithms', 'bit-manipulation', 'Bit Manipulation', 'Binary representation, masks, XOR tricks and subset enumeration.', E, ['math-foundations'], { content: 'complete' }),
 
   // ── IV Graphs
-  c('graphs', 'graph-basics', 'Graphs: Vocabulary and Representations', 'Directed or undirected, weighted or not: adjacency lists versus matrices.', E, ['hash-tables', 'linked-lists']),
+  c('graphs', 'graph-basics', 'Graphs: Vocabulary and Representations', 'Directed or undirected, weighted or not: adjacency lists versus matrices.', E, ['hash-tables', 'linked-lists'], { content: 'complete' }),
   c('graphs', 'bfs', 'Breadth-First Search', 'Level by level: shortest paths in unweighted graphs and grids.', E, ['graph-basics', 'queues-and-deques'], { viz: ['graph-search'] }),
   c('graphs', 'dfs', 'Depth-First Search', 'Going deep: components, flood fill and edge classification.', E, ['graph-basics', 'recursion', 'stacks'], { viz: ['graph-search'] }),
   c('graphs', 'cycle-detection', 'Cycle Detection', 'Cycles in undirected and directed graphs, and why they differ.', E, ['dfs', 'bfs']),
