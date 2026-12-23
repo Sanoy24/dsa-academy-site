@@ -109,9 +109,9 @@ export const CHAPTERS = [
 
   // ── IV Graphs
   c('graphs', 'graph-basics', 'Graphs: Vocabulary and Representations', 'Directed or undirected, weighted or not: adjacency lists versus matrices.', E, ['hash-tables', 'linked-lists'], { content: 'complete' }),
-  c('graphs', 'bfs', 'Breadth-First Search', 'Level by level: shortest paths in unweighted graphs and grids.', E, ['graph-basics', 'queues-and-deques'], { viz: ['graph-search'] }),
-  c('graphs', 'dfs', 'Depth-First Search', 'Going deep: components, flood fill and edge classification.', E, ['graph-basics', 'recursion', 'stacks'], { viz: ['graph-search'] }),
-  c('graphs', 'cycle-detection', 'Cycle Detection', 'Cycles in undirected and directed graphs, and why they differ.', E, ['dfs', 'bfs']),
+  c('graphs', 'bfs', 'Breadth-First Search', 'Level by level: shortest paths in unweighted graphs and grids.', E, ['graph-basics', 'queues-and-deques'], { viz: ['graph-search'], content: 'complete' }),
+  c('graphs', 'dfs', 'Depth-First Search', 'Going deep: components, flood fill and edge classification.', E, ['graph-basics', 'recursion', 'stacks'], { viz: ['graph-search'], content: 'complete' }),
+  c('graphs', 'cycle-detection', 'Cycle Detection', 'Cycles in undirected and directed graphs, and why they differ.', E, ['dfs', 'bfs'], { content: 'complete' }),
   c('graphs', 'topological-sort', 'Topological Sort', "Ordering dependencies: Kahn's algorithm and DFS finishing order.", E, ['cycle-detection']),
   c('graphs', 'union-find', 'Union-Find (Disjoint Set Union)', 'Near-constant-time connectivity with path compression and union by rank.', E, ['graph-basics', 'amortized-analysis']),
   c('graphs', 'bipartite', 'Bipartite Graphs', 'Two-coloring and odd-cycle detection.', E, ['bfs', 'dfs']),
