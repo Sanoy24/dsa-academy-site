@@ -138,7 +138,8 @@ for r in range(len(a)):
 
   // E — visuals
   visuals: [
-    { diagram: W([2, 1, 5, 1, 3, 2], 1, 3), caption: 'A fixed window of size 3 over `[2, 1, 5, 1, 3, 2]`, at `l = 1`, `r = 3`: `[1, 5, 1]`, sum 7. At the next step `a[1] = 1` leaves and `a[4] = 3` enters: $7 − 1 + 3 = 9$, the maximum. The interactive sliding-window visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'sliding-window', caption: 'The three window kinds, step by step. Before each step, predict which pointer moves next. In *Longest valid*, try the many-shrinks example: one step of `r` can move `l` several times, yet the total number of pointer moves never exceeds $2n$. In *Shortest valid*, the negatives example shows the template returning a wrong answer.' },
+    { diagram: W([2, 1, 5, 1, 3, 2], 1, 3), caption: 'A fixed window of size 3 over `[2, 1, 5, 1, 3, 2]`, at `l = 1`, `r = 3`: `[1, 5, 1]`, sum 7. At the next step `a[1] = 1` leaves and `a[4] = 3` enters: $7 − 1 + 3 = 9$, the maximum.' },
     { diagram: W(['e', 'c', 'e', 'b', 'a'], 0, 2), caption: 'Longest window with at most 2 distinct characters in `"eceba"`: `"ece"` (`l = 0`, `r = 2`). When `b` enters, the window has 3 distinct characters and `l` moves until one of them is gone (to `l = 2`, window `"eb"`).' },
     { diagram: W([2, 3, 1, 2, 4, 3], 4, 5), caption: 'Shortest subarray with sum ≥ 7 in `[2, 3, 1, 2, 4, 3]`: the window shrinks while it is still valid, ending with `[4, 3]` (length 2).' },
   ],

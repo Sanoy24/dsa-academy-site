@@ -6,12 +6,14 @@ import { mount as findGame } from './find-game.js';
 import { mount as halvingScale } from './halving-scale.js';
 import { mount as bsStepper } from './bs-stepper.js';
 import { mount as growthPlot } from './growth-plot.js';
+import { mount as slidingWindow } from './sliding-window.js';
 
 const REGISTRY = {
   'find-game': findGame,
   'halving-scale': halvingScale,
   'bs-stepper': bsStepper,
   'growth-plot': growthPlot,
+  'sliding-window': slidingWindow,
 };
 
 export function mountViz(id, state) {
