@@ -282,6 +282,20 @@ a.map-cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .page-aside svg { width: 15px; height: 15px; }
 .filters { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
 .filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.filter-more { display: contents; }
+.filter-tools, .filters .filter-level { display: none; }
+/* Phones: search and level stay; the rest opens from one button, so the first problem is on screen. */
+@media (max-width: 720px) {
+  .filter-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .filter-row > :first-child { grid-column: 1 / -1; }
+  .filters > .seg-group { display: none; }
+  .filters .filter-level { display: grid; }
+  .filter-tools { display: flex; gap: var(--space-1); }
+  .filter-tools .btn[hidden] { display: none; }
+  .filter-more { display: none; grid-column: 1 / -1; gap: var(--space-3); }
+  .filter-more.is-open { display: grid; }
+  .filters :is(.btn, .field-input) { min-height: 44px; }
+}
 .problem-from, .problem-source { font: 400 var(--ui-xs)/1.4 var(--font-ui); color: var(--muted); }
 .more-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-5); }
 .more-row .btn[hidden] { display: none; }

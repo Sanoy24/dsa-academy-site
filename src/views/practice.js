@@ -14,6 +14,8 @@ export const PROBLEMS = INDEX.map(([chapter, slug, title, level, patterns, hasTe
 
 const PAGE = 30;
 const filters = { level: '', topic: '', pattern: '', status: '', sort: 'course', text: '' };   // kept while the app is open
+/* The controls a phone keeps behind the "Filters" button, with their untouched values. */
+const HIDDEN = { topic: '', pattern: '', status: '', sort: 'course' };
 
 const record = (p) => progress.state.chapters[p.chapter]?.problems[p.id] ?? null;
 
@@ -87,7 +89,7 @@ export function renderPractice() {
     more.hidden = rows.length >= found.length;
   }
 
-  const set = (key) => (value) => { filters[key] = value; draw(); };
+  const set = (key) => (value) => { filters[key] = value; draw(); syncTools(); };
   const written = CHAPTERS.filter((c) => PROBLEMS.some((p) => p.chapter === c.id));
   const topic = selectField({
     label: 'Topic', value: filters.topic, onChange: set('topic'),
@@ -104,9 +106,32 @@ export function renderPractice() {
   const sort = selectField({ label: 'Order', value: filters.sort, onChange: set('sort'), options: [{ value: 'course', label: 'Course order' }, { value: 'easy', label: 'Easiest first' }, { value: 'hard', label: 'Hardest first' }, { value: 'recent', label: 'Recently worked' }] });
   const search = el('input', { class: 'field-input', type: 'search', placeholder: 'Title or chapter', value: filters.text });
   search.addEventListener('input', () => set('text')(search.value.trim()));
-  const level = segmented({ label: 'Level', value: filters.level, onChange: set('level'), options: [{ value: '', label: 'All levels' }, ...LEVELS.map((l) => ({ value: l, label: levelName(l) }))] });
+  // Level: a row of buttons, and on phones (where six don't fit) a select. CSS shows one of them.
+  const levels = [{ value: '', label: 'All levels' }, ...LEVELS.map((l) => ({ value: l, label: levelName(l) }))];
+  const level = segmented({ label: 'Level', value: filters.level, onChange: (v) => { levelPick.select.value = v; set('level')(v); }, options: levels });
+  const levelPick = selectField({ label: 'Level', value: filters.level, onChange: (v) => { level.setValue(v); set('level')(v); }, options: levels });
+  levelPick.classList.add('filter-level');
+
+  const extra = el('div', { class: 'filter-more', id: 'filter-more' }, topic, pattern, status, sort);
+  const toggle = el('button', { class: 'btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'filter-more' });
+  const clear = el('button', { class: 'btn btn-quiet', type: 'button' }, 'Clear');
+  const syncTools = () => {
+    const active = Object.keys(HIDDEN).filter((k) => filters[k] !== HIDDEN[k]).length;
+    toggle.textContent = active ? `Filters (${active})` : 'Filters';
+    toggle.setAttribute('aria-label', active ? `Filters, ${active} active` : 'Filters');
+    clear.hidden = !active;
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(extra.classList.toggle('is-open'))));
+  clear.addEventListener('click', () => {
+    Object.assign(filters, HIDDEN);
+    for (const [key, field] of Object.entries({ topic, pattern, status, sort })) field.select.value = HIDDEN[key];
+    draw();
+    syncTools();
+    toggle.focus();
+  });
 
   draw();
+  syncTools();
   const unsub = progress.subscribe(() => { rows.forEach((r) => r.sync()); summarize(); });
 
   const node = el('article', { class: 'article app-page' },
@@ -117,7 +142,7 @@ export function renderPractice() {
       el('p', { class: 'page-aside' }, el('a', { href: '#interview' }, 'Or practise against the clock', icon('arrow')))),
     el('section', { class: 'dash-section', 'aria-label': 'Filters and problems' },
       sectionHead(null, 'Problems'),
-      el('div', { class: 'filters' }, level, el('div', { class: 'filter-row' }, el('label', { class: 'field' }, el('span', { class: 'label' }, 'Search'), search), topic, pattern, status, sort)),
+      el('div', { class: 'filters' }, level, el('div', { class: 'filter-row' }, el('label', { class: 'field' }, el('span', { class: 'label' }, 'Search'), search), levelPick, el('div', { class: 'filter-tools' }, toggle, clear), extra)),
       count, list, el('div', { class: 'more-row' }, more)));
   return { node, destroy: unsub };
 }
