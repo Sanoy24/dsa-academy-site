@@ -76,13 +76,33 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 .table-wrap table { width: 100%; border-collapse: collapse; font: 400 var(--ui-sm)/1.5 var(--font-ui); }
 .table-wrap caption { caption-side: bottom; text-align: left; padding: var(--space-3) var(--space-4); font-size: var(--ui-xs); color: var(--muted); }
 .table-wrap th, .table-wrap td { padding: 10px var(--space-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.table-wrap thead th { font: 600 var(--ui-2xs)/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); white-space: nowrap; }
+.table-wrap thead th { font: 600 var(--ui-2xs)/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); vertical-align: bottom; }
 .table-wrap tbody tr:last-child > *, .table-wrap tfoot tr:last-child > * { border-bottom: 0; }
 .table-wrap tbody th { font-weight: 500; color: var(--ink); }
 .table-wrap tfoot th, .table-wrap tfoot td { font-weight: 600; background: var(--surface); }
 .table-wrap td.mono, .cx { font: 500 var(--ui-xs)/1.5 var(--font-mono); white-space: nowrap; }
-.cx-why { color: var(--ink-2); min-width: 240px; }
+/* Sentences need a readable measure and long code must wrap, or nowrap cells squeeze them into a
+   sliver. These rules come after the .mono rule on purpose. The wrapper still scrolls if it must. */
+.table-wrap td.is-long { min-width: 12em; }
+.table-wrap [data-long], .table-wrap td.is-wrap { white-space: normal; }
+.table-wrap table.tests td.mono { white-space: normal; overflow-wrap: anywhere; min-width: 7em; }
+@media (max-width: 720px) { .table-wrap td.is-long { min-width: 11em; } }
+.cx-table .cx-top > * { border-bottom: 0; padding-bottom: 4px; }
+.cx-table .cx-why { color: var(--ink-2); padding-top: 0; }
+.cx-table tbody:not(:last-child) .cx-why { border-bottom: 1px solid var(--line); }
 .table-wrap code { font: 500 .88em/1 var(--font-mono); }
+/* Phone: a wide table becomes one block per row, each value under its column name. */
+@media (max-width: 720px) {
+  .table-wrap table.stack thead { display: none; }
+  .table-wrap table.stack, .table-wrap table.stack :is(caption, tbody, tr, th, td) { display: block; min-width: 0; }
+  .table-wrap table.stack :is(th, td) { border: 0; padding: 3px var(--space-4); white-space: normal; overflow-wrap: anywhere; }
+  .table-wrap table.stack:not(.cx-table) tr, .table-wrap table.cx-table tbody { padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  .table-wrap table.stack:not(.cx-table) tr:last-child, .table-wrap table.cx-table tbody:last-child { border-bottom: 0; }
+  .table-wrap table.stack:not(.cx-table) td:first-child { font-weight: 600; color: var(--ink); }
+  .table-wrap table.stack:not(.cx-table) td:not(:first-child)::before, .table-wrap table.cx-table td.cx::before { content: attr(data-label); display: block; margin-top: 4px; font: 600 var(--ui-2xs)/1.4 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .table-wrap table.stack td.is-none { display: none; }
+  .table-wrap table.cx-table .cx-why { border: 0; }   /* the row group already draws the divider */
+}
 
 /* ── Diagrams */
 .figure-surface { background: var(--surface); border-radius: var(--radius-3); padding: var(--space-6) var(--space-5); overflow-x: auto; }

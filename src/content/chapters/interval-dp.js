@@ -133,7 +133,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: G(MCM_GRID, [[1, 4]]), caption: 'Matrix-chain table for d = [40, 20, 30, 10, 30] (A1 is 40 × 20, A2 20 × 30, A3 30 × 10, A4 10 × 30). Diagonals are filled in order of length: 0s, then 24000, 6000, 9000, then 14000, 12000, then the answer 26000 = f(A1, A4). The interactive DP-table visualizer is planned for Stage 4.' },
+    { diagram: G(MCM_GRID, [[1, 4]]), caption: 'Matrix-chain table for d = [40, 20, 30, 10, 30] (A1 is 40 × 20, A2 20 × 30, A3 30 × 10, A4 10 × 30). Diagonals are filled in order of length: 0s, then 24000, 6000, 9000, then 14000, 12000, then the answer 26000 = f(A1, A4).' },
     { diagram: G(BURST_GRID, [[1, 6], [1, 5], [2, 5], [2, 4]]), caption: 'Burst balloons on nums = [3, 1, 5, 8], padded v = [1, 3, 1, 5, 8, 1]: f(i, j) for the balloons strictly between i and j. The highlighted chain is the optimal choice of last balloons: (0, 5) → last k = 4; (0, 4) → k = 1; (1, 4) → k = 3; (1, 3) → k = 2. Answer 167.' },
   ],
 

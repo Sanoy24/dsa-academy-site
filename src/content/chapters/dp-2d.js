@@ -178,7 +178,8 @@ print(lcs_length("ABCB", "BDCB"), lcs_length("abc", "def"))
 
   // E — visuals
   visuals: [
-    { diagram: G(PATHS, [[1, 2], [2, 2], [2, 3], [1, 3]]), caption: 'Unique paths, 3 × 4: the corner 10 = 6 + 4 reads the cell above (4) and to the left (6). The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'paths' }, caption: 'Minimum path sum, then the walk back that recovers the route. The small number in a cell is its cost; the large one is the best total to reach it.' },
+    { diagram: G(PATHS, [[1, 2], [2, 2], [2, 3], [1, 3]]), caption: 'Unique paths, 3 × 4: the corner 10 = 6 + 4 reads the cell above (4) and to the left (6).' },
     { diagram: G(MPS_GRID, [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]), caption: 'The minimum path sum grid [[1, 3, 1], [1, 5, 1], [4, 2, 1]] with its optimal path (cost 7).' },
     { diagram: G(DUNGEON, [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]), caption: 'The dungeon whose need table is shown in the deep dive. Path right, right, down, down: running sums −2, −5, −2, −1, −6; the lowest is −6, so the knight needs 7.' },
     { diagram: G(SQ, [[1, 2], [1, 3], [2, 2], [2, 3]]), caption: 'The 0/1 matrix for maximal square; the highlighted 2 × 2 block is one largest square.' },

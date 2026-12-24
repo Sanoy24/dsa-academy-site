@@ -275,3 +275,31 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .gs-figure .dg-vertex.is-done { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
 .gs-figure .dg-vertex.is-wait { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 4 3; }
 .gs-figure .dg-edge.is-tree { stroke: var(--accent); stroke-width: 3; }
+
+/* Linked list: arrows are redrawn each step; current is amber, the answer is green. */
+.ll-figure { display: flex; justify-content: center; }
+.ll-figure svg { max-width: 100%; height: auto; overflow: visible; }
+.ll-node { fill: var(--raised); stroke: var(--line); stroke-width: 1.5; transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease); }
+.ll-node.is-hl { fill: var(--mark-soft); stroke: var(--mark); stroke-width: 2.5; }
+.ll-node.is-found { fill: var(--good-soft); stroke: var(--good); stroke-width: 2.5; }
+.ll-node.is-gone { stroke-dasharray: 4 3; opacity: 0.45; }
+.ll-link { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.ll-link.is-gone { opacity: 0.3; }
+.ll-figure text { text-anchor: middle; font-family: var(--font-mono); }
+.ll-val { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.ll-idx, .ll-none { font-size: 10.5px; fill: var(--muted); }
+.ll-ptr { font-size: 12px; font-weight: 600; fill: var(--accent); }
+
+/* DP table: current is amber, cells it reads are dashed (the chosen one solid), walk-back is green. */
+.dpt { display: grid; gap: 3px; justify-content: center; }
+.dpt > [role="row"] { display: grid; grid-template-columns: repeat(calc(var(--n) + 1), minmax(0, 46px)); gap: 3px; justify-content: center; }
+.dpt.is-line > [role="row"] { grid-template-columns: repeat(8, minmax(0, 46px)); }
+.dpt-cell, .dpt-head { min-width: 0; min-height: 40px; display: grid; place-content: center; justify-items: center; gap: 3px; font-family: var(--font-mono); }
+.dpt-head { font-size: 11px; color: var(--muted); overflow: hidden; }
+.dpt-cell { border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--raised); transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.dpt-cell .v { min-height: 14px; font: 600 14px/1 var(--font-mono); color: var(--ink); }
+.dpt-cell .n { font: 400 9.5px/1 var(--font-mono); color: var(--muted); }
+.dpt-cell.is-from { border: 2px dashed var(--accent); }
+.dpt-cell.is-pick { border-style: solid; background: var(--accent-soft); }
+.dpt-cell.is-path { border: 2px solid var(--good); background: var(--good-soft); }
+.dpt-cell.is-cur { border: 2px solid var(--mark); background: var(--mark-soft); }

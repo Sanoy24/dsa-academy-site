@@ -222,7 +222,7 @@ print(paint_pull(costs), paint_push(costs))
 
   // E — visuals
   visuals: [
-    { diagram: A(['3', '4', '1', '2', '5'], [4]), caption: 'Longest increasing run ending at each index for a = [3, 4, 1, 2, 5] is 1, 2, 1, 2, 3; the answer is the maximum, 3, ending at the highlighted index. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { diagram: A(['3', '4', '1', '2', '5'], [4]), caption: 'Longest increasing run ending at each index for a = [3, 4, 1, 2, 5] is 1, 2, 1, 2, 3; the answer is the maximum, 3, ending at the highlighted index.' },
     { diagram: PAINT([['h0', 1, 2], ['h1', 3, 11]], [[2, 1]], ['c0', 'c1']), caption: 'Paint house costs [[1, 2], [1, 10]] with the state (house, colour): f(1, c0) = 1 + f(0, c1) = 3 and f(1, c1) = 10 + f(0, c0) = 11. Keeping only the cheaper row-0 entry (1) would have forced 11.' },
     { diagram: PAINT([['h0', 17, 2, 17], ['h1', 18, 33, 7], ['h2', 21, 10, 37]], [[1, 2], [2, 3], [3, 2]]), caption: 'Full table for costs [[17, 2, 17], [16, 16, 5], [14, 3, 19]]. The highlighted cells trace the optimum 2 + 5 + 3 = 10 (blue, green, blue).' },
   ],

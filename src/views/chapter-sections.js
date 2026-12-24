@@ -57,17 +57,19 @@ export function listings(list) {
   });
 }
 
-/** G (and the summary sheet): a complexity table that shows only the columns in use. Every row says why. */
+/** G (and the summary sheet): a complexity table that shows only the columns in use. Every row says why,
+ *  on a full-width line of its own: as a column, the sentence gets squeezed or pushed out of view. */
 export function complexityTable(rows, caption) {
   const cols = ['best', 'average', 'worst', 'space'].filter((k) => rows.some((r) => r[k]));
   const name = { best: 'Best', average: 'Average', worst: 'Worst', space: 'Extra space' };
-  return el('div', { class: 'table-wrap' }, el('table', { class: 'cx-table' },
+  return el('div', { class: 'table-wrap' }, el('table', { class: 'cx-table stack' },
     caption ? el('caption', {}, ...inline(caption)) : null,
-    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Operation'), cols.map((k) => el('th', { scope: 'col' }, name[k])), el('th', { scope: 'col' }, 'Why'))),
-    el('tbody', {}, rows.map((r) => el('tr', {},
-      el('th', { scope: 'row' }, ...inline(r.operation)),
-      cols.map((k) => el('td', { class: 'mono cx' }, r[k] ? inline(r[k]) : '—')),
-      el('td', { class: 'cx-why' }, ...inline(r.why)))))));
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Operation'), cols.map((k) => el('th', { scope: 'col' }, name[k])))),
+    rows.map((r) => el('tbody', {},
+      el('tr', { class: 'cx-top' },
+        el('th', { scope: 'row' }, ...inline(r.operation)),
+        cols.map((k) => el('td', { class: `mono cx${r[k]?.length > 12 ? ' is-wrap' : ''}${r[k] ? '' : ' is-none'}`, 'data-label': name[k] }, r[k] ? inline(r[k]) : '—'))),
+      el('tr', {}, el('td', { class: 'cx-why', colspan: cols.length + 1 }, ...inline(r.why)))))));
 }
 
 /** H: worked examples. Steps are revealed one at a time (predict the next move), or all at once. */

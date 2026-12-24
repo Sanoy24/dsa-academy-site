@@ -200,7 +200,7 @@ print(tree_knapsack(5, [-1, 0, 0, 1, 1], [1, 2, 3, 10, 4], 2))
 
   // E — visuals
   visuals: [
-    { diagram: ROB, caption: 'House robber III on 3; 4, 5; 1, 3, ·, 1. Each node returns (take, skip): leaves (1, 0), (3, 0), (1, 0); node 4 → (4, 4); node 5 → (5, 1); root → (8, 9). Answer 9. The dp-table visualizer (Stage 4) does not cover trees; these figures are static.' },
+    { diagram: ROB, caption: 'House robber III on 3; 4, 5; 1, 3, ·, 1. Each node returns (take, skip): leaves (1, 0), (3, 0), (1, 0); node 4 → (4, 4); node 5 → (5, 1); root → (8, 9). Answer 9.' },
     { diagram: BENT, caption: 'Return vs record: node 2 records the bent path 3 – 2 – 4 but returns only one branch to its parent.' },
     { diagram: SOD, caption: 'Rerooting sums of distances: one post-order for sizes and down(0) = 8, then ans(child) = ans(parent) − size + (n − size) top-down: [8, 12, 6, 10, 10, 10].' },
   ],

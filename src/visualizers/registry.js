@@ -9,6 +9,8 @@ import { mount as growthPlot } from './growth-plot.js';
 import { mount as slidingWindow } from './sliding-window.js';
 import { mount as sorting } from './sorting.js';
 import { mount as graphSearch } from './graph-search.js';
+import { mount as linkedList } from './linked-list.js';
+import { mount as dpTable } from './dp-table.js';
 
 const REGISTRY = {
   'find-game': findGame,
@@ -18,6 +20,8 @@ const REGISTRY = {
   'sliding-window': slidingWindow,
   sorting,
   'graph-search': graphSearch,
+  'linked-list': linkedList,
+  'dp-table': dpTable,
 };
 
 export function mountViz(id, state) {

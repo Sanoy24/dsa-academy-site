@@ -175,7 +175,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: G(LCS_GRID, [[8, 6], [7, 5], [4, 4], [3, 2]]), caption: 'LCS table for a = "ABCBDAB" (rows) and b = "BDCAB" (columns). Highlighted: the matched cells on the walk back from the corner, spelling B, C, A, B. L(7, 5) = 4. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'lcs' }, caption: 'The LCS table and its walk back. Before each cell, decide: do the characters match, and so which cells matter?' },
+    { diagram: G(LCS_GRID, [[8, 6], [7, 5], [4, 4], [3, 2]]), caption: 'LCS table for a = "ABCBDAB" (rows) and b = "BDCAB" (columns). Highlighted: the matched cells on the walk back from the corner, spelling B, C, A, B. L(7, 5) = 4.' },
     { diagram: G(EDIT_GRID, [[6, 4], [5, 4], [4, 3], [3, 3], [2, 2], [1, 1]]), caption: 'Edit distance "horse" → "ros". The walk back: (5, 3) delete e → (4, 3) keep s → (3, 2) delete r → (2, 2) keep o → (1, 1) replace h → r → (0, 0). Distance 3.' },
     { diagram: G(DISTINCT_GRID, [[8, 4]]), caption: 'Distinct subsequences: c(i, j) = occurrences of "bag"[:j] in "babgbag"[:i]. Column ∅ is all 1 (the empty target occurs once). Answer 5.' },
     { diagram: G(REGEX_GRID, [[4, 6]]), caption: 'Regex "aab" vs "c*a*b" (T = matches). Row ∅ is True under each star whose units can all vanish. Answer T.' },

@@ -193,7 +193,7 @@ go(i, p, tight, started) = sum over d in 0..top of
   // E — visuals
   visuals: [
     { diagram: TIGHT_TREE, caption: 'The digit tree for N = 25. Only the ringed path is tight. A node "0–9" stands for ten free leaves; the 26 leaves are the integers 00 to 25.' },
-    { diagram: G([['N = 325', '3', '2', '5'], ['free d', '0 1 2', '0 1', '0–3, 5'], ['left', '2', '1', '0'], ['adds', '3 · 81', '2 · 9', '5 · 1']], [[0, 1], [0, 2], [0, 3]]), caption: 'Counting 0 … 325 without the digit 4 by walking along N ("left" = digits still free). In each column we leave the tight path with a smaller digit (or, in the last column, also stay on it with 5). 243 + 18 + 5 = 266. The interactive DP-table visualizer is planned for Stage 4.' },
+    { diagram: G([['N = 325', '3', '2', '5'], ['free d', '0 1 2', '0 1', '0–3, 5'], ['left', '2', '1', '0'], ['adds', '3 · 81', '2 · 9', '5 · 1']], [[0, 1], [0, 2], [0, 3]]), caption: 'Counting 0 … 325 without the digit 4 by walking along N ("left" = digits still free). In each column we leave the tight path with a smaller digit (or, in the last column, also stay on it with 5). 243 + 18 + 5 = 266.' },
   ],
 
   // F — code

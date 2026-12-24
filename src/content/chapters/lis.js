@@ -153,7 +153,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: RUN_TABLE, caption: 'O(n²) DP on a = [3, 1, 4, 1, 5, 9, 2, 6]: L(i) and parents. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { diagram: RUN_TABLE, caption: 'O(n²) DP on a = [3, 1, 4, 1, 5, 9, 2, 6]: L(i) and parents.' },
     { diagram: A(['1', '4', '5', '9'], [1]), caption: 'tails after 3, 1, 4, 1, 5, 9. Next, x = 2: bisect_left finds k = 1 (first tail ≥ 2 is 4).' },
     { diagram: A(['1', '2', '5', '9'], [1]), caption: 'After x = 2: a length-2 subsequence can end in 2. Then x = 6 replaces 9: tails = [1, 2, 5, 6], length 4, though [1, 2, 5, 6] is not a subsequence of a.' },
     { diagram: G([['P1', 'P2', 'P3', 'P4'], [3, 4, 5, 9], [1, 2, '', ''], [1, '', '', '']], [[3, 0], [2, 1], [1, 2], [2, 3]]), caption: 'Patience piles for the same sequence, each read downward in dealing order: [3, 1, 1], [4, 2], [5], [9, 6]. Each pile is non-increasing; the highlighted tops 1, 2, 5, 6 are the final tails. Four piles = LIS length 4.' },

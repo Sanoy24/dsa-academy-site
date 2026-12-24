@@ -201,7 +201,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: FIB_TREE(FIB_REPEATS), caption: 'Naive fib(5): 15 calls for 6 distinct values; highlighted calls repeat a question answered elsewhere. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'coins' }, caption: 'Coin change filled from the smallest amount up. With coins 1, 3 and 4, predict f(6) before the table reaches it: taking the largest coin first gives the wrong answer.' },
+    { diagram: FIB_TREE(FIB_REPEATS), caption: 'Naive fib(5): 15 calls for 6 distinct values; highlighted calls repeat a question answered elsewhere.' },
     { diagram: FIB_DAG, caption: 'The subproblem graph of Fibonacci: merge repeated calls and the tree becomes a DAG with n + 1 vertices. DP visits each vertex once; naive recursion walks every path.' },
     { diagram: A(['f0:0', 'f1:1', 'f2:2', 'f3:1', 'f4:1', 'f5:2', 'f6:2'], [3, 6]), caption: 'Minimum coins for coins [1, 3, 4], amounts 0 to 6. f(6) = 1 + f(3) = 2 uses the coin 3 twice; greedy (4, 1, 1) uses 3 coins.' },
     { diagram: SQUARE(['q', 's', 't', 'r']), caption: 'Longest simple paths on the square: q, s, t, r is the longest q → r path, yet the longest q → t path (q, r, t) does not contain it. No optimal substructure on the vertex alone.' },

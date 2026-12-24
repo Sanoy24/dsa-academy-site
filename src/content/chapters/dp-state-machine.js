@@ -192,7 +192,7 @@ print(count_avoiding(5, 'aba', 'ab'), count_avoiding(6, 'aab', 'ab'), count_avoi
 
   // E — visuals
   visuals: [
-    { diagram: M(['free', 'hold'], [['free', 'hold', 'buy −p'], ['hold', 'free', 'sell +p']]), caption: 'The basic stock machine: two modes, buy and sell edges, plus a "rest" self-loop on each mode (weight 0, not drawn). Every stock variant edits this diagram. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { diagram: M(['free', 'hold'], [['free', 'hold', 'buy −p'], ['hold', 'free', 'sell +p']]), caption: 'The basic stock machine: two modes, buy and sell edges, plus a "rest" self-loop on each mode (weight 0, not drawn). Every stock variant edits this diagram.' },
     { diagram: DAYS([['hold', -1, -1, -1, 1, 1], ['sold', '−∞', 1, 2, -1, 3], ['rest', 0, 0, 1, 2, 2]], [[2, 5]]), caption: 'Stock with cooldown on prices [1, 2, 3, 0, 2]: the value of each mode after each day. The answer is max(sold, rest) on the last day = 3.' },
     { diagram: M(['skip', 'rob'], [['skip', 'rob', '+x'], ['rob', 'skip', '+0']]), caption: 'House robber as a two-mode machine. "skip" has a self-loop; "rob" does not, which is the no-adjacent rule.' },
   ],

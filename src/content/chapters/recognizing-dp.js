@@ -234,7 +234,7 @@ export default {
       { id: 'dp', label: 'DP' },
     ], highlight: ['q1', 'q3', 'q5', 'q6', 'dp'] }, caption: 'The procedure as a tree. "all?": must all solutions be listed (left: backtracking)? "few?": do a few facts suffice as the state (right: set of items, or search)? "loop": can a state repeat (left: BFS/Dijkstra)? "safe": is one choice provably safe (left: GR, greedy)? What remains is DP.' },
     { diagram: BUTTONS, caption: 'A cyclic state graph (value mod 6, buttons +5 and ×2). No quantity grows with every move, so there is no order for a DP; BFS finds 1 → 2 → 4 → 3.' },
-    { diagram: G([['', '4', '1', '3', '2'], ['1 day', '4', '4', '4', '4'], ['2 days', '·', '5', '7', '6']], [[2, 4], [1, 3]]), caption: 'Job difficulties [4, 1, 3, 2] over 2 days (problem 5). Rows are layers (number of days), columns are prefixes. 6 = first three jobs on day 1 (4) + last job on day 2 (2). The interactive DP-table visualizer is planned for Stage 4.' },
+    { diagram: G([['', '4', '1', '3', '2'], ['1 day', '4', '4', '4', '4'], ['2 days', '·', '5', '7', '6']], [[2, 4], [1, 3]]), caption: 'Job difficulties [4, 1, 3, 2] over 2 days (problem 5). Rows are layers (number of days), columns are prefixes. 6 = first three jobs on day 1 (4) + last job on day 2 (2).' },
   ],
 
   // F — code

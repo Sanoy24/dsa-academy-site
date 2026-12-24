@@ -166,7 +166,8 @@ print(frog_stack([10, 30, 40, 20]), frog_stack(list(range(100000))))
 
   // E — visuals
   visuals: [
-    { diagram: FROG_DAG, caption: 'The frog\'s state DAG for h = [10, 30, 40, 20], dependency arrows labelled with jump costs. Top-down discovers the order f0, f1, f2, f3 by DFS from f3; bottom-up loops over it. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'coins' }, caption: 'Tabulation step by step: every entry a cell reads (dashed) was filled earlier. That is what makes this evaluation order valid.' },
+    { diagram: FROG_DAG, caption: 'The frog\'s state DAG for h = [10, 30, 40, 20], dependency arrows labelled with jump costs. Top-down discovers the order f0, f1, f2, f3 by DFS from f3; bottom-up loops over it.' },
     { diagram: A(['f0:0', 'f1:20', 'f2:30', 'f3:30'], [0, 1, 3]), caption: 'Frog table with the reconstructed path highlighted: parent[3] = 1 (30 = 20 + 10), parent[1] = 0.' },
     { diagram: GAME([['i=0', 1, 4, -2], ['i=1', '', 5, 3], ['i=2', '', '', 2]], [[1, 3]]), caption: 'Interval-game table D[i][j] for a = [1, 5, 2], filled with i decreasing. D[0][2] = −2 reads D[1][2] = 3 and D[0][1] = 4, both finished before it.' },
     { diagram: A(['1', '5', '10', '10', '5', '1'], [2]), caption: 'Pascal\'s row 5 computed in one array, updating right to left: C(5, 2) = 10. Left to right reuses overwritten cells and gives 14.' },

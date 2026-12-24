@@ -186,7 +186,8 @@ return False` },
 
   // E — visuals
   visuals: [
-    { diagram: L([1, 2, 3, 4, 5, 6], { slow: 3, fast: 5 }), caption: 'Second middle of `1 → 2 → 3 → 4 → 5 → 6`: after 3 steps `slow` is on node 3 (value 4) and `fast` on the last node\'s successor (`None`), so the loop stops. The interactive linked-list visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'linked-list', state: { mode: 'cycle' }, caption: 'Floyd on a list you choose: the meeting, the walk to the cycle start, then the lap that measures it. *Middle* shows the same two speeds on a list that ends.' },
+    { diagram: L([1, 2, 3, 4, 5, 6], { slow: 3, fast: 5 }), caption: 'Second middle of `1 → 2 → 3 → 4 → 5 → 6`: after 3 steps `slow` is on node 3 (value 4) and `fast` on the last node\'s successor (`None`), so the loop stops.' },
     { diagram: RHO(['1', '2', '3', '4', '5', '6'], 2, ['5']), caption: 'Floyd on the rho with $μ = 2$, $λ = 4$: the pointers meet at step $t = 4$ (the first multiple of 4 that is at least 2), on $x[4]$, the node with value 5 (highlighted).' },
     { diagram: { kind: 'graph', directed: true, nodes: ['0', '1', '3', '2', '4'], edges: [['0', '1'], ['1', '3'], ['3', '2'], ['2', '4'], ['4', '2']], highlight: ['2'] }, caption: '`nums = [1, 3, 4, 2, 2]` as an implicit list: each index $i$ points to `nums[i]`. Index 0 is never a value, so it is the head of the tail. Node 2 has two incoming arrows (from 3 and from 4): it is the cycle start and the duplicate.' },
   ],

@@ -191,7 +191,8 @@ node.next.prev = node.prev` },
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'linked-list', values: [1, 2, 3, 4], pointers: { head: 0 } }, caption: 'A singly linked list `1 → 2 → 3 → 4`. The interactive linked-list visualizer arrives with the other visualizers; until then, these figures are static and the worked examples show each step.' },
+    { viz: 'linked-list', state: { mode: 'reverse' }, caption: 'Pointer surgery one assignment at a time. In *Reverse*, say which arrow changes before pressing *Next step*; then try *Remove*, where the dummy node takes the special case away.' },
+    { diagram: { kind: 'linked-list', values: [1, 2, 3, 4], pointers: { head: 0 } }, caption: 'A singly linked list `1 → 2 → 3 → 4`.' },
     { diagram: { kind: 'linked-list', values: [2, 1, 3, 4], pointers: { prev: 1, cur: 2 } }, caption: 'Reversal midway. The reversed prefix is `2 → 1 → None` (headed by `prev`); `cur` heads the untouched suffix `3 → 4`. Read the first two nodes as pointing *left*: `2.next` is 1 and `1.next` is `None`. Each step moves one node from the suffix to the front of the prefix.' },
     { diagram: { kind: 'linked-list', values: ['head', 'A', 'B', 'C', 'tail'], doubly: true, pointers: { sentinel: 0, 'sentinel ': 4 } }, caption: 'A doubly linked list with two sentinels. Every real node has a real `prev` and `next`, so insertion and removal never test for `None`.' },
   ],

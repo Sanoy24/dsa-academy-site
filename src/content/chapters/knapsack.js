@@ -185,7 +185,8 @@ print(min(team_sizes(sides), key=lambda s: abs(9 - 2 * s)))
 
   // E — visuals
   visuals: [
-    { diagram: KTABLE(5, [[3, 6]]), caption: '0/1 knapsack table K(i, c) for items 3/2, 4/3, 5/4, 6/5 (value/weight), W = 5; row labels are the item added in that row. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'knapsack' }, caption: 'The 0/1 knapsack table. Each cell reads two cells of the row above (skip or take); the walk back shows which items were taken.' },
+    { diagram: KTABLE(5, [[3, 6]]), caption: '0/1 knapsack table K(i, c) for items 3/2, 4/3, 5/4, 6/5 (value/weight), W = 5; row labels are the item added in that row.' },
     { diagram: A(['0', '0', '3', '3', '6'], [4]), caption: 'Capacity upward for one item 3/2 and W = 4: best[4] = best[2] + 3 = 6 reuses the item. That is the unbounded answer.' },
     { diagram: A(['0', '0', '3', '3', '3'], [4]), caption: 'Capacity downward: best[4] reads best[2] before it is updated, so the item is used at most once: 3.' },
     { diagram: A(['1', '2', '2', '2', '1'], [2]), caption: 'Counting subsets of [1, 1, 2] by sum: ways[s] for s = 0 … 4 after all items. Sum 2 has two subsets, {2} and {1, 1}: equal values at different positions are different items.' },

@@ -163,7 +163,7 @@ print(sos([1] * 8, 3))                  # number of submasks: 2^popcount
 
   // E — visuals
   visuals: [
-    { diagram: A(['0', '1', '1', '0', '1'], [1, 2, 4]), caption: 'A mask as a set: bits 4 … 0 = 1, 0, 1, 1, 0 read right to left, so mask = 0b10110 = 22 = {1, 2, 4}. (Cells are drawn from bit 0 on the left.) The dp-table visualizer (Stage 4) does not show masks; these figures are static.' },
+    { diagram: A(['0', '1', '1', '0', '1'], [1, 2, 4]), caption: 'A mask as a set: bits 4 … 0 = 1, 0, 1, 1, 0 read right to left, so mask = 0b10110 = 22 = {1, 2, 4}. (Cells are drawn from bit 0 on the left.)' },
     { diagram: TSPG, caption: 'Held–Karp on four cities: 2⁴ × 4 = 64 states (only masks containing 0 matter), best tour 80.' },
   ],
 

@@ -206,7 +206,7 @@ export default {
   visuals: [
     { diagram: G([['s', '0', '1', '2', '3', '4'], ['cap', '0', '2', '4', '6', '8'], ['old', '0', '4', '5', '9', '9'], ['key', '0', '1', '−1', '0', '−3'], ['max', '0', '1', '1', '1', '0'], ['new', '0', '4', '7', '10', '12']], [[4, 4], [3, 2], [3, 3], [3, 4]]), caption: 'Bounded knapsack, one item (value 3, weight 2, 2 copies), residue 0. key = old − 3s; each max is over the last 3 keys; new = max + 3s. The window for s = 3 is ringed. Worked example 2 follows the deque.' },
     { diagram: G([['j', '1', '2', '3', '4'], ['h[j]', '1', '2', '3', '4'], ['f(j)', '0', '7', '10', '15'], ['slope', '−2', '−4', '−6', '−8'], ['icept', '1', '11', '19', '31'], ['at x=5', '−9', '−9', '−11', '−9']], [[5, 3]]), caption: 'Previous states as lines for the climbing problem (h = 1…5, C = 6). At x = 5 the line of j = 3 is lowest: f(5) = 25 + 6 − 11 = 20. Line 2 was removed when line 3 arrived: it is never strictly the lowest.' },
-    { diagram: DAG_FIG, caption: 'A DAG with edge weights and its longest path from a to e (7). Process in topological order a, b, c, d, e. The interactive DP-table visualizer is planned for Stage 4.' },
+    { diagram: DAG_FIG, caption: 'A DAG with edge weights and its longest path from a to e (7). Process in topological order a, b, c, d, e.' },
   ],
 
   // F — code

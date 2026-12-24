@@ -196,7 +196,8 @@ print([stairs(n) for n in range(8)], stairs(10**18))
 
   // E — visuals
   visuals: [
-    { diagram: A(['0', '2', '7', '11', '11', '12'], [5]), caption: 'House robber on a = [2, 7, 9, 3, 1]: f(i) = best from the first i houses, f = 0, 2, 7, 11, 11, 12. The answer 12 robs houses 0, 2 and 4. The interactive DP-table visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dp-table', state: { mode: 'coins' }, caption: 'The fewest-coins table. Before each step, name the cells it will read.' },
+    { diagram: A(['0', '2', '7', '11', '11', '12'], [5]), caption: 'House robber on a = [2, 7, 9, 3, 1]: f(i) = best from the first i houses, f = 0, 2, 7, 11, 11, 12. The answer 12 robs houses 0, 2 and 4.' },
     { diagram: COINS([['c=1', 1, 1, 1, 1, 1, 1], ['c=2', 1, 1, 2, 2, 3, 3], ['c=5', 1, 1, 2, 2, 3, 4]], [[3, 6]]), caption: 'Counting combinations of [1, 2, 5] by coins in the outer loop: the row after each coin. w[5] = 4: {5}, {2, 2, 1}, {2, 1, 1, 1}, {1 × 5}. With amounts in the outer loop w[5] would be 9 (ordered sequences).' },
     { diagram: A(['1', '0', '-1', '4', '-3', '7']), caption: 'Jump game VI on nums = [1, −1, −2, 4, −7, 3], k = 2: f = 1, 0, −1, 4, −3, 7. Each f(i) adds nums[i] to the larger of the two previous values; the deque keeps that maximum at its front.' },
   ],
