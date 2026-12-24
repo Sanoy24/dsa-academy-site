@@ -1,6 +1,8 @@
 // Shared step player for every algorithm visualizer. A visualizer supplies one or more modes;
 // the player owns input, validation, step/play/reset/speed controls, the keyboard, the synced
 // code line, the state readout and the caption. It knows nothing about the algorithm.
+// Layout (reader.css): figure and code side by side when the panel is wide enough, else stacked with
+// the controls in a bar at the bottom of the screen. A figure that would be squeezed stays stacked.
 import { el, icon } from '../core/dom.js';
 import { segmented } from '../ui/kit.js';
 import { codeBlock } from '../render/code.js';
@@ -16,7 +18,7 @@ import { codeBlock } from '../render/code.js';
  * @typedef {Object} Mode
  * @property {string} id
  * @property {string} label                                        tab text
- * @property {string} code                                         Python shown under the figure
+ * @property {string} code                                         Python shown beside or under the figure
  * @property {Field[]} fields
  * @property {{ label: string, values: Record<string, string> }[]} [examples]  one-click inputs
  * @property {(input: object) => string|null} [validate]           rules across fields
@@ -38,7 +40,8 @@ export function createPlayer({ label, modes, start }) {
   const reset = button('btn-icon', 'Back to the first step', 'retry', () => { stop(); goTo(0); });
   const prev = button('btn-icon', 'Previous step', 'prev', () => { stop(); goTo(current.i - 1); });
   const play = el('button', { class: 'btn vp-play', type: 'button', onclick: toggle });
-  const next = el('button', { class: 'btn btn-primary', type: 'button', onclick: () => { stop(); goTo(current.i + 1); } }, 'Next step', icon('arrow'));
+  const next = el('button', { class: 'btn btn-primary', type: 'button', 'aria-label': 'Next step', onclick: () => { stop(); goTo(current.i + 1); } },
+    el('span', {}, 'Next', el('span', { class: 'vp-word' }, ' step')), icon('arrow'));
   const counter = el('span', { class: 'st-count mono' });
   const caption = el('p', { class: 'st-caption', 'aria-live': 'polite' });
   const readout = el('dl', { class: 'vp-state' });
@@ -54,6 +57,8 @@ export function createPlayer({ label, modes, start }) {
   // aria-disabled keeps focus on the button at either end, so the arrow keys go on working.
   const setOff = (b, off) => b.setAttribute('aria-disabled', String(off));
 
+  const stateRows = (s) => (s.state ?? []).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', { class: 'mono' }, String(v))));
+
   function goTo(j) {
     const c = current;
     if (j < 0 || j >= c.list.length) return;
@@ -61,9 +66,10 @@ export function createPlayer({ label, modes, start }) {
     const s = c.list[j];
     c.view.render(s);
     c.code.setRange(...[s.line].flat());
-    readout.replaceChildren(...(s.state ?? []).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', { class: 'mono' }, String(v)))));
+    c.code.follow();
+    readout.replaceChildren(...stateRows(s));
     caption.textContent = s.msg;
-    counter.textContent = `Step ${j + 1} of ${c.list.length}`;
+    counter.replaceChildren(el('span', { class: 'vp-word' }, 'Step '), String(j + 1).padStart(String(c.list.length).length, '\u2007'), ` of ${c.list.length}`);
     setOff(reset, j === 0);
     setOff(prev, j === 0);
     setOff(next, j === c.list.length - 1);
@@ -71,7 +77,7 @@ export function createPlayer({ label, modes, start }) {
 
   /* ── Playing: starts only when the reader asks, and stops by itself at the end */
   function drawPlay() {
-    play.replaceChildren(icon(timer ? 'pause' : 'play'), timer ? 'Pause' : 'Play');
+    play.replaceChildren(icon(timer ? 'pause' : 'play'), el('span', { class: 'vp-play-word' }, timer ? 'Pause' : 'Play'));
     caption.setAttribute('aria-live', timer ? 'off' : 'polite');   // don't flood screen readers
   }
   function schedule() {
@@ -88,6 +94,40 @@ export function createPlayer({ label, modes, start }) {
     schedule();
     drawPlay();
   }
+
+  /* ── Steady layout: reserve the tallest figure, caption and state row of the run, so nothing moves
+     between steps. Every step is laid out once, hidden, in a single pass. */
+  let sizedFor = 0;
+  function measure() {
+    const c = current, width = root.isConnected ? root.clientWidth : 0;
+    if (!width) return;                                             // hidden or not on the page yet
+    sizedFor = width;
+    root.classList.remove('is-stacked');
+    const parts = [
+      [c.figure, c.list.map((s) => { c.view.render(s); return c.view.node.cloneNode(true); })],
+      [caption, [...new Set(c.list.map((s) => s.msg))].map((m) => el('p', { class: 'st-caption' }, m))],
+      [readout, c.list.map((s) => el('dl', { class: 'vp-state' }, stateRows(s)))],
+    ];
+    c.view.render(c.list[c.i]);
+    const sizers = parts.map(([, copies]) => el('div', { class: 'vp-sizer', 'aria-hidden': 'true' }, copies));
+    parts.forEach(([target]) => { target.style.minHeight = ''; });
+    panel.append(...sizers);
+    const setWidths = () => {
+      const widths = parts.map(([target]) => target.clientWidth);
+      sizers.forEach((n, k) => { n.style.width = `${widths[k]}px`; });
+    };
+    setWidths();
+    if (getComputedStyle(panel).display === 'grid' && isSqueezed(sizers[0])) { root.classList.add('is-stacked'); setWidths(); }
+    const heights = sizers.map((n) => Math.max(0, ...[...n.children].map((x) => x.getBoundingClientRect().height)));
+    sizers.forEach((n) => n.remove());
+    parts.forEach(([target], k) => { target.style.minHeight = `${Math.ceil(heights[k])}px`; });
+    c.code.follow();
+  }
+  /** Something in the figure needs a scrollbar, or a drawing is shrunk enough to hurt its labels. */
+  const isSqueezed = (sizer) => [...sizer.querySelectorAll('*')].some((n) => {
+    if (n instanceof SVGSVGElement) return n.viewBox.baseVal?.width > 0 && n.getBoundingClientRect().width < n.viewBox.baseVal.width * 0.9;
+    return n instanceof HTMLElement && n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflowX === 'auto';
+  });
 
   /* ── One mode: its input form, figure and code. Kept, so switching back loses nothing. */
   function buildMode(m) {
@@ -122,7 +162,7 @@ export function createPlayer({ label, modes, start }) {
       figure.replaceChildren(inst.view.node);
       return true;
     };
-    const apply = () => { stop(); if (inst.load()) goTo(0); };
+    const apply = () => { stop(); if (inst.load()) { goTo(0); measure(); } };
     const form = el('form', { class: 'vp-form', novalidate: true, onsubmit: (e) => { e.preventDefault(); apply(); } },
       m.fields.map((f, k) => el('div', { class: `vp-field${f.short ? ' is-short' : ''}` }, el('label', { for: inputs[k].id }, f.label), inputs[k])),
       el('button', { class: 'btn', type: 'submit' }, 'Use this input'));
@@ -142,8 +182,9 @@ export function createPlayer({ label, modes, start }) {
     stop();
     if (!built.has(modeId)) built.set(modeId, buildMode(modes.find((m) => m.id === modeId)));
     current = built.get(modeId);
-    panel.replaceChildren(current.top, current.figure, readout, caption, controls, current.code.node);
+    panel.replaceChildren(current.top, el('div', { class: 'vp-main' }, current.figure, caption, readout, controls), current.code.node);
     goTo(current.i);
+    measure();
   }
 
   const first = modes.some((m) => m.id === start) ? start : modes[0].id;
@@ -158,6 +199,8 @@ export function createPlayer({ label, modes, start }) {
     else if (e.key === ' ' && e.target === root) { e.preventDefault(); toggle(); }
   });
   showMode(first);
+  new ResizeObserver(() => { if (root.clientWidth !== sizedFor) measure(); }).observe(root);   // also the first layout
+  document.fonts?.ready.then(measure);
   return root;
 }
 

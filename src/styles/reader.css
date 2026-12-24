@@ -178,7 +178,14 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 }
 
 /* ── Shared visualizer player (src/visualizers/player.js) */
-.vp-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+/* Stacked: a flex column, so the controls can stick to the bottom of the screen for as long as the
+   panel is in view (a grid item could only stick inside its own row). .vp-main dissolves into it. */
+.vp { container: vp / inline-size; }
+.vp-panel { position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.vp-panel > *, .vp-main > * { min-width: 0; }
+.vp-main { display: contents; }
+.vp-sizer { position: absolute; top: 0; left: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.vp-figure { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .vp-input { display: grid; gap: var(--space-3); }
 .vp-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
 .vp-field { flex: 1 1 200px; display: grid; gap: 6px; min-width: 0; }
@@ -193,13 +200,38 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .vp-state > div { display: grid; gap: 6px; align-content: start; }
 .vp-state dt { font: 400 var(--ui-xs)/1.2 var(--font-ui); color: var(--muted); }
 .vp-state dd { margin: 0; font-size: var(--ui-sm); line-height: 1.3; font-weight: 600; color: var(--ink); white-space: pre-wrap; }
-.vp .st-caption { margin: 0; }
+.vp .st-caption { margin: 0; min-height: 0; }
 .vp-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
 .vp-speed { display: flex; align-items: center; gap: var(--space-2); }
 .vp-play { min-width: 96px; }
+.vp .st-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vp-panel .vp-controls { order: 1; position: sticky; bottom: 0; z-index: 5; margin-inline: calc(-1 * var(--space-3)); padding: var(--space-2) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+/* Side by side: figure, explanation and controls on the left, code on the right with its own scroll. */
+@container vp (min-width: 760px) {
+  .vp:not(.is-stacked) .vp-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .vp:not(.is-stacked) .vp-input { grid-column: 1 / -1; }
+  .vp:not(.is-stacked) .vp-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .vp:not(.is-stacked) .vp-controls { position: static; margin: 0; padding: 0; border: 0; background: none; }
+  .vp:not(.is-stacked) .vp-word { display: none; }
+  .vp:not(.is-stacked) .code { max-height: min(560px, 100vh - 120px); overflow-y: auto; }
+  .vp:not(.is-stacked) .code .ln { white-space: pre-wrap; padding-right: var(--space-3); }
+  .vp:not(.is-stacked) .code .ln > span:last-child { padding-left: calc(var(--indent) + 2ch); text-indent: calc(-1 * var(--indent) - 2ch); overflow-wrap: anywhere; }
+  .vp.is-stacked .code { max-height: 320px; overflow-y: auto; }
+}
+@container vp (max-width: 759.98px) { .vp-word { display: none; } }
+/* Phones: one compact row in the bar; the speed control goes under the code. */
+@media (max-width: 720px) {
+  .vp-panel .vp-controls { display: contents; }
+  .vp-panel .st-controls { order: 2; position: sticky; bottom: 0; z-index: 5; flex-wrap: nowrap; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2) 0 max(var(--space-2), env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .vp .st-controls .btn { min-height: 44px; min-width: 44px; }
+  .vp .st-controls .btn-primary { flex: 1 1 auto; }
+  .vp-play { padding: 0; }
+  .vp-play-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vp-speed { order: 1; }
+  .vp-speed .seg, .vp > .seg-group .seg, .vp-examples .btn { min-height: 44px; }
+}
 .vp .btn[aria-disabled="true"] { opacity: .4; cursor: default; }
 .vp > .st-keys { margin: 0; }
-@media (max-width: 560px) { .vp .st-caption { min-height: 6.4em; } }
 
 /* Sliding window: cells inside the window, the item leaving it, and the best window so far */
 .cell.in:not(.mid) { background: var(--accent-soft); border-color: var(--accent); }

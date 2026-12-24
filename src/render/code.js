@@ -32,12 +32,12 @@ function highlightLine(line, lang) {
 /**
  * @param {string} code
  * @param {{ label?: string, lang?: string, highlight?: number[] }} [opts]  highlight: 1-based lines marked permanently
- * @returns {{ node: HTMLElement, setLine: (n: number|null) => void, setRange: (a: number|null, b?: number) => void }}
+ * @returns {{ node: HTMLElement, setLine: (n: number|null) => void, setRange: (a: number|null, b?: number) => void, follow: () => void }}
  */
 export function codeBlock(code, { label, lang = 'python', highlight = [] } = {}) {
   const marked = new Set(highlight);
   const rows = code.replace(/\n$/, '').split('\n').map((line, i) =>
-    el('div', { class: `ln${marked.has(i + 1) ? ' mark' : ''}` }, el('span', {}, String(i + 1)), el('span', {}, ...highlightLine(line, lang))));
+    el('div', { class: `ln${marked.has(i + 1) ? ' mark' : ''}` }, el('span', {}, String(i + 1)), el('span', { style: `--indent:${line.search(/\S|$/)}ch` }, ...highlightLine(line, lang))));
   const node = el('pre', { class: 'code', tabindex: 0, 'aria-label': label ?? `${LANG_NAME[lang] ?? 'Python'} code` }, el('code', {}, ...rows));
   let on = [];
   const setRange = (a, b = a) => {
@@ -45,5 +45,14 @@ export function codeBlock(code, { label, lang = 'python', highlight = [] } = {})
     on = a ? rows.slice(a - 1, b) : [];
     on.forEach((r) => r.classList.add('on'));
   };
-  return { node, setRange, setLine: (n) => setRange(n) };
+  /** In a block with its own scrollbar, bring the highlighted lines into view. Never scrolls the page. */
+  const follow = () => {
+    if (!on.length || node.scrollHeight <= node.clientHeight) return;
+    const box = node.getBoundingClientRect(), room = 24;
+    const top = on[0].getBoundingClientRect().top - box.top - room;
+    const bottom = on.at(-1).getBoundingClientRect().bottom - box.bottom + room;
+    if (top < 0) node.scrollTop += top;
+    else if (bottom > 0) node.scrollTop += Math.min(bottom, top);
+  };
+  return { node, setRange, setLine: (n) => setRange(n), follow };
 }
