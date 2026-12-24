@@ -14,6 +14,10 @@ import { chapterById, PATTERNS } from '../data/curriculum.js';
 /** A: objectives · B: prerequisites with the reader's status on each. */
 export function beforeYouStart(meta, ch) {
   const notes = ch.prerequisiteNotes ?? {};
+  // Advice only, never a lock. Silent for a reader with no history, who may be jumping in to look.
+  const shaky = Object.keys(progress.state.chapters).length
+    ? meta.prereqs.filter((id) => chapterById.get(id).content && (progress.status(id) === 'none' || progress.isWeak(id)))
+    : [];
   return el('div', { class: 'start' },
     el('div', { class: 'start-col' },
       el('span', { class: 'label' }, 'You will be able to'),
@@ -27,7 +31,8 @@ export function beforeYouStart(meta, ch) {
             statusIcon(p.content ? progress.status(id) : 'unwritten', progress.readFraction(id)),
             el('span', {}, el('a', { href: `#${id}` }, `${p.num}. ${p.title}`), notes[id] ? el('span', { class: 'prereq-note' }, ...inline(notes[id])) : null));
         }))
-        : el('p', { class: 'muted-p' }, 'Nothing. This chapter is a starting point; basic Python is enough.')));
+        : el('p', { class: 'muted-p' }, 'Nothing. This chapter is a starting point; basic Python is enough.'),
+      shaky.length ? el('p', { class: 'prereq-warn', role: 'note' }, `${shaky.length === 1 ? 'One prerequisite is' : `${shaky.length} prerequisites are`} not started or marked weak: `, ...shaky.flatMap((id, i) => [i ? ', ' : '', el('a', { href: `#${id}` }, chapterById.get(id).title)]), '. You can read on; go back if something here feels unfamiliar.') : null));
 }
 
 /** E: figures and interactive visuals. */
@@ -149,7 +154,7 @@ export function practice(ch, onChange) {
   return [line, el('div', { class: 'problem-list' }, list.map((p) => renderProblem(p, { chapterId: ch.id, onStatus: () => { sync(); onChange?.(); } })))];
 }
 
-/** Flashcards: one card at a time, flipped by the reader. (Spaced review comes with the revision mode.) */
+/** Flashcards: one card at a time, flipped by the reader. Spaced review lives on the revision page. */
 export function flashcards(cards) {
   let i = 0, flipped = false;
   const front = el('p', { class: 'fc-front' });
@@ -172,6 +177,7 @@ export function flashcards(cards) {
   prev.addEventListener('click', () => { i--; flipped = false; sync(); });
   next.addEventListener('click', () => { i++; flipped = false; sync(); });
   sync();
-  return el('div', { class: 'flashcards' }, face, el('div', { class: 'fc-controls' }, prev, flip, next, count));
+  return el('div', { class: 'flashcards' }, face, el('div', { class: 'fc-controls' }, prev, flip, next, count),
+    el('p', { class: 'fc-note' }, el('a', { href: '#revision' }, 'Review these on a spaced schedule'), ' so they stay.'));
 }
 

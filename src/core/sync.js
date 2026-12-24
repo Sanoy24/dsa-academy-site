@@ -30,9 +30,9 @@ export async function startSync(store) {
   let ready = false, timer = null, pushing = false, again = false;
 
   const documents = () => {
-    const { chapters, days, last, updatedAt, resetAt } = store.snapshot();
+    const { chapters, days, sessions, last, updatedAt, resetAt } = store.snapshot();
     const docs = new Map(Object.entries(chapters).map(([id, rec]) => [`ch-${id}`, stable(rec)]));
-    docs.set('profile', stable({ days, last, updatedAt, resetAt }));
+    docs.set('profile', stable({ days, sessions, last, updatedAt, resetAt }));
     return docs;
   };
 
@@ -66,7 +66,7 @@ export async function startSync(store) {
 
   col.limit(1000).onSnapshot((snap) => {
     if (snap.metadata.fromCache) return;   // wait for the server before writing anything
-    const incoming = { v: 1, chapters: {}, days: {}, last: null, updatedAt: 0, resetAt: 0 };
+    const incoming = { v: 1, chapters: {}, days: {}, sessions: {}, last: null, updatedAt: 0, resetAt: 0 };
     remote.clear();
     for (const d of snap.docs) {
       try {

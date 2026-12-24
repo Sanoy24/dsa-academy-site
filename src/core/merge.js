@@ -11,6 +11,10 @@ function newest(a = {}, b = {}, removedAt = () => 0) {
   return out;
 }
 
+/** The newest `max` interview sessions, keyed by start time. */
+export const latestSessions = (sessions, max = 30) =>
+  Object.fromEntries(Object.entries(sessions).sort(([a], [b]) => Number(b) - Number(a)).slice(0, max));
+
 export function mergeRecord(a, b) {
   if (!a) return b;
   if (!b) return a;
@@ -27,19 +31,21 @@ export function mergeRecord(a, b) {
     challenge: newer.challenge ?? older.challenge,
     problems: newest(older.problems, newer.problems, (k) => cleared[k] ?? 0),
     cleared,
+    cards: newest(older.cards, newer.cards),
   };
 }
 
 /** Two whole states. Anything from before the latest full reset is left behind. */
 export function mergeState(a, b) {
   const resetAt = Math.max(a.resetAt ?? 0, b.resetAt ?? 0);
-  const out = { v: 1, chapters: {}, days: {}, last: null, updatedAt: Math.max(a.updatedAt, b.updatedAt), resetAt };
+  const out = { v: 1, chapters: {}, days: {}, sessions: {}, last: null, updatedAt: Math.max(a.updatedAt, b.updatedAt), resetAt };
   const [older, newer] = a.updatedAt > b.updatedAt ? [b, a] : [a, b];
   out.last = newer.last ?? older.last;
   for (const s of [older, newer]) {
     if ((s.resetAt ?? 0) < resetAt && s.updatedAt <= resetAt) continue;
     for (const [d, c] of Object.entries(s.days)) out.days[d] = Math.max(out.days[d] ?? 0, c);
   }
+  out.sessions = latestSessions(Object.fromEntries(Object.entries({ ...a.sessions, ...b.sessions }).filter(([at]) => Number(at) > resetAt)));
   for (const id of new Set([...Object.keys(a.chapters), ...Object.keys(b.chapters)])) {
     const [x, y] = [a.chapters[id], b.chapters[id]].map((r) => (r && (!resetAt || r.updatedAt > resetAt) ? r : undefined));
     const merged = mergeRecord(x, y);

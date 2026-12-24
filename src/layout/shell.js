@@ -12,16 +12,23 @@ function logo() {
     svg('circle', { cx: 17.5, cy: 18, r: 2.6, fill: 'var(--bg)', stroke: 'currentColor', 'stroke-width': 1.6 }));
 }
 
+/** The study modes: in the top bar on wide screens, at the head of the course drawer otherwise. */
+const MODES = [['practice', 'Practice'], ['revision', 'Revise'], ['interview', 'Interview']];
+
 export function createShell({ themeButton, diagnostics }) {
+  const modeLinks = () => MODES.map(([id, label]) => el('a', { class: 'btn btn-quiet bar-link', href: `#${id}`, 'data-page': id }, label));
+  const barModes = el('nav', { class: 'bar-modes', 'aria-label': 'Study modes' }, modeLinks());
+  const drawerModes = el('nav', { class: 'drawer-modes', 'aria-label': 'Study modes' }, modeLinks());
   const crumb = el('span', { class: 'crumb' });
   const bar_progress = el('span');
-  const menuBtn = el('button', { class: 'btn btn-quiet bar-menu', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'drawer' }, icon('menu'), el('span', {}, 'Course'));
-  const progressLink = el('a', { class: 'btn btn-quiet bar-link', href: '#dashboard' }, icon('chart'), el('span', {}, 'Progress'));
+  const menuBtn = el('button', { class: 'btn btn-quiet bar-menu', type: 'button', 'aria-label': 'Course', 'aria-expanded': 'false', 'aria-controls': 'drawer' }, icon('menu'), el('span', {}, 'Course'));
+  const progressLink = el('a', { class: 'btn btn-quiet bar-link', href: '#dashboard', 'data-page': 'dashboard', 'aria-label': 'Progress' }, icon('chart'), el('span', {}, 'Progress'));
   const bar = el('header', { class: 'bar' },
     el('div', { class: 'bar-row' },
       menuBtn,
       el('a', { class: 'brand', href: '#prologue', 'aria-label': 'DSA Mastery Academy, prologue' }, logo(), el('span', { class: 'brand-name' }, 'DSA Mastery')),
       crumb,
+      barModes,
       progressLink,
       themeButton),
     el('div', { class: 'bar-progress', 'aria-hidden': 'true' }, bar_progress));
@@ -32,6 +39,7 @@ export function createShell({ themeButton, diagnostics }) {
   const closeBtn = el('button', { class: 'btn btn-quiet btn-icon', type: 'button', 'aria-label': 'Close course menu' }, icon('close'));
   const panel = el('div', { class: 'drawer-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Course' },
     el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Course'), sub, closeBtn),
+    drawerModes,
     el('label', { class: 'dl-search-wrap' }, icon('search'), search),
     listHost,
     el('details', { class: 'diag' }, el('summary', {}, 'Diagnostics'), el('p', {}, 'Checks what this viewer supports.'), diagnostics));
@@ -76,7 +84,7 @@ export function createShell({ themeButton, diagnostics }) {
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
-  panel.addEventListener('click', (e) => { if (e.target.closest('a.dl-link')) close(); });
+  panel.addEventListener('click', (e) => { if (e.target.closest('a.dl-link, a[data-page]')) close(); });
   search.addEventListener('input', () => filterCourseMap(listHost, search.value));
   progress.subscribe(() => { if (!drawer.hidden) renderMap(); });
 
@@ -96,8 +104,10 @@ export function createShell({ themeButton, diagnostics }) {
       currentId = id;
       crumb.textContent = crumbText;
       search.value = '';
-      progressLink.toggleAttribute('aria-current', id === 'dashboard');
-      if (id === 'dashboard') progressLink.setAttribute('aria-current', 'page');
+      for (const a of [progressLink, ...barModes.children, ...drawerModes.children]) {
+        if (a.dataset.page === id) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
       renderMap();
       onScroll();
     },

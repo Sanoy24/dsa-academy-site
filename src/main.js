@@ -7,6 +7,9 @@ import { loadChapter } from './core/loader.js';
 import { renderPage, renderStub, renderLoading, renderLoadError } from './views/reader.js';
 import { renderChapter } from './views/chapter.js';
 import { renderDashboard } from './views/dashboard.js';
+import { renderPractice } from './views/practice.js';
+import { renderRevision } from './views/revision.js';
+import { renderInterview } from './views/interview.js';
 import { runEnvChecks } from './core/env-check.js';
 import { progress } from './core/progress.js';
 import { startSync } from './core/sync.js';
@@ -25,6 +28,13 @@ const addCheckRow = (name) => {
 
 const shell = createShell({ themeButton: initTheme(), diagnostics });
 document.getElementById('app').replaceChildren(shell.node);
+
+const PAGE_VIEWS = {
+  dashboard: ['Your progress', renderDashboard],
+  practice: ['Practice', renderPractice],
+  revision: ['Revision', renderRevision],
+  interview: ['Interview', renderInterview],
+};
 
 let teardown = null;
 let token = 0;   // ignores a slow chapter load that finishes after the reader moved on
@@ -57,9 +67,10 @@ async function openChapter(id) {
 onRoute(({ view, id }) => {
   if (view === 'chapter') return openChapter(id);
   token++;
-  if (view === 'dashboard') {
-    const d = renderDashboard();
-    return show(d.node, { id: 'dashboard', crumbText: 'Your progress' }, d.destroy);
+  if (view in PAGE_VIEWS) {
+    const [crumbText, render] = PAGE_VIEWS[view];
+    const page = render();
+    return show(page.node, { id: view, crumbText }, page.destroy);
   }
   show(renderPage(prologue), { id: 'prologue', crumbText: prologue.title });
 });

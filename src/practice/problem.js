@@ -18,21 +18,33 @@ const STATUS = [
 ];
 
 /**
- * @param {import('../content/schema.js').Problem} p
- * @param {{ chapterId: string, challenge?: boolean, open?: boolean, onStatus?: () => void }} opts
+ * The collapsed row of a problem: title, level, patterns and the reader's status mark.
+ * Also used by the practice list, which only knows these fields until a problem is opened.
+ * @param {{ id: string, title: string, level: string, patterns?: string[] }} p
+ * @param {string} chapterId
+ * @param {string} [from]  chapter name, shown where problems of many chapters are mixed
  */
-export function renderProblem(p, { chapterId, challenge = false, open = false, onStatus }) {
+export function problemHead(p, chapterId, from) {
   const mark = el('span', { class: 'problem-status' });
-  const syncMark = () => {
+  const sync = () => {
     const s = progress.problem(chapterId, p.id);
     mark.replaceChildren(s === 'solved' ? statusIcon('mastered', 1, 'Solved') : s ? statusIcon('started', s === 'review' ? 0.25 : 0.5, s === 'review' ? 'Marked for review' : 'Attempted') : statusIcon('none', 0, 'Not started'));
   };
-  syncMark();
-
+  sync();
   const summary = el('span', { class: 'problem-summary' },
     el('span', { class: 'problem-title' }, ...inline(p.title)),
-    el('span', { class: 'problem-meta' }, levelBadge(p.level), ...(p.patterns ?? []).map((id) => el('span', { class: 'chip' }, patternTitle(id)))),
+    el('span', { class: 'problem-meta' }, levelBadge(p.level), ...(p.patterns ?? []).map((id) => el('span', { class: 'chip' }, patternTitle(id))), from ? el('span', { class: 'problem-from' }, from) : null),
     mark);
+  return { summary, sync };
+}
+
+/**
+ * @param {import('../content/schema.js').Problem} p
+ * @param {{ chapterId: string, challenge?: boolean, open?: boolean, onStatus?: () => void,
+ *           source?: Node|null, codeKey?: string }} opts
+ */
+export function renderProblem(p, { chapterId, challenge = false, open = false, onStatus, source = null, codeKey = p.id }) {
+  const { summary, sync: syncMark } = problemHead(p, chapterId);
 
   const statusControl = segmented({
     label: `Status for ${p.title}`,
@@ -48,7 +60,7 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
   }
   // Running edited code counts as an attempt; "solved" stays the reader's own call.
   const runner = p.tests?.length ? playground({
-    key: p.id,
+    key: codeKey,
     summary: 'Write and run your solution',
     starter: async () => (await import('../playground/starters.js')).default[p.id] ?? '',
     tests: p.tests,
@@ -56,6 +68,7 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
   }) : null;
 
   const body = el('div', { class: 'problem-body' },
+    source,
     el('div', { class: 'problem-statement' }, renderBlocks(p.statement, 4)),
     examples(p.examples),
     p.constraints?.length ? el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Constraints'), el('ul', { class: 'constraints' }, p.constraints.map((c) => el('li', {}, ...inline(c))))) : null,

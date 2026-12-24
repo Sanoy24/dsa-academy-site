@@ -48,6 +48,15 @@ export function segmented({ options, value, onChange, label }) {
   return Object.assign(group, { setValue: sync });
 }
 
+/* ── Labelled native select. options: [{ value, label }] or [{ group, options }] */
+export function selectField({ label, options, value = '', onChange }) {
+  const opt = (o) => el('option', { value: o.value }, o.label);
+  const select = el('select', { class: 'field-input' }, options.map((o) => o.group ? el('optgroup', { label: o.group }, o.options.map(opt)) : opt(o)));
+  select.value = value;
+  select.addEventListener('change', () => onChange(select.value));
+  return Object.assign(el('label', { class: 'field' }, el('span', { class: 'label' }, label), select), { select });
+}
+
 /* ── Copy to clipboard, with a selectable fallback when the clipboard is refused */
 export function copyButton(getText, label = 'Copy') {
   const text = el('span', {}, label);

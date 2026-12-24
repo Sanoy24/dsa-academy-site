@@ -210,8 +210,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .sw-best span { position: absolute; top: 9px; left: 0; font: 500 11px/1 var(--font-ui); color: var(--muted); white-space: nowrap; }
 
 /* ── Predict */
-.predict { margin: 2em 0; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--raised); display: grid; gap: var(--space-4); transition: border-color var(--dur) var(--ease); }
-.predict-prompt { display: grid; gap: var(--space-2); font-size: 1.12rem; line-height: 1.55; }
+.predict { margin: 2em 0; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-3); background: var(--raised); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); transition: border-color var(--dur) var(--ease); }
+.predict-prompt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); font-size: 1.12rem; line-height: 1.55; }
 .predict-prompt .label { color: var(--advanced); }
 .predict-row { display: flex; gap: var(--space-2); }
 .predict-input { flex: 1; min-width: 0; height: 44px; padding: 0 var(--space-4); font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-2); }
@@ -239,7 +239,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .drawer-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity 220ms var(--ease); }
 .drawer-panel {
   position: absolute; top: 0; bottom: 0; left: 0; width: min(390px, 90vw); background: var(--bg); border-right: 1px solid var(--line);
-  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; transform: translateX(-100%); transition: transform 260ms var(--ease);
+  display: flex; flex-direction: column; transform: translateX(-100%); transition: transform 260ms var(--ease);
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px);
 }
 .drawer.open .drawer-scrim { opacity: 1; }
@@ -252,7 +252,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .dl-search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .dl-search-wrap svg { width: 16px; height: 16px; flex: none; }
 .dl-search { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 16px/1 var(--font-ui); color: var(--ink); outline: none; }
-.dl-host { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--space-2) var(--space-5); }
+.dl-host { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--space-2) var(--space-5); }
 .dl ol { list-style: none; margin: 0; padding: 0; }
 .dl-part { margin-top: var(--space-5); }
 .dl-roman { color: var(--accent); min-width: 2.2em; }

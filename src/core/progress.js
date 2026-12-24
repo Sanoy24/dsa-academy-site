@@ -2,7 +2,7 @@
 // Views call the recording functions and subscribe to re-render. Mastery comes only from
 // assessments: reading a chapter makes it "in progress", never "mastered".
 import { storage, storageAvailable } from './storage.js';
-import { mergeRecord, mergeState } from './merge.js';
+import { latestSessions, mergeRecord, mergeState } from './merge.js';
 
 const KEY = 'dsa.progress.v1';
 const FORMAT = 'dsa-mastery-progress';
@@ -18,12 +18,16 @@ export const WEAK_THRESHOLD = 0.6;
  *   sections: { total: number, seen: string[] },
  *   quiz: { total: number, answers: Record<string, Answer> },
  *   challenge: string|null,
- *   problems: Record<string, ProblemRecord>
+ *   problems: Record<string, ProblemRecord>,
+ *   cards: Record<string, import('../revision/srs.js').CardState>
  * }} ChapterRecord
- * @typedef {{ v: 1, chapters: Record<string, ChapterRecord>, days: Record<string, number>, last: string|null, updatedAt: number, resetAt: number }} State
+ * @typedef {{ at: number, preset: string, minutes: number, used: number,
+ *   items: { chapter: string, problem: string, title: string, level: string, outcome: string, steps: number }[] }} Session
+ * @typedef {{ v: 1, chapters: Record<string, ChapterRecord>, sessions: Record<string, Session>, days: Record<string, number>, last: string|null, updatedAt: number, resetAt: number }} State
  */
 
-const empty = () => ({ v: 1, chapters: {}, days: {}, last: null, updatedAt: 0, resetAt: 0 });
+export const MAX_SESSIONS = 30;       // interview history kept (it travels in one synced document)
+const empty = () => ({ v: 1, chapters: {}, days: {}, sessions: {}, last: null, updatedAt: 0, resetAt: 0 });
 const subs = new Set();
 const persistent = storageAvailable();
 
@@ -34,7 +38,7 @@ let state = sanitize(storage.get(KEY)) ?? empty();
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function chapter(id) {
-  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {} });
+  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {}, cards: {} });
 }
 
 function commit(id, { activity = false } = {}) {
@@ -97,6 +101,21 @@ export const progress = {
     else c.problems[pid] = { status, level, title, at: Date.now() };
     commit(id, { activity: !!status });
   },
+
+  /** Spaced repetition: the scheduler (revision/srs.js) computes the state, this stores it. */
+  rateCard(id, cardId, card) {
+    (chapter(id).cards ??= {})[cardId] = card;
+    commit(id, { activity: true });
+  },
+  card(id, cardId) { return state.chapters[id]?.cards?.[cardId] ?? null; },
+
+  /** A finished interview session. Only the newest MAX_SESSIONS are kept. */
+  addSession(session) {
+    state.sessions[session.at] = session;
+    state.sessions = latestSessions(state.sessions, MAX_SESSIONS);
+    commit(null, { activity: true });
+  },
+  sessions() { return Object.values(state.sessions).sort((a, b) => b.at - a.at); },
 
   problem(id, pid) { return state.chapters[id]?.problems[pid]?.status ?? null; },
   answerFor(id, itemId) { return state.chapters[id]?.quiz.answers[itemId] ?? null; },
@@ -174,6 +193,7 @@ export const progress = {
       n++;
     }
     for (const [d, c] of Object.entries(incoming.days)) state.days[d] = Math.max(state.days[d] ?? 0, c);
+    state.sessions = latestSessions({ ...state.sessions, ...incoming.sessions }, MAX_SESSIONS);
     if (incoming.updatedAt > state.updatedAt && incoming.last) state.last = incoming.last;
     commit(null);
     return { ok: true, message: n ? `Restored ${n} chapter record${n === 1 ? '' : 's'}.` : 'Nothing new: your current progress is already as recent.' };
@@ -204,6 +224,7 @@ function sanitize(x) {
   out.resetAt = Number(x.resetAt) || 0;
   out.last = typeof x.last === 'string' ? x.last : null;
   for (const [d, c] of Object.entries(x.days ?? {})) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number(c) > 0) out.days[d] = Number(c);
+  for (const s of Object.values(x.sessions ?? {})) if (Number(s?.at) > 0 && Array.isArray(s.items)) out.sessions[s.at] = s;
   for (const [id, r] of Object.entries(x.chapters)) {
     if (!r || typeof r !== 'object') continue;
     out.chapters[id] = {
@@ -215,6 +236,7 @@ function sanitize(x) {
       cleared: Object.fromEntries(Object.entries(r.cleared ?? {}).filter(([, at]) => Number(at) > 0)),
       challenge: typeof r.challenge === 'string' ? r.challenge : null,
       problems: Object.fromEntries(Object.entries(r.problems ?? {}).filter(([, p]) => ['attempted', 'solved', 'review'].includes(p?.status))),
+      cards: Object.fromEntries(Object.entries(r.cards ?? {}).filter(([, k]) => Number(k?.due) > 0 && Number(k?.ef) > 0 && Number(k?.at) > 0)),
     };
   }
   return out;

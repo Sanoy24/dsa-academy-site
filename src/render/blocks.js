@@ -23,10 +23,10 @@ function renderBlock(b, h) {
     case 'code': return el('figure', { class: 'block-code' }, codePanel(b.code, { lang: b.lang ?? 'python', highlight: b.highlight }), b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
     case 'figure': return el('figure', { class: 'block-figure' }, el('div', { class: 'figure-surface' }, renderDiagram(b.diagram)), b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
     case 'formula': return el('div', { class: 'formula', role: 'math' }, b.text);
-    case 'table': return el('div', { class: 'table-wrap' }, el('table', { class: stacks(b) ? 'stack' : null },
+    case 'table': return el('div', { class: `table-wrap${isRoomy(b) ? ' roomy' : ''}` }, el('table', { class: stacks(b) ? 'stack' : null },
       b.caption ? el('caption', {}, ...inline(b.caption)) : null,
       el('thead', {}, el('tr', {}, b.head.map((h) => el('th', { scope: 'col' }, ...inline(h))))),
-      el('tbody', {}, b.rows.map((r) => el('tr', {}, r.map((c, i) => el('td', { class: isLong(c) ? 'is-long' : null, 'data-label': plain(b.head[i]) }, ...inline(c))))))));
+      el('tbody', {}, b.rows.map((r) => el('tr', {}, r.map((c, i) => el('td', { class: isLong(c) ? 'is-long' : isMid(c) ? 'is-mid' : null, 'data-label': plain(b.head[i]) }, ...inline(c))))))));
     case 'callout': return el('aside', { class: `callout tone-${b.tone}` },
       el('span', { class: 'callout-label' }, b.title ? inline(b.title) : CALLOUT_LABEL[b.tone] ?? 'Note'),
       ...renderBlocks(b.blocks, Math.max(h + 1, 4)));
@@ -38,8 +38,11 @@ function renderBlock(b, h) {
 }
 
 const isLong = (c) => String(c).length > 60;
+const isMid = (c) => plain(c).length > 24;
+/** Four or more columns with phrases in them need more than the reading column (components.css, .roomy). */
+const isRoomy = (b) => b.head.length > 3 && b.rows.some((r) => r.some(isMid));
 /** Tables that cannot fit a phone turn into labelled rows there (components.css, .stack). */
-const stacks = (b) => b.head.length > 3 || b.rows.some((r) => r.some(isLong));
+const stacks = (b) => b.head.length > 3 || b.rows.some((r) => r.some(b.head.length === 3 ? isMid : isLong));
 const plain = (s) => String(s ?? '').replace(/[`$*]/g, '');
 
 /** Predict-then-check: the reader commits to an answer before seeing it. */
