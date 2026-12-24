@@ -127,6 +127,7 @@ export default {
 
   // E — visuals
   visuals: [
+    { viz: 'stack-queue', state: { mode: 'window-max' }, caption: 'Step through the window maximum. Indices leave the back when dominated and the front when expired, each at most once.' },
     { diagram: A(WIN, [1, 2, 3], { l: 1, r: 3 }), caption: 'Window indices 1–3 of `[1, 3, -1, -3, 5, 3, 6, 7]` ($k = 3$). Every index in it is undominated (3 > −1 > −3), so the deque holds all three, and the maximum 3 is at the front.' },
     { diagram: Q(['5', '3']), caption: 'After index 5 the deque holds indices 4 and 5 (values 5 and 3): the 5 popped −3, −1 and 3 from the back when it arrived (each was older and not larger). The window 3–5 has maximum 5, at the front.' },
     { diagram: A([0, 2, 1, 3], [1, 3], { 'dq front': 1 }), caption: 'Prefix sums of `[2, −1, 2]` are $P = [0, 2, 1, 3]$. With $k = 3$, only $P[3] − P[0] = 3$ reaches $k$, giving length 3. When $P[2] = 1$ arrived, it removed $P[1] = 2$ from the back: a later start with a smaller prefix is better for every future end.' },

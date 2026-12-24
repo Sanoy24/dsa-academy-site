@@ -184,6 +184,7 @@ print(recent)            # deque([3, 4, 5], maxlen=3)` },
 
   // E — visuals
   visuals: [
+    { viz: 'stack-queue', state: { mode: 'two-stacks' }, caption: 'Step through a queue built from two stacks. One dequeue can move many values, but each value moves only once.' },
     { diagram: { kind: 'queue', values: ['A', 'B', 'C', 'D'] }, caption: 'A FIFO queue: A arrived first and leaves first; a new value joins behind D.' },
     { diagram: { kind: 'array', values: ['G', 'H', '·', '·', 'E', 'F'], pointers: { head: 4 }, highlight: [4, 5, 0, 1] }, caption: 'A circular buffer of capacity 6 after wrapping: `head = 4`, `size = 4`, queue E F G H. The back slot is $(4 + 4) \% 6 = 2$.' },
     { diagram: { kind: 'array', values: ['E', 'F', 'G', 'H', '·', '·', '·', '·'], pointers: { head: 0 } }, caption: 'The same queue after growing to capacity 8: the elements are copied in queue order starting at slot 0, so the wrap disappears and `head = 0`.' },

@@ -273,6 +273,13 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 
 /* Hash table: a wrapping row of slots; a chain grows downwards inside its slot. */
 .ht { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.sq-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.sq-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); justify-items: center; }
+.sq-part > .dg-scroll { justify-self: stretch; }
+.sq-label { font: 400 var(--ui-xs)/1.2 var(--font-ui); color: var(--muted); }
+.sq-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-5) var(--space-7); }
+.sq-pair > .sq-part { min-width: 120px; }
+
 .ht-table { display: grid; justify-content: center; gap: var(--space-2); }
 .ht-table.is-old { opacity: 0.65; }
 .ht-label { font: 400 var(--ui-xs)/1.2 var(--font-ui); color: var(--muted); }
