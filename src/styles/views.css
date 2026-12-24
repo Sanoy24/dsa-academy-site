@@ -288,9 +288,37 @@ a.map-cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (hover: none) { .fc-keys { display: none; } }
 .attention li { align-items: start; }
 .attention li > div { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.attention li > div .topic-detail, .coverage .topic-detail { grid-column: auto; }
 .ref-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .ref-block h3 { font-size: var(--h3); font-weight: 600; }
 .ref-block .table-wrap, .ref-block .listing { margin: 0; }
+
+/* Part VIII: drill, challenge sets, coverage, revision plan */
+.drill, .drill-feedback { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.drill h2 { font-size: var(--h2); font-weight: 500; }
+.drill h3 { font-size: var(--h3); font-weight: 600; }
+.drill-options { display: grid; gap: var(--space-2); }
+@media (min-width: 640px) { .drill-options { grid-template-columns: 1fr 1fr; } }
+.drill-option { justify-content: flex-start; text-align: left; height: auto; min-height: 44px; white-space: normal; }
+.drill-option:disabled { opacity: .6; cursor: default; }
+.drill-option.is-correct, .drill-option.is-wrong { opacity: 1; }
+.drill-option.is-correct { border-color: var(--good); background: var(--good-soft); }
+.drill-option.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.drill-feedback { font: 400 var(--ui-sm)/1.6 var(--font-ui); color: var(--ink-2); }
+.drill-feedback:empty { display: none; }
+.drill-feedback strong { color: var(--ink); }
+.set-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.problem .disclosure-body > .problem-list { padding-top: var(--space-4); }
+.coverage, .plan-tasks { list-style: none; margin: 0; padding: 0; }
+.coverage li { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: 1px solid var(--line); font: 400 var(--ui-sm)/1.5 var(--font-ui); }
+.plan-controls { display: grid; gap: var(--space-4); }
+.plan-week { display: grid; gap: var(--space-5); padding-top: var(--space-4); }
+.plan-week h3 { margin: 0 0 var(--space-2); }
+.plan-tasks { display: grid; gap: var(--space-3); }
+.plan-tasks li { display: grid; grid-template-columns: 7ch minmax(0, 1fr); gap: var(--space-3); font: 400 var(--ui-sm)/1.5 var(--font-ui); }
+.plan-tasks li > div { display: grid; gap: 2px; }
+.plan-tasks .topic-detail { grid-column: auto; }
+.plan-min { font-size: var(--ui-xs); color: var(--muted); }
 
 /* Interview */
 .presets, .history, .history ul { list-style: none; margin: 0; padding: 0; }

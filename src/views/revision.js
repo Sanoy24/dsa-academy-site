@@ -10,7 +10,7 @@ import { GRADES, intervalLabel, isDue, schedule } from '../revision/srs.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const NEW_PER_SESSION = 10;
-const written = CHAPTERS.filter((c) => c.content);
+const written = CHAPTERS.filter((c) => c.content && c.kind === 'lesson');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const view = { tab: 'review', deck: '', chapter: '', part: written[0]?.part, ref: 'complexity' };   // kept while the app is open
 

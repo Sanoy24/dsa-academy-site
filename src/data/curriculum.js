@@ -167,12 +167,12 @@ export const CHAPTERS = [
   c('interview', 'mock-interviews', 'Mock Interviews', 'Full simulated rounds with a scoring rubric.', E, ['choosing-patterns', 'interview-code', 'communicating'], { content: 'complete' }),
 
   // ── VIII Mastery & Assessment (app features built in Stage 8, not reading chapters)
-  c('mastery', 'pattern-drill', 'Pattern Recognition Drill', 'See a problem, name the pattern, check your reasoning.', E, ['choosing-patterns'], { kind: 'assessment' }),
-  c('mastery', 'mixed-challenges', 'Mixed Challenge Sets', 'Problems drawn across every part, including advanced sets.', E, ['choosing-patterns'], { kind: 'assessment' }),
-  c('mastery', 'timed-assessments', 'Timed Coding Assessments', 'Interview-length sets against the clock.', E, ['mock-interviews'], { kind: 'assessment' }),
+  c('mastery', 'pattern-drill', 'Pattern Recognition Drill', 'See a problem, name the pattern, check your reasoning.', E, ['choosing-patterns'], { kind: 'assessment', content: 'complete' }),
+  c('mastery', 'mixed-challenges', 'Mixed Challenge Sets', 'Problems drawn across every part, including advanced sets.', E, ['choosing-patterns'], { kind: 'assessment', content: 'complete' }),
+  c('mastery', 'timed-assessments', 'Timed Coding Assessments', 'Interview-length sets against the clock.', E, ['mock-interviews'], { kind: 'assessment', content: 'complete' }),
   c('mastery', 'final-exam', 'Final Exam', 'A comprehensive exam covering every part.', E, ['mixed-challenges'], { kind: 'assessment' }),
-  c('mastery', 'readiness-report', 'Weakness Analysis and Readiness', 'Your weak topics and a readiness score with a clear rubric.', E, [], { kind: 'assessment' }),
-  c('mastery', 'revision-plan', 'Long-Term Revision Plan', 'A spaced schedule built from your own results.', E, [], { kind: 'assessment' }),
+  c('mastery', 'readiness-report', 'Weakness Analysis and Readiness', 'Your weak topics, coverage and pattern accuracy, from your own results.', E, [], { kind: 'assessment', content: 'complete' }),
+  c('mastery', 'revision-plan', 'Long-Term Revision Plan', 'A spaced schedule built from your own results.', E, [], { kind: 'assessment', content: 'complete' }),
 ];
 
 /**

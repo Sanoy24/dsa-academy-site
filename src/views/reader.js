@@ -61,11 +61,11 @@ export function renderStub(id) {
       el('div', { class: 'stub' },
         el('span', { class: 'stub-dot', 'aria-hidden': 'true' }),
         el('div', {},
-          el('p', { class: 'stub-title' }, c.kind === 'assessment' ? 'This assessment is being built.' : 'This chapter is being written.'),
+          el('p', { class: 'stub-title' }, c.kind === 'assessment' ? 'This exam is not open yet.' : 'This chapter is being written.'),
           el('p', {}, c.kind === 'assessment'
-            ? 'Assessments open once the chapters they test are written. Until then, every chapter ends with its own mastery check.'
+            ? ['Meanwhile, test yourself with the ', el('a', { href: '#mixed-challenges' }, 'mixed challenge sets'), ' and the ', el('a', { href: '#timed-assessments' }, 'timed assessments'), '.']
             : 'Chapters are added a few at a time, each with explanations, code you can step through, worked examples, practice problems and a mastery check.'),
-          written.length ? el('p', {}, 'Ready now: ', written.map((w, i) => [i ? ', ' : '', el('a', { href: `#${w.id}` }, `${w.num}. ${w.title}`)]), '.') : null)),
+          c.kind !== 'assessment' && written.length ? el('p', {}, 'Ready now: ', written.map((w, i) => [i ? ', ' : '', el('a', { href: `#${w.id}` }, `${w.num}. ${w.title}`)]), '.') : null)),
       prereqs.length ? el('div', { class: 'stub-prereqs' },
         el('span', { class: 'label' }, 'Builds on'),
         el('ul', {}, prereqs.map((p) => el('li', {}, statusIcon(p.content ? progress.status(p.id) : 'unwritten', progress.readFraction(p.id)), el('a', { href: `#${p.id}` }, `${p.num}. ${p.title}`))))) : null),

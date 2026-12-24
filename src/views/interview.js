@@ -1,6 +1,7 @@
-// Interview mode: a timed set of unseen problems with no hints, patterns or solutions, and a
-// think-aloud checklist. After time is called the solutions open, the reader grades each
-// problem, and the session goes into the history. The running session survives a reload.
+// Timed rounds: unseen problems with no hints, patterns or solutions until time is called.
+// Two modes share the engine. Interview mode adds a think-aloud checklist and is self-graded.
+// The timed coding assessment counts a problem as solved when its tests pass before the clock
+// stops. Both go into the history, and a running session survives a reload.
 import { el, icon } from '../core/dom.js';
 import { inline } from '../render/inline.js';
 import { renderBlocks } from '../render/blocks.js';
@@ -12,8 +13,7 @@ import { storage } from '../core/storage.js';
 import { progress } from '../core/progress.js';
 import { PARTS, chapterById } from '../data/curriculum.js';
 import { PROBLEMS } from './practice.js';
-
-const KEY = 'dsa.interview.v1';
+import { masteryPage } from '../mastery/page.js';
 
 /** Levels are one list per problem, in the order they are asked. */
 const PRESETS = [
@@ -21,6 +21,17 @@ const PRESETS = [
   { id: 'onsite', label: 'Standard round', minutes: 45, slots: [['medium'], ['hard', 'interview']] },
   { id: 'long', label: 'Long round', minutes: 70, slots: [['medium'], ['hard', 'interview'], ['hard', 'interview']] },
 ];
+
+const TESTS = [
+  { id: 'screen', label: 'Screening test', minutes: 30, slots: [['easy', 'medium'], ['medium']] },
+  { id: 'coding', label: 'Coding assessment', minutes: 60, slots: [['medium'], ['medium', 'hard'], ['hard', 'interview']] },
+  { id: 'loop', label: 'Full loop', minutes: 90, slots: [['easy', 'medium'], ['medium'], ['hard'], ['interview']] },
+];
+
+const MODES = {
+  interview: { kind: 'interview', key: 'dsa.interview.v1', presets: PRESETS, checklist: true },
+  test: { kind: 'test', key: 'dsa.test.v1', presets: TESTS, checklist: false, needsTests: true },
+};
 
 const STEPS = [
   ['clarify', 'Clarify', 'Restate the problem. Ask about size limits, empty input, duplicates and ties.'],
@@ -34,8 +45,7 @@ const STEPS = [
 const OUTCOMES = [{ value: 'solved', label: 'Solved it' }, { value: 'partly', label: 'Partly' }, { value: 'no', label: 'Not solved' }];
 const STATUS_OF = { solved: 'solved', partly: 'attempted', no: 'review' };
 
-let current = storage.get(KEY);   // also held here, for browsers that refuse storage
-const save = () => { if (current) storage.set(KEY, current); else storage.remove(KEY); };
+const live = new Map();   // mode kind → session, also held here for browsers that refuse storage
 const source = { pool: '' };
 
 const steps = (item) => STEPS.filter(([id]) => item.checks[id]).length;
@@ -45,8 +55,9 @@ const clock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${M
  * One problem per slot, with tests where possible, never twice from one chapter. Problems not yet
  * tried come first; solved ones are used only if nothing else is left.
  */
-export function pick(preset, pool) {
+export function pick(preset, pool, needsTests = false) {
   const inPool = (p) => {
+    if (needsTests && !p.hasTests) return false;
     const c = chapterById.get(p.chapter);
     if (pool === 'studied') return !!progress.record(p.chapter)?.visitedAt;
     if (pool) return c.part === pool;
@@ -70,8 +81,12 @@ async function problemOf(item) {
   return [...chapter.problems, chapter.assessment.masteryChallenge].find((p) => p.id === item.problem);
 }
 
-/** @returns {{ node: HTMLElement, destroy: () => void }} */
-export function renderInterview() {
+function timedRounds(mode) {
+  let current = live.get(mode.kind) ?? storage.get(mode.key);
+  const save = () => {
+    live.set(mode.kind, current);
+    if (current) storage.set(mode.key, current); else storage.remove(mode.key);
+  };
   let timer = null, shown = 0;
   const body = el('div', { class: 'tab-body' });
   const stop = () => { clearInterval(timer); timer = null; };
@@ -96,7 +111,7 @@ export function renderInterview() {
       options: [{ value: '', label: 'The whole course' }, { value: 'studied', label: 'Chapters you have opened' }, ...PARTS.filter((p) => PROBLEMS.some((x) => chapterById.get(x.chapter).part === p.id) && p.id !== 'interview').map((p) => ({ value: p.id, label: p.title }))],
     });
     const start = (preset) => {
-      const chosen = pick(preset, source.pool);
+      const chosen = pick(preset, source.pool, mode.needsTests);
       if (chosen.length < preset.slots.length) { note.textContent = 'There are not enough problems of the right levels there. Choose a wider source.'; return; }
       current = { preset: preset.label, minutes: preset.minutes, startedAt: Date.now(), finishedAt: 0, items: chosen.map((p) => ({ chapter: p.chapter, problem: p.id, title: p.title, level: p.level, checks: {}, notes: '', outcome: '' })) };
       shown = 0;
@@ -104,10 +119,10 @@ export function renderInterview() {
       draw();
       scrollTo(0, 0);
     };
-    const past = progress.sessions();
+    const past = progress.sessions().filter((s) => (s.kind ?? 'interview') === mode.kind);
     return [
       pool,
-      el('ul', { class: 'presets' }, PRESETS.map((p) => el('li', {},
+      el('ul', { class: 'presets' }, mode.presets.map((p) => el('li', {},
         el('div', {}, el('h3', {}, p.label), el('p', { class: 'muted-p' }, `${p.slots.length} ${p.slots.length === 1 ? 'problem' : 'problems'} · ${p.minutes} minutes · ${p.slots.map((s) => s.join(' or ')).join(', then ')}`)),
         el('button', { class: 'btn btn-primary', type: 'button', onclick: () => start(p) }, 'Start')))),
       note,
@@ -115,7 +130,7 @@ export function renderInterview() {
         sectionHead('History', 'Past sessions'),
         past.length ? el('ul', { class: 'history' }, past.map((s) => el('li', {},
           el('div', { class: 'history-head' }, el('strong', {}, s.preset), el('span', { class: 'topic-detail' }, `${new Date(s.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · ${s.used} of ${s.minutes} min`), el('span', { class: 'mono history-score' }, `${s.items.filter((i) => i.outcome === 'solved').length}/${s.items.length} solved`)),
-          el('ul', {}, s.items.map((i) => el('li', {}, el('a', { href: `#${i.chapter}` }, ...inline(i.title)), el('span', { class: 'topic-detail' }, `${OUTCOMES.find((o) => o.value === i.outcome)?.label ?? ''} · ${i.steps}/${STEPS.length} steps`)))))))
+          el('ul', {}, s.items.map((i) => el('li', {}, el('a', { href: `#${i.chapter}` }, ...inline(i.title)), el('span', { class: 'topic-detail' }, `${OUTCOMES.find((o) => o.value === i.outcome)?.label ?? ''}${mode.checklist ? ` · ${i.steps}/${STEPS.length} steps` : ''}`)))))))
           : el('p', { class: 'muted-p' }, 'No sessions yet. Your results and how long you took are listed here.')),
     ];
   }
@@ -158,7 +173,7 @@ export function renderInterview() {
   function attempt(item) {
     const panel = el('div', { class: 'iv-problem' }, el('p', { class: 'muted-p', role: 'status' }, 'Loading the problem…'));
     problemOf(item).then((p) => {
-      const notes = el('textarea', { class: 'answer-box', rows: 5, 'aria-label': 'Your notes', placeholder: 'Notes: questions you would ask, your approach, the complexity…' });
+      const notes = el('textarea', { class: 'answer-box', rows: 5, 'aria-label': 'Your notes', placeholder: mode.checklist ? 'Notes: questions you would ask, your approach, the complexity…' : 'Notes: your approach and its complexity…' });
       notes.value = item.notes;
       notes.addEventListener('input', () => { item.notes = notes.value; save(); });
       panel.replaceChildren(
@@ -169,15 +184,21 @@ export function renderInterview() {
           el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Input'), el('code', { class: 'io-v' }, x.input)),
           el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Output'), el('code', { class: 'io-v' }, x.output))))),
         el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Constraints'), el('ul', { class: 'constraints' }, p.constraints.map((c) => el('li', {}, ...inline(c))))),
-        el('fieldset', { class: 'iv-steps' }, el('legend', { class: 'label' }, 'Think aloud: tick each step as you say it'),
+        mode.checklist ? el('fieldset', { class: 'iv-steps' }, el('legend', { class: 'label' }, 'Think aloud: tick each step as you say it'),
           STEPS.map(([id, name, how]) => {
             const box = el('input', { type: 'checkbox' });
             box.checked = !!item.checks[id];
             box.addEventListener('change', () => { item.checks[id] = box.checked; save(); });
             return el('label', { class: 'iv-step' }, box, el('span', {}, el('strong', {}, name), ' ', how));
-          })),
+          })) : '',
         notes,
-        p.tests?.length ? playground({ key: `iv.${current.startedAt}.${p.id}`, summary: 'Write and run your solution', starter: async () => (await import('../playground/starters.js')).default[p.id] ?? '', tests: p.tests }) : el('p', { class: 'muted-p' }, 'This problem has no automatic tests: write your solution in the notes and trace it by hand.'));
+        p.tests?.length ? playground({ key: `iv.${current.startedAt}.${p.id}`, summary: 'Write and run your solution', starter: async () => (await import('../playground/starters.js')).default[p.id] ?? '', tests: p.tests,
+          onRun: ({ passed }) => {
+            if (!current || current.finishedAt || Date.now() > current.startedAt + current.minutes * 60_000) return;
+            item.ran = true;
+            if (passed) item.passed = true;
+            save();
+          } }) : el('p', { class: 'muted-p' }, 'This problem has no automatic tests: write your solution in the notes and trace it by hand.'));
     }).catch((e) => { console.error(e); panel.replaceChildren(el('p', { class: 'muted-p' }, 'This problem could not load. Reload the page; the session is kept.')); });
     return panel;
   }
@@ -185,6 +206,7 @@ export function renderInterview() {
   function review() {
     const used = Math.max(1, Math.round((current.finishedAt - current.startedAt) / 60_000));
     const note = el('p', { class: 'practice-line', 'aria-live': 'polite' });
+    if (!mode.checklist) for (const i of current.items) if (i.passed) i.outcome = 'solved';
     const record = () => {
       if (current.items.some((i) => !i.outcome)) { note.textContent = 'Grade every problem first: be honest, the history is only for you.'; return; }
       for (const i of current.items) {
@@ -193,14 +215,14 @@ export function renderInterview() {
           progress.setProblem(i.chapter, i.problem, { level: i.level, title: i.title }, STATUS_OF[i.outcome]);
         storage.remove(`dsa.code.iv.${current.startedAt}.${i.problem}`);
       }
-      progress.addSession({ at: current.startedAt, preset: current.preset, minutes: current.minutes, used, items: current.items.map((i) => ({ chapter: i.chapter, problem: i.problem, title: i.title, level: i.level, outcome: i.outcome, steps: steps(i) })) });
+      progress.addSession({ at: current.startedAt, kind: mode.kind, preset: current.preset, minutes: current.minutes, used, items: current.items.map((i) => ({ chapter: i.chapter, problem: i.problem, title: i.title, level: i.level, outcome: i.outcome, steps: steps(i) })) });
       current = null;
       save();
       draw();
       scrollTo(0, 0);
     };
     return [
-      el('p', { class: 'practice-line' }, el('strong', {}, `Time used: ${used} of ${current.minutes} minutes.`), ' Compare your approach with the solutions, then grade yourself. “Not solved” puts the problem on your review list.'),
+      el('p', { class: 'practice-line' }, el('strong', {}, `Time used: ${used} of ${current.minutes} minutes.`), mode.checklist ? ' Compare your approach with the solutions, then grade yourself. “Not solved” puts the problem on your review list.' : ` Tests passed in time on ${current.items.filter((i) => i.passed).length} of ${current.items.length}. Grade the rest yourself: “Not solved” puts a problem on your review list.`),
       ...current.items.map((item, n) => {
         const slot = el('div', {}, el('p', { class: 'muted-p', role: 'status' }, 'Loading the solutions…'));
         problemOf(item).then((p) => slot.replaceChildren(renderProblem(p, { chapterId: item.chapter, codeKey: `iv.${current?.startedAt}.${p.id}` })))
@@ -208,11 +230,13 @@ export function renderInterview() {
         const missed = STEPS.filter(([id]) => !item.checks[id]).map(([, name]) => name.toLowerCase());
         return el('section', { class: 'iv-review' },
           el('h2', {}, `Problem ${n + 1}: `, ...inline(item.title)),
-          el('p', { class: 'topic-detail' }, `${steps(item)} of ${STEPS.length} steps spoken.${missed.length ? ` Skipped: ${missed.join(', ')}.` : ''}`),
+          mode.checklist ? el('p', { class: 'topic-detail' }, `${steps(item)} of ${STEPS.length} steps spoken.${missed.length ? ` Skipped: ${missed.join(', ')}.` : ''}`) : null,
           item.notes ? el('pre', { class: 'iv-notes' }, item.notes) : null,
           slot,
-          el('div', { class: 'problem-foot' }, el('span', { class: 'label' }, 'How did it go?'),
-            segmented({ label: `Result for ${item.title}`, value: item.outcome, options: OUTCOMES, onChange: (v) => { item.outcome = v; save(); } })));
+          !mode.checklist && item.passed ? el('p', { class: 'practice-line' }, el('strong', {}, 'Solved: all tests passed before time was called.'))
+            : el('div', { class: 'problem-foot' }, el('span', { class: 'label' }, 'How did it go?'),
+              // A test is "solved" only by passing; self-report is allowed if the code never ran.
+              segmented({ label: `Result for ${item.title}`, value: item.outcome, options: OUTCOMES.filter((o) => mode.checklist || !item.ran || o.value !== 'solved'), onChange: (v) => { item.outcome = v; save(); } })));
       }),
       note,
       el('div', { class: 'more-row' }, el('button', { class: 'btn btn-primary', type: 'button', onclick: record }, icon('check'), 'Save to history')),
@@ -220,6 +244,12 @@ export function renderInterview() {
   }
 
   draw();
+  return { body, destroy: stop };
+}
+
+/** @returns {{ node: HTMLElement, destroy: () => void }} */
+export function renderInterview() {
+  const { body, destroy } = timedRounds(MODES.interview);
   return {
     node: el('article', { class: 'article app-page' },
       el('header', { class: 'page-head' },
@@ -227,6 +257,12 @@ export function renderInterview() {
         el('h1', { class: 'page-title' }, 'Solve it out loud, on the clock'),
         el('p', { class: 'dek' }, 'No hints, no pattern names and no solutions until time is called. Talk through every step as if someone is listening.')),
       body),
-    destroy: stop,
+    destroy,
   };
+}
+
+/** The Part VIII timed coding assessment. */
+export function renderTimed() {
+  const { body, destroy } = timedRounds(MODES.test);
+  return { node: masteryPage('timed-assessments', { title: 'Timed coding assessments', dek: 'A fixed time, several problems, and tests that decide what counts. No hints, pattern names or solutions until the clock stops.' }, body), destroy };
 }

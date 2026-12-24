@@ -37,14 +37,15 @@ export function courseMap(currentId) {
 
   const parts = PARTS.map((p) => {
     const chs = numbered.filter((c) => c.part === p.id);
-    const written = chs.filter((c) => c.content);
+    const lessons = chs.filter((c) => c.kind === 'lesson');
+    const written = lessons.filter((c) => c.content);
     const mastered = chs.filter((c) => progress.status(c.id) === 'mastered').length;
     const listId = `dl-${p.id}`;
     const open = openSet.has(p.id);
     const btn = el('button', { class: 'dl-part-btn', type: 'button', 'aria-expanded': String(open), 'aria-controls': listId },
       el('span', { class: 'dl-roman' }, p.num),
       el('span', { class: 'dl-part-title' }, p.title),
-      el('span', { class: 'dl-part-count mono', title: `${mastered} mastered of ${chs.length}` }, written.length ? `${mastered}/${chs.length}` : ''),
+      el('span', { class: 'dl-part-count mono', title: `${mastered} mastered of ${lessons.length}` }, written.length ? `${mastered}/${lessons.length}` : ''),
       el('span', { class: 'dl-chev', 'aria-hidden': 'true' }, icon('chev')));
     const list = el('ol', { id: listId, hidden: !open }, chs.map((c) => row(c, currentId)));
     btn.addEventListener('click', () => {

@@ -34,7 +34,7 @@ const syncText = () => ({
 
 function collect() {
   const st = progress.state;
-  const ids = Object.keys(st.chapters).filter((id) => chapterById.has(id));
+  const ids = Object.keys(st.chapters).filter((id) => chapterById.get(id)?.kind === 'lesson');
   const started = ids.filter((id) => progress.status(id) === 'started');
   const mastered = ids.filter((id) => progress.status(id) === 'mastered');
   const weak = ids.filter((id) => progress.isWeak(id));
@@ -109,7 +109,7 @@ function courseMapSection() {
       return el('div', { class: 'map-row' },
         el('span', { class: 'map-part' }, el('span', { class: 'dl-roman' }, p.num), el('span', { class: 'map-part-title' }, p.title)),
         el('span', { class: 'map-cells' }, chs.map(cell)),
-        el('span', { class: 'map-count mono' }, `${done}/${chs.length}`));
+        el('span', { class: 'map-count mono' }, p.id === 'mastery' ? '' : `${done}/${chs.length}`));
     })),
     el('p', { class: 'map-key' },
       el('span', {}, el('i', { class: 'map-cell is-mastered' }), 'Mastered'),
@@ -139,7 +139,8 @@ function topics(d) {
     el('div', { class: 'topic-cols' },
       col('In progress', d.started, (id) => item(id, `${Math.round(progress.readFraction(id) * 100)}% read · ${score(id)}`), 'No chapter in progress.'),
       col('Mastered', d.mastered, (id) => item(id, score(id)), 'None yet. Finish a mastery check to see a chapter here.'),
-      col('Needs review', d.weak, (id) => item(id, weakWhy(id)), 'Nothing flagged. Chapters appear here when answers fall under 60% correct or you mark a problem for review.')));
+      col('Needs review', d.weak, (id) => item(id, weakWhy(id)), 'Nothing flagged. Chapters appear here when answers fall under 60% correct or you mark a problem for review.')),
+    el('p', { class: 'page-aside' }, el('a', { href: '#readiness-report' }, 'Full weakness analysis', icon('arrow'))));
 }
 
 function problemStats(d) {

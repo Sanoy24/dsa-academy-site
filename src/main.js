@@ -10,6 +10,7 @@ import { renderDashboard } from './views/dashboard.js';
 import { renderPractice } from './views/practice.js';
 import { renderRevision } from './views/revision.js';
 import { renderInterview } from './views/interview.js';
+import { MASTERY_VIEWS } from './mastery/index.js';
 import { runEnvChecks } from './core/env-check.js';
 import { progress } from './core/progress.js';
 import { startSync } from './core/sync.js';
@@ -51,6 +52,10 @@ async function openChapter(id) {
   const meta = chapterById.get(id);
   const mine = ++token;
   if (!meta.content) return show(renderStub(id), { id, crumbText: meta.title });
+  if (id in MASTERY_VIEWS) {
+    const page = MASTERY_VIEWS[id]();
+    return show(page.node, { id, crumbText: meta.title }, page.destroy);
+  }
   show(renderLoading(id), { id, crumbText: meta.title });
   try {
     const { chapter, problems } = await loadChapter(id);
