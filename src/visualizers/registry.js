@@ -16,6 +16,7 @@ import { mount as dijkstra } from './dijkstra.js';
 import { mount as bst } from './bst.js';
 import { mount as hashTable } from './hash-table.js';
 import { mount as stackQueue } from './stack-queue.js';
+import { mount as arrayPointers } from './array-pointers.js';
 
 const REGISTRY = {
   'find-game': findGame,
@@ -32,6 +33,7 @@ const REGISTRY = {
   bst,
   'hash-table': hashTable,
   'stack-queue': stackQueue,
+  'array-pointers': arrayPointers,
 };
 
 export function mountViz(id, state) {

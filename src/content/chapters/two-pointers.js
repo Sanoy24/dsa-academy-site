@@ -156,7 +156,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([1, 3, 4, 6, 8, 11], [2, 3], { l: 2, r: 3 }), caption: 'Pair sum with target 10 on `[1, 3, 4, 6, 8, 11]`, at the last step: `l` and `r` have converged on 4 + 6 = 10.' },
+    { viz: 'array-pointers', state: { mode: 'pair' }, caption: 'The converging scan, with every pair drawn as a cell. Each move crosses out a whole row or column, and the line under the figure says why that is safe. **Container with most water** uses the same argument on areas.' },
     { diagram: SUMS([[0, 5], [0, 4], [1, 4], [1, 3], [2, 3]]), caption: 'The same search as a walk through the sorted matrix of pair sums: start top-right, go left when the sum is too big, down when it is too small. At most $n − 1$ moves, because each removes a row or a column.' },
     { diagram: A([1, 1, 2, 2, 3, 3, 3, 3, 4], [0, 1, 2, 3, 4, 5], { w: 6, r: 8 }), caption: 'Keeping at most 2 copies of each value in `[1, 1, 1, 2, 2, 3, 3, 3, 4]` (listing 5), just before the last step. The kept part `a[:w]` (highlighted) is `[1, 1, 2, 2, 3, 3]`; positions 6 and 7 are leftovers. The reader is at 4, which differs from `a[w − 2] = 3`, so it is written at position 6 and the result is `[1, 1, 2, 2, 3, 3, 4]`.' },
   ],

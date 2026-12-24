@@ -322,3 +322,25 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .dpt-cell.is-pick { border-style: solid; background: var(--accent-soft); }
 .dpt-cell.is-path { border: 2px solid var(--good); background: var(--good-soft); }
 .dpt-cell.is-cur { border: 2px solid var(--mark); background: var(--mark-soft); }
+
+/* Array pointers: line heights with the water between l and r, and a grid of every pair. */
+.ap-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.ap-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); justify-items: center; }
+.ap-part > .dg-scroll, .ap-water { justify-self: stretch; }
+.ap-label { font: 400 var(--ui-xs)/1.2 var(--font-ui); color: var(--muted); text-align: center; }
+.ap-water { display: grid; gap: var(--space-2); max-width: calc(var(--n) * 56px); width: 100%; margin-inline: auto; }
+.ap-bars { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 130px; border-bottom: 1px solid var(--line); }
+.ap-col { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
+.ap-bar { width: 6px; min-height: 2px; border-radius: 2px 2px 0 0; background: var(--muted); }
+.ap-col.is-end .ap-bar { background: var(--accent); }
+.ap-fill { position: absolute; bottom: 0; background: var(--accent-soft); border-top: 2px solid var(--accent); }
+.ap-axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); text-align: center; font: 600 12.5px/1.3 var(--font-mono); color: var(--ink); }
+.ap-axis span { display: grid; }
+.ap-axis small { font: 400 10.5px/1.3 var(--font-mono); color: var(--muted); }
+.ap-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 40px)); justify-content: center; justify-self: stretch; gap: 3px; }
+.ap-head { display: grid; place-content: center; font: 400 10px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.ap-pair { display: grid; place-content: center; min-height: 28px; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--raised); font: 600 11.5px/1 var(--font-mono); color: var(--ink); }
+.ap-pair.is-out { border-style: dashed; background: transparent; color: var(--muted); opacity: 0.45; }
+.ap-pair.is-new { border: 2px dashed var(--accent); background: var(--accent-soft); }
+.ap-pair.is-now { border: 2px solid var(--mark); background: var(--mark-soft); }
+.ap-pair.is-hit { border: 2px solid var(--good); background: var(--good-soft); }
