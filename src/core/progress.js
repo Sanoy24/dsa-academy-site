@@ -10,7 +10,7 @@ export const MASTERY_THRESHOLD = 0.8;   // share of the chapter's questions answ
 export const WEAK_THRESHOLD = 0.6;
 
 /**
- * @typedef {{ ok: boolean, choice?: string|number|boolean, at: number }} Answer
+ * @typedef {{ ok: boolean, choice?: string|number|boolean|object, at: number }} Answer   object: a final exam paper (mastery/exam-score.js)
  * @typedef {'attempted'|'solved'|'review'} ProblemStatus
  * @typedef {{ status: ProblemStatus, level: string, title?: string, at: number }} ProblemRecord
  * @typedef {{

@@ -648,5 +648,11 @@ export default {
 "union-find/islands-ii": "def num_islands2(R, C, positions):\n    pass  # your code here\n",
 "union-find/evaluate-division": "def calc_equation(equations, values, queries):\n    pass  # your code here\n",
 "union-find/most-stones-removed": "def remove_stones(stones):\n    pass  # your code here\n",
-"union-find/edge-limited-paths": "def distance_limited_paths_exist(n, edge_list, queries):\n    pass  # your code here\n"
+"union-find/edge-limited-paths": "def distance_limited_paths_exist(n, edge_list, queries):\n    pass  # your code here\n",
+"final-exam/badge-alerts": "def badge_alerts(swipes):\n    pass  # your code here\n",
+"final-exam/charging-stop": "import heapq\n\ndef fastest_with_charge(n, roads, start, goal, chargers):\n    pass  # your code here\n",
+"final-exam/reading-days": "def least_penalty(chapters, cap):\n    pass  # your code here\n",
+"final-exam/checkout-counters": "def assign_counters(k, times):\n    pass  # your code here\n",
+"final-exam/fire-escape": "def escape_time(grid):\n    pass  # your code here\n",
+"final-exam/two-lanes": "def cheapest_drive(a, b, fee, k):\n    pass  # your code here\n"
 };

@@ -81,15 +81,44 @@ async function problemOf(item) {
   return [...chapter.problems, chapter.assessment.masteryChallenge].find((p) => p.id === item.problem);
 }
 
+/** A running clock. `stop` must be called when the page goes away. */
+export function countdown(end, onEnd) {
+  const time = el('span', { class: 'iv-time mono', role: 'timer' });
+  const warn = el('span', { class: 'sr-only', 'aria-live': 'assertive' });
+  let warned = false, timer = null;
+  const stop = () => clearInterval(timer);
+  const tick = () => {
+    const left = end - Date.now();
+    time.textContent = clock(left);
+    time.classList.toggle('is-low', left <= 5 * 60_000);
+    if (!warned && left <= 5 * 60_000 && left > 0) { warned = true; warn.textContent = 'Five minutes left.'; }
+    if (left <= 0) { stop(); onEnd(); }
+  };
+  tick();
+  if (end > Date.now()) timer = setInterval(tick, 1000);
+  return { nodes: [time, warn], stop };
+}
+
+/** A problem as an interviewer gives it: no patterns, hints or solutions. */
+export const bareProblem = (p) => [
+  el('h2', {}, ...inline(p.title)),
+  el('p', {}, levelBadge(p.level)),
+  el('div', { class: 'problem-statement' }, renderBlocks(p.statement, 3)),
+  el('div', { class: 'examples' }, p.examples.map((x) => el('div', { class: 'example' },
+    el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Input'), el('code', { class: 'io-v' }, x.input)),
+    el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Output'), el('code', { class: 'io-v' }, x.output))))),
+  el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Constraints'), el('ul', { class: 'constraints' }, p.constraints.map((c) => el('li', {}, ...inline(c))))),
+];
+
 function timedRounds(mode) {
   let current = live.get(mode.kind) ?? storage.get(mode.key);
   const save = () => {
     live.set(mode.kind, current);
     if (current) storage.set(mode.key, current); else storage.remove(mode.key);
   };
-  let timer = null, shown = 0;
+  let stopClock = null, shown = 0;
   const body = el('div', { class: 'tab-body' });
-  const stop = () => { clearInterval(timer); timer = null; };
+  const stop = () => { stopClock?.(); stopClock = null; };
 
   function draw() {
     stop();
@@ -136,19 +165,8 @@ function timedRounds(mode) {
   }
 
   function running() {
-    const time = el('span', { class: 'iv-time mono', role: 'timer' });
-    const warn = el('span', { class: 'sr-only', 'aria-live': 'assertive' });
-    const end = current.startedAt + current.minutes * 60_000;
-    let warned = false;
-    const tick = () => {
-      const left = end - Date.now();
-      time.textContent = clock(left);
-      time.classList.toggle('is-low', left <= 5 * 60_000);
-      if (!warned && left <= 5 * 60_000 && left > 0) { warned = true; warn.textContent = 'Five minutes left.'; }
-      if (left <= 0) { finish(); draw(); scrollTo(0, 0); }
-    };
-    tick();
-    timer = setInterval(tick, 1000);
+    const time = countdown(current.startedAt + current.minutes * 60_000, () => { finish(); draw(); scrollTo(0, 0); });
+    stopClock = time.stop;
 
     const panels = el('div', {});
     const open = new Map();   // index → built panel, so editors keep their content across tabs
@@ -162,7 +180,7 @@ function timedRounds(mode) {
       : null;
     show(Math.min(shown, current.items.length - 1));
     return [
-      el('div', { class: 'iv-bar' }, time, warn, el('span', { class: 'topic-detail' }, current.preset),
+      el('div', { class: 'iv-bar' }, time.nodes, el('span', { class: 'topic-detail' }, current.preset),
         confirmButton({ label: 'Finish now', confirmLabel: 'Finish', message: 'End the session and see the solutions?', tone: 'primary', onConfirm: () => { finish(); draw(); scrollTo(0, 0); } })),
       tabs, panels,
       el('div', { class: 'iv-abandon' }, confirmButton({ label: 'Discard session', confirmLabel: 'Discard', message: 'Drop this session without recording it?', onConfirm: () => { current = null; save(); draw(); } })),
@@ -177,13 +195,7 @@ function timedRounds(mode) {
       notes.value = item.notes;
       notes.addEventListener('input', () => { item.notes = notes.value; save(); });
       panel.replaceChildren(
-        el('h2', {}, ...inline(p.title)),
-        el('p', {}, levelBadge(p.level)),
-        el('div', { class: 'problem-statement' }, renderBlocks(p.statement, 3)),
-        el('div', { class: 'examples' }, p.examples.map((x) => el('div', { class: 'example' },
-          el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Input'), el('code', { class: 'io-v' }, x.input)),
-          el('div', { class: 'io' }, el('span', { class: 'io-k' }, 'Output'), el('code', { class: 'io-v' }, x.output))))),
-        el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Constraints'), el('ul', { class: 'constraints' }, p.constraints.map((c) => el('li', {}, ...inline(c))))),
+        ...bareProblem(p),
         mode.checklist ? el('fieldset', { class: 'iv-steps' }, el('legend', { class: 'label' }, 'Think aloud: tick each step as you say it'),
           STEPS.map(([id, name, how]) => {
             const box = el('input', { type: 'checkbox' });

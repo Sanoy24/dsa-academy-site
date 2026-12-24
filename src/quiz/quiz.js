@@ -27,12 +27,26 @@ export function optionOrder(n, key) {
   return order;
 }
 
+const accepted = (item) => (item.type === 'trace' ? [item.answer] : item.accept);
+
+/** Is this choice right? A choice is an authored option index, or the typed text. */
+export function isCorrect(item, choice) {
+  if (item.type === 'truefalse') return choice === (item.answer ? 0 : 1);
+  if (item.options) return !!item.options[choice]?.correct;
+  return typeof choice === 'string' && accepted(item).some((a) => norm(a) === norm(choice));
+}
+
 /**
+ * By default an answer is checked at once and saved to progress. An exam passes `onChoose`
+ * instead: nothing is checked, and every change is reported. To show a marked exam it passes
+ * `review`: the choice made then, or null for a question left open.
  * @param {import('../content/schema.js').QuizItem} item
- * @param {{ chapterId: string, number: number, onAnswer?: () => void }} opts
+ * @param {{ chapterId: string, number: number, onAnswer?: () => void, onChoose?: (choice: number|string) => void,
+ *   chosen?: number|string, review?: number|string|null }} opts
  */
-export function renderQuizItem(item, { chapterId, number, onAnswer }) {
-  const saved = progress.answerFor(chapterId, item.id);
+export function renderQuizItem(item, { chapterId, number, onAnswer, onChoose, chosen: pending, review }) {
+  const reviewing = review !== undefined;
+  const saved = onChoose || reviewing ? null : progress.answerFor(chapterId, item.id);
   const wrap = el('div', { class: 'quiz-item', id: `q-${item.id}` });
   const head = el('div', { class: 'quiz-head' }, el('span', { class: 'quiz-num mono' }, String(number)), el('span', { class: 'label' }, KIND[item.type] ?? 'Question'));
   const feedback = el('div', { class: 'quiz-feedback', 'aria-live': 'polite' });
@@ -61,9 +75,10 @@ export function renderQuizItem(item, { chapterId, number, onAnswer }) {
         el('span', { class: 'opt-body' }, el('span', { class: 'opt-text' }, ...inline(o.text)), why));
       return { row, input, why, o, i };
     });
-    const check = el('button', { class: 'btn btn-primary', type: 'submit', disabled: true }, 'Check');
-    const form = el('form', { class: 'quiz-form' }, el('div', { class: 'quiz-options', role: 'radiogroup', 'aria-label': 'Answer options' }, rows.map((r) => r.row)), el('div', { class: 'quiz-actions' }, check), feedback);
-    form.addEventListener('change', () => { check.disabled = false; });
+    const check = onChoose ? null : el('button', { class: 'btn btn-primary', type: 'submit', disabled: true }, 'Check');
+    const form = el('form', { class: 'quiz-form' }, el('div', { class: 'quiz-options', role: 'radiogroup', 'aria-label': 'Answer options' }, rows.map((r) => r.row)), check && el('div', { class: 'quiz-actions' }, check), feedback);
+    form.addEventListener('change', () => { if (onChoose) onChoose(rows.find((r) => r.input.checked).i); else check.disabled = false; });
+    if (onChoose) for (const r of rows) r.input.checked = r.i === pending;
     const reveal = (chosen) => {
       const ok = !!options[chosen]?.correct;
       rows.forEach((r) => {
@@ -79,34 +94,36 @@ export function renderQuizItem(item, { chapterId, number, onAnswer }) {
       check.remove();
       const others = item.type === 'truefalse' ? [] : rows.filter((r) => r.why.hidden);
       feedback.replaceChildren(
-        el('p', { class: 'verdict' }, ok ? 'Correct.' : 'Not quite. The correct answer is marked.'),
+        el('p', { class: 'verdict' }, ok ? 'Correct.' : `${chosen == null ? 'Not answered.' : 'Not quite.'} The correct answer is marked.`),
         others.length ? disclosure({ summary: 'Why the other options are wrong', body: others.map((r) => el('p', {}, el('strong', {}, ...inline(r.o.text)), el('br'), ...inline(r.o.why))) }) : null);
       setResult(ok);
       return ok;
     };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (onChoose) return;
       const chosen = rows.find((r) => r.input.checked)?.i;
       if (chosen === undefined) return;
       record(reveal(chosen), chosen);
     });
     wrap.append(form);
-    if (saved && Number.isInteger(saved.choice)) reveal(saved.choice);
+    if (reviewing) reveal(review);
+    else if (saved && Number.isInteger(saved.choice)) reveal(saved.choice);
     return wrap;
   }
 
   // short + trace: typed answers
-  const accept = item.type === 'trace' ? [item.answer] : item.accept;
+  const accept = accepted(item);
   const id = `in-${item.id}`;
   const input = el('input', { id, class: 'predict-input mono', autocomplete: 'off', spellcheck: 'false', placeholder: item.type === 'trace' ? 'What does it print?' : 'Your answer' });
-  const check = el('button', { class: 'btn btn-primary', type: 'submit' }, 'Check');
+  const check = onChoose ? null : el('button', { class: 'btn btn-primary', type: 'submit' }, 'Check');
   const reveal = (value) => {
-    const ok = accept.some((a) => norm(a) === norm(value));
-    input.value = value;
+    const ok = isCorrect(item, value);
+    input.value = value ?? '';
     input.disabled = true;
     check.remove();
     feedback.replaceChildren(
-      el('p', { class: 'verdict' }, ok ? 'Correct.' : 'Not quite.', ok ? null : el('span', {}, ' Expected: ', el('code', {}, accept[0]))),
+      el('p', { class: 'verdict' }, ok ? 'Correct.' : value ? 'Not quite.' : 'Not answered.', ok ? null : el('span', {}, ' Expected: ', el('code', {}, accept[0]))),
       el('p', {}, ...inline(item.why)));
     setResult(ok);
     return ok;
@@ -116,11 +133,17 @@ export function renderQuizItem(item, { chapterId, number, onAnswer }) {
     el('div', { class: 'predict-row' }, input, check), feedback);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (onChoose) return;
     if (!input.value.trim()) { input.focus(); return; }
     const v = input.value;
     record(reveal(v), v);
   });
   wrap.append(form);
-  if (saved && typeof saved.choice === 'string') reveal(saved.choice);
+  if (onChoose) {
+    input.value = pending ?? '';
+    input.addEventListener('input', () => onChoose(input.value));
+  }
+  if (reviewing) reveal(review);
+  else if (saved && typeof saved.choice === 'string') reveal(saved.choice);
   return wrap;
 }

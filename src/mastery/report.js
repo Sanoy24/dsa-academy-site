@@ -1,10 +1,11 @@
-// Weakness analysis report, generated from everything in the progress store.
+// Readiness score and weakness analysis, generated from everything in the progress store.
 import { el, icon } from '../core/dom.js';
-import { meter, sectionHead, statusIcon } from '../ui/kit.js';
+import { disclosure, meter, sectionHead, statusIcon } from '../ui/kit.js';
 import { progress } from '../core/progress.js';
 import { PROBLEMS } from '../views/practice.js';
 import { PARTS, CHAPTERS, PATTERNS, chapterById } from '../data/curriculum.js';
 import { analyze, FIX_BELOW } from './analysis.js';
+import { BANDS, readiness } from './readiness.js';
 import { masteryPage } from './page.js';
 
 const SHOWN = 12;
@@ -15,6 +16,31 @@ export const currentReport = () => analyze({ state: progress.state, chapters: CH
 const table = (head, rows) => el('div', { class: 'table-wrap' }, el('table', { class: 'stats-table' },
   el('thead', {}, el('tr', {}, head.map((h) => el('th', { scope: 'col' }, h)))),
   el('tbody', {}, rows.map(([first, ...rest]) => el('tr', {}, el('th', { scope: 'row' }, first), rest.map((v) => el('td', { class: 'mono' }, v)))))));
+
+function scoreSection(r) {
+  const s = readiness({ report: r, state: progress.state, problems: PROBLEMS, patternCount: PATTERNS.length });
+  const gaps = s.parts.map((p) => ({ ...p, gap: p.max - p.points })).filter((p) => p.gap >= 0.5).sort((a, b) => b.gap - a.gap);
+  const num = (n) => String(Math.round(n * 10) / 10);
+  return el('section', { class: 'dash-section' },
+    sectionHead('Readiness', 'Your interview-readiness score'),
+    el('div', { class: 'score' },
+      el('div', { class: 'score-row' }, el('span', { class: 'fig-value mono' }, `${s.score}/100`), el('span', { class: 'score-num' }, s.band.name)),
+      meter(s.score / 100, { label: 'Readiness score', tone: s.band === BANDS[0] ? 'good' : 'accent' }),
+      el('p', { class: 'score-msg' }, s.held ? 'You have the points for “Interview ready”, but not every condition below is met yet.' : s.band.note)),
+    el('ul', { class: 'coverage' }, s.parts.map((p) => el('li', {},
+      el('div', { class: 'history-head' }, el('strong', {}, p.title), el('span', { class: 'mono history-score' }, `${num(p.points)}/${p.max}`)),
+      meter(p.points / p.max, { label: p.title, tone: p.points === p.max ? 'good' : 'accent' }),
+      el('span', { class: 'topic-detail' }, p.detail)))),
+    gaps.length ? el('p', { class: 'page-aside' }, el('a', { href: gaps[0].href }, `Most to gain: ${gaps[0].action.toLowerCase()} (up to ${num(gaps[0].gap)} points)`, icon('arrow'))) : null,
+    disclosure({ summary: 'How the score works', body: [
+      el('p', {}, 'The score adds up five kinds of evidence from your own results. Reading alone earns nothing.'),
+      el('ul', {}, s.parts.map((p) => el('li', {}, el('strong', {}, `${p.title}, ${p.max} points. `), p.rule))),
+      el('p', {}, el('strong', {}, 'Bands. '), `${BANDS.map((b, i) => `${b.name}: ${i ? `${b.from} to ${BANDS[i - 1].from - 1}` : `${b.from} or more`}`).join('. ')}.`),
+      el('p', {}, el('strong', {}, `“${BANDS[0].name}” also needs all of these. `), 'Points from one area cannot make up for them.'),
+      el('ul', { class: 'topic-list' }, s.conditions.map((c) => el('li', {}, statusIcon(c.ok ? 'mastered' : 'none', 0, c.ok ? 'Met' : 'Not met'), el('span', {}, c.text)))),
+      el('p', {}, el('strong', {}, 'What it cannot tell you. '), 'The weights are a judgement, not a statistic, and the score is not the chance of an offer. Some of the evidence is what you marked yourself, so it is only as honest as you are. It does not measure how well you explain your thinking: practise that aloud, with another person if you can.'),
+    ] }));
+}
 
 function build() {
   const r = currentReport();
@@ -27,6 +53,7 @@ function build() {
   const done = essential.filter((c) => c.status === 'mastered').length;
 
   return [
+    scoreSection(r),
     el('section', { class: 'dash-section figures', 'aria-label': 'Summary figures' },
       fig(`${done}/${essential.length}`, 'essential chapters mastered', 'the interview-critical core'),
       fig(pct(sum('correct'), sum('answered')), 'questions correct', sum('answered') ? `${sum('correct')} of ${sum('answered')} answered` : 'none answered yet'),
@@ -35,7 +62,7 @@ function build() {
 
     el('section', { class: 'dash-section' },
       sectionHead('Weak topics', 'What is holding you back'),
-      el('p', { class: 'section-note' }, `Ranked by severity. A chapter is listed when fewer than ${FIX_BELOW * 100}% of at least three answers are correct, a problem is marked for review or was missed on the clock, or two or more of its flashcards keep slipping.`),
+      el('p', { class: 'section-note' }, `Ranked by severity. A chapter is listed when fewer than ${FIX_BELOW * 100}% of at least three answers are correct, a problem is marked for review or was missed on the clock, a question on it was missed in the final exam, or two or more of its flashcards keep slipping.`),
       r.weak.length ? el('ul', { class: 'topic-list attention' }, r.weak.slice(0, SHOWN).map((f) => el('li', {},
         statusIcon(f.status, progress.readFraction(f.id)),
         el('div', {}, el('a', { href: `#${f.id}` }, `${chapterById.get(f.id).num}. ${chapterById.get(f.id).title}`), el('span', { class: 'topic-detail' }, f.reasons.join(' · '))))))
@@ -65,7 +92,7 @@ function build() {
 export function renderReport() {
   const body = el('div', {});
   const draw = () => body.replaceChildren(...build());
-  const node = masteryPage('readiness-report', { title: 'Weakness analysis', dek: 'Built from your answers, problem results, flashcard grades, drill rounds and timed sessions. Every line points at something you can do next.' }, body);
+  const node = masteryPage('readiness-report', { title: 'Are you ready?', dek: 'Built from your answers, problem results, flashcard grades, drill rounds, timed sessions and the final exam. Every line points at something you can do next.' }, body);
   draw();
   return { node, destroy: progress.subscribe(draw) };
 }
