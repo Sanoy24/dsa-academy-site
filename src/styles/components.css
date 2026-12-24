@@ -223,3 +223,28 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 .skeleton { display: grid; gap: 14px; }
 .skeleton span { display: block; height: 14px; border-radius: 4px; background: var(--surface-2); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .5; } }
+
+/* ── Code playground */
+.pg { display: grid; gap: var(--space-3); min-width: 0; }
+.pg-editor { box-sizing: border-box; width: 100%; padding: var(--space-4); font: 400 var(--ui-xs)/1.65 var(--font-mono); color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius-2); resize: vertical; tab-size: 4; white-space: pre; overflow: auto; }
+.pg-editor:focus-visible, .pg-call:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pg-hint, .pg-status { margin: 0; font: 400 var(--ui-xs)/1.5 var(--font-ui); color: var(--muted); }
+.pg-status { font-size: var(--ui-sm); color: var(--ink-2); }
+.pg-status:empty { display: none; }
+.pg-callrow { display: grid; gap: var(--space-1); }
+.pg-call { box-sizing: border-box; width: 100%; min-height: 38px; padding: 0 var(--space-3); font: 400 16px var(--font-mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-1); }
+.pg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.pg-output { display: grid; gap: var(--space-3); min-width: 0; }
+.pg-output:empty { display: none; }
+.pg-block { display: grid; gap: var(--space-1); min-width: 0; }
+.pg-pre { margin: 0; max-height: 320px; overflow: auto; padding: var(--space-3) var(--space-4); font: 400 var(--ui-xs)/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border-radius: var(--radius-2); }
+.pg-pre.bad { background: var(--bad-soft); }
+.pg-tests { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-2); }
+.pg-tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) var(--space-4); font: 400 var(--ui-sm)/1.6 var(--font-ui); }
+.pg-tests li + li { border-top: 1px solid var(--line); }
+.pg-tests li > div { display: grid; gap: 2px; min-width: 0; }
+.pg-tests code { overflow-wrap: anywhere; white-space: pre-wrap; }
+.pg-mark { font-weight: 700; color: var(--bad); }
+.pg-mark svg { width: 16px; height: 16px; }
+.is-pass .pg-mark { color: var(--good); }
+.pg-got { color: var(--ink-2); }

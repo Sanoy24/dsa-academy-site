@@ -247,3 +247,8 @@ a.map-cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .backup-status:empty { display: none; }
 .backup-status.good { color: var(--good); }
 .backup-status.bad { color: var(--bad); }
+
+/* A listing with the playground open is taller than the screen, so it can no longer stick. */
+.listing .pg-wrap { margin-top: var(--space-3); }
+.listing-code { min-width: 0; }
+.listing-code:has(.pg-wrap[open]) { position: static; }

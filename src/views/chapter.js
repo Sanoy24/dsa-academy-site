@@ -29,7 +29,7 @@ export function renderChapter(meta, ch, problems = []) {
     { id: 'intro', title: 'Introduction', group: 'learn', body: () => placeNotes(renderBlocks(ch.intro, 3)) },
     ...ch.deep.map((d) => ({ id: `d-${d.id}`, title: d.title, label: d.label, group: 'learn', body: () => placeNotes(renderBlocks(d.blocks, 3)) })),
     ch.visuals.length ? { id: 'visuals', title: 'See it', group: 'learn', body: () => S.visuals(ch.visuals) } : null,
-    { id: 'code', title: 'The code', group: 'learn', body: () => S.listings(ch.code) },
+    { id: 'code', title: 'The code', group: 'learn', body: () => S.listings(ch.code, ch.id) },
     { id: 'complexity', title: 'What it costs', group: 'learn', body: () => [S.complexityTable(ch.complexity.rows), ...renderBlocks(ch.complexity.notes, 3)] },
     { id: 'examples', title: 'Worked examples', group: 'learn', body: () => S.workedExamples(ch.workedExamples) },
     { id: 'pitfalls', title: 'Mistakes and edge cases', group: 'learn', body: () => S.pitfalls(ch.pitfalls) },

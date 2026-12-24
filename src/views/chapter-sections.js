@@ -6,6 +6,7 @@ import { renderBlocks } from '../render/blocks.js';
 import { renderDiagram } from '../render/diagrams.js';
 import { mountViz } from '../visualizers/registry.js';
 import { codePanel, levelBadge, statusIcon, LEVELS } from '../ui/kit.js';
+import { playground } from '../playground/playground.js';
 import { renderProblem } from '../practice/problem.js';
 import { progress } from '../core/progress.js';
 import { chapterById, PATTERNS } from '../data/curriculum.js';
@@ -37,10 +38,13 @@ export function visuals(list) {
 }
 
 /** F: code listings. Hovering or focusing a walkthrough note lights up the lines it explains. */
-export function listings(list) {
+export function listings(list, chapterId) {
   return list.map((c) => {
     const panel = codePanel(c.code, { lang: c.lang ?? 'python', title: c.title });
-    if (!c.walkthrough?.length) return el('figure', { class: 'listing' }, panel);
+    const run = (c.lang ?? 'python') === 'python'
+      ? playground({ key: `${chapterId}/code/${c.id}`, summary: 'Run or change this code', starter: c.code, tests: c.tests })
+      : null;
+    if (!c.walkthrough?.length) return el('figure', { class: 'listing' }, panel, run);
     const walk = el('ol', { class: 'walk' }, c.walkthrough.map((w) => {
       const [a, b] = w.lines;
       const li = el('li', { tabindex: 0 },
@@ -52,7 +56,7 @@ export function listings(list) {
       return li;
     }));
     return el('figure', { class: 'listing has-walk' },
-      el('div', { class: 'listing-code' }, panel),
+      el('div', { class: 'listing-code' }, panel, run),
       el('div', { class: 'listing-walk' }, el('span', { class: 'label' }, 'Walkthrough'), el('p', { class: 'walk-hint' }, 'Point at a note to highlight its lines.'), walk));
   });
 }

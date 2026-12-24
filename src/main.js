@@ -8,6 +8,8 @@ import { renderPage, renderStub, renderLoading, renderLoadError } from './views/
 import { renderChapter } from './views/chapter.js';
 import { renderDashboard } from './views/dashboard.js';
 import { runEnvChecks } from './core/env-check.js';
+import { progress } from './core/progress.js';
+import { startSync } from './core/sync.js';
 import { chapterById } from './data/curriculum.js';
 import prologue from './content/prologue.js';
 
@@ -62,3 +64,4 @@ onRoute(({ view, id }) => {
   show(renderPage(prologue), { id: 'prologue', crumbText: prologue.title });
 });
 runEnvChecks(addCheckRow);
+startSync(progress);

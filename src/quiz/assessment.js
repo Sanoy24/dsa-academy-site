@@ -6,6 +6,7 @@ import { renderBlocks } from '../render/blocks.js';
 import { codePanel, confirmButton, disclosure, meter, statusIcon, toast } from '../ui/kit.js';
 import { renderQuizItem } from './quiz.js';
 import { renderProblem } from '../practice/problem.js';
+import { playground } from '../playground/playground.js';
 import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
 
 /** @param {import('../content/schema.js').Chapter} ch */
@@ -49,7 +50,7 @@ function content(ch, rebuild) {
     group('Quick checks', 'Short questions on the ideas you just read.', a.knowledgeChecks.map(item)),
     group('Questions', 'Every option explains itself once you answer, wrong ones included.', a.mcqs.map(item)),
     group('Explain it', 'Write your answer first, then compare it with the model answer. Explaining aloud is what interviews test.', a.conceptual.map(conceptual)),
-    group('Code it', 'Copy the starter code into your editor and make every test pass.', a.codingExercises.map(exercise)),
+    group('Code it', 'Write each function and make every test pass.', a.codingExercises.map((x) => exercise(ch.id, x))),
     group('Mastery challenge', 'One last problem that combines the chapter. Mark it solved when your solution passes the examples.',
       [renderProblem(a.masteryChallenge, { chapterId: ch.id, challenge: true, open: false, onStatus: sync })]),
   ];
@@ -69,12 +70,12 @@ function conceptual(c) {
     }));
 }
 
-function exercise(x) {
+function exercise(chapterId, x) {
   return el('div', { class: 'quiz-item exercise' },
     el('div', { class: 'quiz-prompt' }, renderBlocks(x.prompt, 4)),
-    codePanel(x.starterCode, { title: 'Starter code' }),
     x.tests?.length ? el('div', { class: 'table-wrap' }, el('table', { class: 'tests' },
       el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Call'), el('th', { scope: 'col' }, 'Expected'))),
       el('tbody', {}, x.tests.map((t) => el('tr', {}, el('td', { class: 'mono' }, t.input), el('td', { class: 'mono' }, t.expected)))))) : null,
+    playground({ key: `${chapterId}/ex/${x.id}`, summary: 'Write and run your solution', starter: x.starterCode, tests: x.tests }),
     disclosure({ summary: 'Show a solution', className: 'solution', body: codePanel(x.solution, { title: 'Solution' }) }));
 }

@@ -4,6 +4,7 @@
 import { el, icon } from '../core/dom.js';
 import { confirmButton, copyButton, levelBadge, LEVELS, meter, sectionHead, statusIcon, toast } from '../ui/kit.js';
 import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
+import { syncStatus, onSyncStatus } from '../core/sync.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const lessons = CHAPTERS.filter((c) => c.kind === 'lesson');
@@ -20,8 +21,16 @@ export function renderDashboard() {
     if (node.contains(document.activeElement) && document.activeElement.matches('textarea, input')) return;
     draw();
   });
-  return { node, destroy: unsub };
+  const unsync = onSyncStatus(() => node.querySelector('.sync-note')?.replaceChildren(syncText()));
+  return { node, destroy: () => { unsub(); unsync(); } };
 }
+
+const syncText = () => ({
+  local: 'Progress is saved in this browser only. Clearing site data or switching devices loses it, so export a backup now and then.',
+  connecting: 'Progress is saved in this browser. Connecting to sync it across your devices…',
+  synced: 'Progress is saved in this browser and synced privately to your account, so it follows you across devices.',
+  error: 'Sync is not working right now, so new progress is saved in this browser only. It will retry; a backup is a safe extra.',
+}[syncStatus()]);
 
 function collect() {
   const st = progress.state;
@@ -184,7 +193,8 @@ function backup() {
 
   return el('section', { class: 'dash-section backup copy-host' },
     sectionHead('Backup', 'Keep your progress'),
-    el('p', { class: 'section-note' }, 'Progress is saved in this browser only. Clearing site data or switching devices loses it, so export a backup now and then. Importing merges a backup with what is here: for each chapter, the more recent record wins.'),
+    el('p', { class: 'section-note sync-note', 'aria-live': 'polite' }, syncText()),
+    el('p', { class: 'section-note' }, 'Importing merges a backup with what is here: the more recent answer and status win.'),
     el('div', { class: 'backup-row' }, dl, copy),
     el('div', { class: 'backup-import' },
       el('label', { for: 'import-box', class: 'label' }, 'Import'),
@@ -193,6 +203,6 @@ function backup() {
         el('button', { class: 'btn', type: 'button', onclick: () => paste.value.trim() ? doImport(paste.value) : (say('Paste a backup first.'), paste.focus()) }, 'Import pasted backup'),
         el('label', { class: 'btn btn-quiet', for: 'import-file' }, icon('upload'), 'Choose file…'), file)),
     el('div', { class: 'backup-reset' },
-      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase everything', message: 'Erase all progress in this browser? Export a backup first if you may want it back.', onConfirm: () => { progress.reset(); toast('All progress erased.'); } })),
+      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase everything', message: 'Erase all progress, here and on your synced devices? Export a backup first if you may want it back.', onConfirm: () => { progress.reset(); toast('All progress erased.'); } })),
     status);
 }

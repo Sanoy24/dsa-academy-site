@@ -7,6 +7,7 @@ import { renderBlocks } from '../render/blocks.js';
 import { codePanel, disclosure, levelBadge, segmented, statusIcon } from '../ui/kit.js';
 import { progress } from '../core/progress.js';
 import { PATTERNS } from '../data/curriculum.js';
+import { playground } from '../playground/playground.js';
 
 const patternTitle = (id) => PATTERNS.find((p) => p.id === id)?.title ?? id;
 const STATUS = [
@@ -33,23 +34,40 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
     el('span', { class: 'problem-meta' }, levelBadge(p.level), ...(p.patterns ?? []).map((id) => el('span', { class: 'chip' }, patternTitle(id)))),
     mark);
 
+  const statusControl = segmented({
+    label: `Status for ${p.title}`,
+    options: STATUS,
+    value: progress.problem(chapterId, p.id) ?? '',
+    onChange: (v) => setStatus(v || null),
+  });
+  function setStatus(v) {
+    progress.setProblem(chapterId, p.id, { level: p.level, title: p.title }, v);
+    statusControl.setValue(v ?? '');
+    syncMark();
+    onStatus?.();
+  }
+  // Running edited code counts as an attempt; "solved" stays the reader's own call.
+  const runner = p.tests?.length ? playground({
+    key: p.id,
+    summary: 'Write and run your solution',
+    starter: async () => (await import('../playground/starters.js')).default[p.id] ?? '',
+    tests: p.tests,
+    onRun: ({ edited }) => { if (edited && !progress.problem(chapterId, p.id)) setStatus('attempted'); },
+  }) : null;
+
   const body = el('div', { class: 'problem-body' },
     el('div', { class: 'problem-statement' }, renderBlocks(p.statement, 4)),
     examples(p.examples),
     p.constraints?.length ? el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Constraints'), el('ul', { class: 'constraints' }, p.constraints.map((c) => el('li', {}, ...inline(c))))) : null,
     hints(p.hints),
-    el('p', { class: 'try-first' }, 'Try it on paper or in your editor before opening the solutions. Writing the brute force first is part of the method.'),
+    el('p', { class: 'try-first' }, 'Try it yourself before opening the solutions. Writing the brute force first is part of the method.'),
+    runner,
     approach('Brute force', p.bruteForce),
     approach('Optimized', p.optimized),
     disclosure({ summary: 'Why it works', className: 'solution', body: renderBlocks(p.whyItWorks, 4) }),
     el('div', { class: 'problem-foot' },
       el('span', { class: 'label' }, 'Your status'),
-      segmented({
-        label: `Status for ${p.title}`,
-        options: STATUS,
-        value: progress.problem(chapterId, p.id) ?? '',
-        onChange: (v) => { progress.setProblem(chapterId, p.id, { level: p.level, title: p.title }, v || null); syncMark(); onStatus?.(); },
-      })));
+      statusControl));
 
   const d = disclosure({ summary, body, open, className: `problem${challenge ? ' is-challenge' : ''}` });
   d.id = `pr-${p.id.replace(/\//g, '-')}`;

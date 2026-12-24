@@ -2,6 +2,7 @@
 // Views call the recording functions and subscribe to re-render. Mastery comes only from
 // assessments: reading a chapter makes it "in progress", never "mastered".
 import { storage, storageAvailable } from './storage.js';
+import { mergeRecord, mergeState } from './merge.js';
 
 const KEY = 'dsa.progress.v1';
 const FORMAT = 'dsa-mastery-progress';
@@ -19,10 +20,10 @@ export const WEAK_THRESHOLD = 0.6;
  *   challenge: string|null,
  *   problems: Record<string, ProblemRecord>
  * }} ChapterRecord
- * @typedef {{ v: 1, chapters: Record<string, ChapterRecord>, days: Record<string, number>, last: string|null, updatedAt: number }} State
+ * @typedef {{ v: 1, chapters: Record<string, ChapterRecord>, days: Record<string, number>, last: string|null, updatedAt: number, resetAt: number }} State
  */
 
-const empty = () => ({ v: 1, chapters: {}, days: {}, last: null, updatedAt: 0 });
+const empty = () => ({ v: 1, chapters: {}, days: {}, last: null, updatedAt: 0, resetAt: 0 });
 const subs = new Set();
 const persistent = storageAvailable();
 
@@ -33,7 +34,7 @@ let state = sanitize(storage.get(KEY)) ?? empty();
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function chapter(id) {
-  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, challenge: null, problems: {} });
+  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {} });
 }
 
 function commit(id, { activity = false } = {}) {
@@ -85,13 +86,14 @@ export const progress = {
 
   resetQuiz(id) {
     chapter(id).quiz.answers = {};
+    chapter(id).quizResetAt = Date.now();
     commit(id);
   },
 
   /** @param {ProblemStatus|null} status  null clears the record ("not started") */
   setProblem(id, pid, { level, title }, status) {
     const c = chapter(id);
-    if (!status) delete c.problems[pid];
+    if (!status) { delete c.problems[pid]; c.cleared[pid] = Date.now(); }
     else c.problems[pid] = { status, level, title, at: Date.now() };
     commit(id, { activity: !!status });
   },
@@ -153,8 +155,8 @@ export const progress = {
   },
 
   /**
-   * Merge a backup into the current progress: for each chapter the newer record wins,
-   * and activity days keep the larger count. Never throws; returns a message for the UI.
+   * Merge a backup into the current progress (rules in merge.js): the newer answer and problem
+   * status win, and activity days keep the larger count. Never throws; returns a message for the UI.
    * @returns {{ ok: boolean, message: string }}
    */
   import(text) {
@@ -165,7 +167,11 @@ export const progress = {
     if (!incoming) return { ok: false, message: 'The backup is damaged: its chapter records are missing.' };
     let n = 0;
     for (const [id, rec] of Object.entries(incoming.chapters)) {
-      if (!state.chapters[id] || rec.updatedAt > state.chapters[id].updatedAt) { state.chapters[id] = rec; n++; }
+      const merged = mergeRecord(state.chapters[id], rec);
+      if (JSON.stringify(merged) === JSON.stringify(state.chapters[id])) continue;
+      // Stamped now, so a restore made after "reset all" is not treated as older than the reset.
+      state.chapters[id] = { ...merged, updatedAt: Date.now() };
+      n++;
     }
     for (const [d, c] of Object.entries(incoming.days)) state.days[d] = Math.max(state.days[d] ?? 0, c);
     if (incoming.updatedAt > state.updatedAt && incoming.last) state.last = incoming.last;
@@ -173,7 +179,21 @@ export const progress = {
     return { ok: true, message: n ? `Restored ${n} chapter record${n === 1 ? '' : 's'}.` : 'Nothing new: your current progress is already as recent.' };
   },
 
-  reset() { state = empty(); commit(null); },
+  reset() { state = { ...empty(), resetAt: Date.now() }; commit(null); },
+
+  /** A copy of everything, for sync. */
+  snapshot() { return JSON.parse(JSON.stringify(state)); },
+
+  /** Fold in progress stored elsewhere; the views redraw only if something changed. */
+  applyRemote(incoming) {
+    const clean = sanitize(incoming);
+    if (!clean) return;
+    const merged = mergeState(state, clean);
+    if (JSON.stringify(merged) === JSON.stringify(state)) return;
+    state = merged;
+    storage.set(KEY, state);
+    subs.forEach((fn) => { try { fn(state); } catch (e) { console.error(e); } });
+  },
 };
 
 /** Accepts only the known shape, so a bad backup or old cache can't break rendering. */
@@ -181,6 +201,7 @@ function sanitize(x) {
   if (!x || typeof x !== 'object' || typeof x.chapters !== 'object' || x.chapters === null) return null;
   const out = empty();
   out.updatedAt = Number(x.updatedAt) || 0;
+  out.resetAt = Number(x.resetAt) || 0;
   out.last = typeof x.last === 'string' ? x.last : null;
   for (const [d, c] of Object.entries(x.days ?? {})) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number(c) > 0) out.days[d] = Number(c);
   for (const [id, r] of Object.entries(x.chapters)) {
@@ -190,6 +211,8 @@ function sanitize(x) {
       updatedAt: Number(r.updatedAt) || 0,
       sections: { total: Number(r.sections?.total) || 0, seen: Array.isArray(r.sections?.seen) ? r.sections.seen.filter((s) => typeof s === 'string') : [] },
       quiz: { total: Number(r.quiz?.total) || 0, answers: Object.fromEntries(Object.entries(r.quiz?.answers ?? {}).filter(([, a]) => a && typeof a.ok === 'boolean')) },
+      quizResetAt: Number(r.quizResetAt) || 0,
+      cleared: Object.fromEntries(Object.entries(r.cleared ?? {}).filter(([, at]) => Number(at) > 0)),
       challenge: typeof r.challenge === 'string' ? r.challenge : null,
       problems: Object.fromEntries(Object.entries(r.problems ?? {}).filter(([, p]) => ['attempted', 'solved', 'review'].includes(p?.status))),
     };
