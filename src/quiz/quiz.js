@@ -11,6 +11,23 @@ const KIND = { mcq: 'Multiple choice', truefalse: 'True or false', short: 'Short
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, ' ').replace(/\s*([,()[\]=:])\s*/g, '$1').replace(/\.$/, '');
 
 /**
+ * Display order for n options: shuffled, but always the same for a given question. Chapter data
+ * lists the correct option first, so the authored order must never be shown.
+ * @param {number} n @param {string} key @returns {number[]} authored indices in display order
+ */
+export function optionOrder(n, key) {
+  let h = 2166136261;                                   // FNV-1a hash of the key seeds the shuffle
+  for (const ch of key) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9 | 0;
+    const j = ((h ^ (h >>> 13)) >>> 0) % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
  * @param {import('../content/schema.js').QuizItem} item
  * @param {{ chapterId: string, number: number, onAnswer?: () => void }} opts
  */
@@ -33,20 +50,24 @@ export function renderQuizItem(item, { chapterId, number, onAnswer }) {
       ? [{ text: 'True', correct: item.answer === true, why: item.why }, { text: 'False', correct: item.answer === false, why: item.why }]
       : item.options;
     const name = `opt-${item.id}`;
-    const rows = options.map((o, i) => {
+    const order = item.type === 'truefalse' ? [0, 1] : optionOrder(options.length, `${chapterId}/${item.id}`);
+    // i is the authored index (saved in progress); pos is where the option is shown.
+    const rows = order.map((i, pos) => {
+      const o = options[i];
       const input = el('input', { type: 'radio', name, value: String(i), class: 'sr-only', id: `${name}-${i}` });
       const why = el('div', { class: 'opt-why', hidden: true }, ...inline(o.why));
       const row = el('label', { class: 'quiz-option', for: `${name}-${i}` }, input,
-        el('span', { class: 'opt-key mono', 'aria-hidden': 'true' }, item.type === 'truefalse' ? (i ? 'F' : 'T') : String.fromCharCode(65 + i)),
+        el('span', { class: 'opt-key mono', 'aria-hidden': 'true' }, item.type === 'truefalse' ? (i ? 'F' : 'T') : String.fromCharCode(65 + pos)),
         el('span', { class: 'opt-body' }, el('span', { class: 'opt-text' }, ...inline(o.text)), why));
-      return { row, input, why, o };
+      return { row, input, why, o, i };
     });
     const check = el('button', { class: 'btn btn-primary', type: 'submit', disabled: true }, 'Check');
     const form = el('form', { class: 'quiz-form' }, el('div', { class: 'quiz-options', role: 'radiogroup', 'aria-label': 'Answer options' }, rows.map((r) => r.row)), el('div', { class: 'quiz-actions' }, check), feedback);
     form.addEventListener('change', () => { check.disabled = false; });
     const reveal = (chosen) => {
       const ok = !!options[chosen]?.correct;
-      rows.forEach((r, i) => {
+      rows.forEach((r) => {
+        const { i } = r;
         r.input.disabled = true;
         r.input.checked = i === chosen;
         if (r.o.correct) r.row.classList.add('is-correct');
@@ -65,8 +86,8 @@ export function renderQuizItem(item, { chapterId, number, onAnswer }) {
     };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const chosen = rows.findIndex((r) => r.input.checked);
-      if (chosen < 0) return;
+      const chosen = rows.find((r) => r.input.checked)?.i;
+      if (chosen === undefined) return;
       record(reveal(chosen), chosen);
     });
     wrap.append(form);

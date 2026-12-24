@@ -156,15 +156,15 @@ export const CHAPTERS = [
   c('advanced', 'meet-in-the-middle', 'Meet in the Middle', 'Splitting exponential searches into two halves.', A, ['backtracking', 'binary-search', 'bit-manipulation'], { content: 'complete' }),
 
   // ── VII Interview Mastery
-  c('interview', 'how-interviews-work', 'How Coding Interviews Work', 'Formats, what is scored, and how companies differ.', E, []),
-  c('interview', 'understanding-the-problem', 'Reading and Clarifying the Problem', 'Restating, clarifying questions and pinning down constraints.', E, ['how-interviews-work']),
-  c('interview', 'brute-force-to-optimal', 'From Brute Force to Optimal', 'Start correct, then find the bottleneck and remove it.', E, ['understanding-the-problem', 'time-complexity']),
-  c('interview', 'choosing-patterns', 'Choosing the Pattern and the Data Structure', 'Mapping problem signals to techniques.', E, ['brute-force-to-optimal', 'hash-map-patterns', 'two-pointers', 'sliding-window', 'heap-patterns', 'bfs', 'dp-foundations']),
+  c('interview', 'how-interviews-work', 'How Coding Interviews Work', 'Formats, what is scored, and how companies differ.', E, [], { content: 'complete' }),
+  c('interview', 'understanding-the-problem', 'Reading and Clarifying the Problem', 'Restating, clarifying questions and pinning down constraints.', E, ['how-interviews-work'], { content: 'complete' }),
+  c('interview', 'brute-force-to-optimal', 'From Brute Force to Optimal', 'Start correct, then find the bottleneck and remove it.', E, ['understanding-the-problem', 'time-complexity'], { content: 'complete' }),
+  c('interview', 'choosing-patterns', 'Choosing the Pattern and the Data Structure', 'Mapping problem signals to techniques.', E, ['brute-force-to-optimal', 'hash-map-patterns', 'two-pointers', 'sliding-window', 'heap-patterns', 'bfs', 'dp-foundations'], { content: 'complete' }),
   c('interview', 'data-structure-design', 'Designing Data Structures: LRU, Min Stack and More', 'Composing structures to meet stated complexity targets.', E, ['hash-tables', 'linked-lists', 'stacks', 'heaps'], { content: 'complete' }),
-  c('interview', 'interview-code', 'Writing and Testing Code Under Pressure', 'Clean structure, dry runs, test cases and live debugging.', E, ['understanding-the-problem']),
-  c('interview', 'edge-cases-and-traps', 'Edge Cases and Common Traps', 'Empty input, overflow-style limits, duplicates and off-by-one errors.', E, ['interview-code']),
-  c('interview', 'communicating', 'Explaining Your Reasoning and Complexity', 'Thinking aloud, stating trade-offs and the behavioral round.', E, ['brute-force-to-optimal']),
-  c('interview', 'mock-interviews', 'Mock Interviews', 'Full simulated rounds with a scoring rubric.', E, ['choosing-patterns', 'interview-code', 'communicating']),
+  c('interview', 'interview-code', 'Writing and Testing Code Under Pressure', 'Clean structure, dry runs, test cases and live debugging.', E, ['understanding-the-problem'], { content: 'complete' }),
+  c('interview', 'edge-cases-and-traps', 'Edge Cases and Common Traps', 'Empty input, overflow-style limits, duplicates and off-by-one errors.', E, ['interview-code'], { content: 'complete' }),
+  c('interview', 'communicating', 'Explaining Your Reasoning and Complexity', 'Thinking aloud, stating trade-offs and the behavioral round.', E, ['brute-force-to-optimal'], { content: 'complete' }),
+  c('interview', 'mock-interviews', 'Mock Interviews', 'Full simulated rounds with a scoring rubric.', E, ['choosing-patterns', 'interview-code', 'communicating'], { content: 'complete' }),
 
   // ── VIII Mastery & Assessment (app features built in Stage 8, not reading chapters)
   c('mastery', 'pattern-drill', 'Pattern Recognition Drill', 'See a problem, name the pattern, check your reasoning.', E, ['choosing-patterns'], { kind: 'assessment' }),
