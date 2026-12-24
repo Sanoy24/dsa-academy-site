@@ -5,6 +5,7 @@ import { el, icon } from '../core/dom.js';
 import { confirmButton, copyButton, levelBadge, LEVELS, meter, sectionHead, statusIcon, toast } from '../ui/kit.js';
 import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
 import { syncStatus, onSyncStatus } from '../core/sync.js';
+import { replaceCode } from '../core/code-store.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const lessons = CHAPTERS.filter((c) => c.kind === 'lesson');
@@ -14,7 +15,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** @returns {{ node: HTMLElement, destroy: () => void }} */
 export function renderDashboard() {
   const node = el('article', { class: 'article dashboard' });
-  const draw = () => node.replaceChildren(...build());
+  const saveArea = backup();   // built once, so an import's message and choices survive the redraw
+  const draw = () => node.replaceChildren(...build(), saveArea);
   draw();
   const unsub = progress.subscribe(() => {
     // Keep a focused field (import box) intact; redraw only the figures when typing.
@@ -60,7 +62,6 @@ function build() {
     courseMapSection(),
     topics(d),
     problemStats(d),
-    backup(),
   ];
 }
 
@@ -179,8 +180,20 @@ function backup() {
 
   const paste = el('textarea', { id: 'import-box', class: 'answer-box mono', rows: 4, placeholder: 'Paste a backup here, or choose a file' });
   const file = el('input', { id: 'import-file', type: 'file', accept: '.json,application/json', class: 'sr-only' });
+  const choice = el('div', { class: 'backup-row' });
+  const offer = (conflicts) => choice.replaceChildren(confirmButton({
+    label: 'Use the code from the backup', confirmLabel: 'Replace my code',
+    message: `Replace your code for ${plural(conflicts.length, 'exercise')} with the backup's? The code here will be lost.`,
+    onConfirm: () => {
+      const failed = replaceCode(conflicts);
+      choice.replaceChildren();
+      say(failed ? 'Some code could not be saved: browser storage is full or blocked.' : 'The code from the backup is now in your editors.', failed ? 'bad' : 'good');
+    },
+  }));
   const doImport = (text) => {
+    choice.replaceChildren();
     const r = progress.import(text);
+    if (r.conflicts?.length) offer(r.conflicts);
     say(r.message, r.ok ? 'good' : 'bad');
     if (r.ok) { paste.value = ''; toast(r.message, { tone: 'good' }); }
   };
@@ -194,15 +207,15 @@ function backup() {
   return el('section', { class: 'dash-section backup copy-host' },
     sectionHead('Backup', 'Keep your progress'),
     el('p', { class: 'section-note sync-note', 'aria-live': 'polite' }, syncText()),
-    el('p', { class: 'section-note' }, 'Importing merges a backup with what is here: the more recent answer and status win.'),
+    el('p', { class: 'section-note' }, 'A backup holds your progress and the code you wrote in the editors. Importing merges it with what is here: the more recent answer and status win, and your code is never replaced without asking.'),
     el('div', { class: 'backup-row' }, dl, copy),
     el('div', { class: 'backup-import' },
       el('label', { for: 'import-box', class: 'label' }, 'Import'),
       paste,
       el('div', { class: 'backup-row' },
         el('button', { class: 'btn', type: 'button', onclick: () => paste.value.trim() ? doImport(paste.value) : (say('Paste a backup first.'), paste.focus()) }, 'Import pasted backup'),
-        el('label', { class: 'btn btn-quiet', for: 'import-file' }, icon('upload'), 'Choose file…'), file)),
+        el('label', { class: 'btn btn-quiet', for: 'import-file' }, icon('upload'), 'Choose file…'), file),
+      status, choice),
     el('div', { class: 'backup-reset' },
-      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase everything', message: 'Erase all progress, here and on your synced devices? Export a backup first if you may want it back.', onConfirm: () => { progress.reset(); toast('All progress erased.'); } })),
-    status);
+      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase progress', message: 'Erase all progress, here and on your synced devices? Code you wrote in the editors is kept. Export a backup first if you may want your progress back.', onConfirm: () => { progress.reset(); toast('All progress erased.'); } })));
 }

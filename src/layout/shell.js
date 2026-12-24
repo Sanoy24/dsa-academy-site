@@ -1,5 +1,5 @@
 // App shell: a quiet top bar (course menu, brand, current page, progress, theme) with a
-// reading-progress hairline, and a slide-in course drawer (course map + diagnostics).
+// reading-progress hairline, and a slide-in course drawer (course map).
 import { el, svg, icon } from '../core/dom.js';
 import { courseMap, filterCourseMap, courseCounts } from './sidebar.js';
 import { progress } from '../core/progress.js';
@@ -15,7 +15,7 @@ function logo() {
 /** The study modes: in the top bar on wide screens, at the head of the course drawer otherwise. */
 const MODES = [['practice', 'Practice'], ['revision', 'Revise'], ['interview', 'Interview']];
 
-export function createShell({ themeButton, diagnostics }) {
+export function createShell({ themeButton }) {
   const modeLinks = () => MODES.map(([id, label]) => el('a', { class: 'btn btn-quiet bar-link', href: `#${id}`, 'data-page': id }, label));
   const barModes = el('nav', { class: 'bar-modes', 'aria-label': 'Study modes' }, modeLinks());
   const drawerModes = el('nav', { class: 'drawer-modes', 'aria-label': 'Study modes' }, modeLinks());
@@ -41,8 +41,7 @@ export function createShell({ themeButton, diagnostics }) {
     el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Course'), sub, closeBtn),
     drawerModes,
     el('label', { class: 'dl-search-wrap' }, icon('search'), search),
-    listHost,
-    el('details', { class: 'diag' }, el('summary', {}, 'Diagnostics'), el('p', {}, 'Checks what this viewer supports.'), diagnostics));
+    listHost);
   const drawer = el('div', { class: 'drawer', id: 'drawer', hidden: true }, el('div', { class: 'drawer-scrim' }), panel);
   const main = el('main', { class: 'page', id: 'main' });
 

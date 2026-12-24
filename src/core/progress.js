@@ -3,6 +3,7 @@
 // assessments: reading a chapter makes it "in progress", never "mastered".
 import { storage, storageAvailable } from './storage.js';
 import { latestSessions, mergeRecord, mergeState } from './merge.js';
+import { restoreCode, savedCode } from './code-store.js';
 
 const KEY = 'dsa.progress.v1';
 const FORMAT = 'dsa-mastery-progress';
@@ -170,13 +171,14 @@ export const progress = {
   },
 
   export() {
-    return JSON.stringify({ format: FORMAT, exportedAt: new Date().toISOString(), ...state }, null, 1);
+    return JSON.stringify({ format: FORMAT, exportedAt: new Date().toISOString(), ...state, code: savedCode() }, null, 1);
   },
 
   /**
    * Merge a backup into the current progress (rules in merge.js): the newer answer and problem
-   * status win, and activity days keep the larger count. Never throws; returns a message for the UI.
-   * @returns {{ ok: boolean, message: string }}
+   * status win, and activity days keep the larger count. Editor code is only added, never replaced:
+   * differences come back as `conflicts`. Never throws; returns a message for the UI.
+   * @returns {{ ok: boolean, message: string, conflicts?: [string, string][] }}
    */
   import(text) {
     let data;
@@ -195,8 +197,16 @@ export const progress = {
     for (const [d, c] of Object.entries(incoming.days)) state.days[d] = Math.max(state.days[d] ?? 0, c);
     state.sessions = latestSessions({ ...state.sessions, ...incoming.sessions }, MAX_SESSIONS);
     if (incoming.updatedAt > state.updatedAt && incoming.last) state.last = incoming.last;
+    const { added, failed, conflicts } = restoreCode(data.code);
     commit(null);
-    return { ok: true, message: n ? `Restored ${n} chapter record${n === 1 ? '' : 's'}.` : 'Nothing new: your current progress is already as recent.' };
+    const count = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
+    const parts = [
+      n ? `Restored ${count(n, 'chapter record')}.` : '',
+      added ? `Restored your code for ${count(added, 'exercise')}.` : '',
+      failed ? `The code for ${count(failed, 'exercise')} could not be saved: browser storage is full or blocked.` : '',
+      conflicts.length ? `Your code here differs from the backup for ${count(conflicts.length, 'exercise')}, so it was kept.` : '',
+    ].filter(Boolean);
+    return { ok: true, message: parts.join(' ') || 'Nothing new: your current progress is already as recent.', conflicts };
   },
 
   reset() { state = { ...empty(), resetAt: Date.now() }; commit(null); },

@@ -22,5 +22,6 @@ export const storage = {
   set(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
   },
+  keys() { try { return Object.keys(localStorage); } catch { return []; } },
   remove(key) { try { localStorage.removeItem(key); } catch { /* nothing to do */ } },
 };

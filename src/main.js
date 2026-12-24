@@ -12,22 +12,13 @@ import { renderPractice } from './views/practice.js';
 import { renderRevision } from './views/revision.js';
 import { renderInterview } from './views/interview.js';
 import { MASTERY_VIEWS } from './mastery/index.js';
-import { runEnvChecks } from './core/env-check.js';
 import { progress } from './core/progress.js';
 import { startSync } from './core/sync.js';
 import { chapterById } from './data/curriculum.js';
 
 window.__dsaBooted = true;
 
-const diagnostics = el('ul', { class: 'checks' });
-const addCheckRow = (name) => {
-  const dot = el('span', { class: 'dot wait' });
-  const detail = el('span', { class: 'detail' }, 'checking…');
-  diagnostics.append(el('li', {}, dot, el('span', {}, name, detail)));
-  return (status, msg) => { dot.className = `dot ${status}`; detail.textContent = msg; };
-};
-
-const shell = createShell({ themeButton: initTheme(), diagnostics });
+const shell = createShell({ themeButton: initTheme() });
 document.getElementById('app').replaceChildren(shell.node);
 
 const PAGE_VIEWS = {
@@ -77,5 +68,4 @@ onRoute(({ view, id }) => {
   const page = render();
   show(page.node, { id: view, crumbText }, page.destroy);
 });
-runEnvChecks(addCheckRow);
 startSync(progress);

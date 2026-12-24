@@ -10,6 +10,7 @@ import { playground } from '../playground/playground.js';
 import { renderProblem } from '../practice/problem.js';
 import { loadChapter } from '../core/loader.js';
 import { storage } from '../core/storage.js';
+import { codeStore } from '../core/code-store.js';
 import { progress } from '../core/progress.js';
 import { PARTS, chapterById } from '../data/curriculum.js';
 import { PROBLEMS } from './practice.js';
@@ -225,7 +226,7 @@ function timedRounds(mode) {
         // Never downgrade a problem already solved outside the clock.
         if (!(progress.problem(i.chapter, i.problem) === 'solved' && i.outcome === 'partly'))
           progress.setProblem(i.chapter, i.problem, { level: i.level, title: i.title }, STATUS_OF[i.outcome]);
-        storage.remove(`dsa.code.iv.${current.startedAt}.${i.problem}`);
+        storage.remove(codeStore(`iv.${current.startedAt}.${i.problem}`));
       }
       progress.addSession({ at: current.startedAt, kind: mode.kind, preset: current.preset, minutes: current.minutes, used, items: current.items.map((i) => ({ chapter: i.chapter, problem: i.problem, title: i.title, level: i.level, outcome: i.outcome, steps: steps(i) })) });
       current = null;

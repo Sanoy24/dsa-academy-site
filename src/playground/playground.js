@@ -3,6 +3,7 @@
 import { el, icon } from '../core/dom.js';
 import { confirmButton, disclosure } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
+import { codeStore } from '../core/code-store.js';
 import { runPython, pythonLoaded } from './runner.js';
 
 let uid = 0;
@@ -33,7 +34,7 @@ export function playground({ key, summary, starter, tests = [], onRun }) {
 
 function build({ key, starter, tests, onRun }) {
   const n = ++uid;
-  const store = `dsa.code.${key}`;
+  const store = codeStore(key);
   const saved = storage.get(store);
   const editor = el('textarea', { class: 'pg-editor', 'aria-label': 'Python code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', wrap: 'off' });
   const fit = () => { editor.rows = Math.min(28, Math.max(6, editor.value.split('\n').length + 1)); };
