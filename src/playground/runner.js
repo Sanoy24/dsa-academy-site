@@ -1,7 +1,8 @@
 // One shared Python worker. Runs queue up; a run that takes too long, or crashes the
 // interpreter, terminates the worker and the next run starts a fresh one.
 // The first load downloads about 12 MB, which can take many minutes on a slow connection, so it
-// has no total limit: it is stopped only when nothing arrives for this long.
+// has no total limit. The worker retries and resumes by itself (download.js); this is the backstop
+// for when the worker reports nothing at all for this long.
 const STALL_LIMIT = 240_000;
 const RUN_LIMIT = 15_000;
 
@@ -20,7 +21,7 @@ function stop() {
 
 /**
  * @param {{ code: string, tests?: {input: string, expected: string}[], call?: string }} job
- * @param {(phase: 'loading'|'running', fraction?: number, bytes?: number) => void} [onPhase]
+ * @param {(phase: 'loading'|'retrying'|'running', fraction?: number, bytes?: number) => void} [onPhase]
  * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null }>}
  *   rejects with an Error whose message can be shown to the reader.
  */
@@ -43,11 +44,12 @@ function exec(job, onPhase) {
     worker.onerror = (e) => fail(`Python cannot run here (${e.message || 'the worker failed to load'}). Copy the code and run it on your computer.`);
     worker.onmessage = ({ data }) => {
       if (data.id !== id) return;
+      if (data.download) return fail(`The Python download stopped (${data.fatal}). ${data.kept ? 'What arrived is saved, so running again continues from there.' : 'Check your connection and run again.'}`);
       if (data.fatal) return fail(loaded ? `The interpreter crashed: ${data.fatal}. Very deep recursion is the usual cause.` : `Python cannot run here (${data.fatal}). Copy the code and run it on your computer.`);
       if (data.progress != null) {
         clearTimeout(timer);
         timer = setTimeout(stalled, STALL_LIMIT);
-        onPhase?.('loading', data.progress, data.total);
+        onPhase?.(data.retrying ? 'retrying' : 'loading', data.progress, data.total);
         return;
       }
       if (data.ready) {

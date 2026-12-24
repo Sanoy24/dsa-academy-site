@@ -58,7 +58,9 @@ function build({ key, starter, tests, onRun }) {
       const code = editor.value;
       const res = await runPython({ code, tests, call: call.value.trim() }, (phase, fraction, bytes) => {
         const at = fraction == null ? '' : ` ${Math.round(fraction * 100)}% of ${Math.round(bytes / 1e6)} MB`;
-        status.textContent = phase !== 'loading' ? 'Running…' : fraction === 1 ? 'Starting Python…' : `Loading Python, the first time only…${at}`;
+        status.textContent = phase === 'running' ? 'Running…'
+          : phase === 'retrying' ? `The connection stalled. Retrying…${at}`
+          : fraction === 1 ? 'Starting Python…' : `Loading Python…${at}`;
       });
       const passed = res.tests.filter((t) => t.ok).length;
       status.textContent = res.error ? 'Your code raised an error.' : tests.length ? `${passed} of ${tests.length} tests pass.` : 'Finished.';
@@ -71,7 +73,7 @@ function build({ key, starter, tests, onRun }) {
   };
   runBtn.addEventListener('click', run);
   call.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!runBtn.disabled) run(); } });
-  if (!pythonLoaded()) status.textContent = 'Runs in your browser. The first run downloads Python (about 12 MB).';
+  if (!pythonLoaded()) status.textContent = 'Runs in your browser. The first run downloads Python (about 12 MB) and keeps it for next time.';
 
   return [
     editor,

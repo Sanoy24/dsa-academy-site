@@ -55,31 +55,43 @@ def _run(payload):
     return json.dumps(res)
 `;
 
-// The large files are fetched here first, so the page can show how far the download is, and then
-// handed to Pyodide from memory so nothing is downloaded twice. Sizes are those of VERSION.
+// The large files are downloaded here first (resumable, kept in the Cache API: see download.js), so
+// the page can show how far it is, and then handed to Pyodide from memory. Sizes are those of VERSION.
 const FILES = [
   ['pyodide.asm.wasm', 8645967, 'application/wasm'],
   ['python_stdlib.zip', 2416866, 'application/zip'],
   ['pyodide-lock.json', 109732, 'application/json'],
 ];
 const TOTAL = FILES.reduce((n, [, size]) => n + size, 0);
+const CACHE = `dsa-pyodide-${VERSION}`;
 
-async function download(onProgress) {
-  let got = 0;
-  const realFetch = self.fetch.bind(self);
-  const held = new Map();
-  for (const [name, , type] of FILES) {
-    const res = await realFetch(BASE + name);
-    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    const reader = res.body.getReader();
-    const parts = [];
-    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
-      parts.push(chunk.value);
-      got += chunk.value.length;
-      onProgress(Math.min(got / TOTAL, 1), TOTAL);
-    }
-    held.set(BASE + name, new Blob(parts, { type }));
+async function openCache() {
+  try {
+    for (const name of await caches.keys()) if (name.startsWith('dsa-pyodide-') && name !== CACHE) await caches.delete(name);
+    return await caches.open(CACHE);
+  } catch {
+    return null; // no storage here: the download still retries, but is not kept
   }
+}
+
+async function download(onProgress, onRetry) {
+  importScripts(new URL('./download.js', self.location.href).href);
+  const cache = await openCache();
+  let got = 0;
+  const held = new Map();
+  for (const [name, size, type] of FILES) {
+    try {
+      const pieces = await self.resumableDownload(BASE + name, size, {
+        cache,
+        onBytes: (n) => { got += n; onProgress(got / TOTAL, TOTAL); },
+        onRetry,
+      });
+      held.set(BASE + name, new Blob(pieces, { type }));
+    } catch (e) {
+      throw Object.assign(e, { download: true, kept: cache != null });
+    }
+  }
+  const realFetch = self.fetch.bind(self);
   self.fetch = (input, init) => {
     const blob = held.get(new URL(input.url ?? input, self.location.href).href);
     return blob ? Promise.resolve(new Response(blob, { headers: { 'Content-Type': blob.type } })) : realFetch(input, init);
@@ -87,13 +99,19 @@ async function download(onProgress) {
 }
 
 let ready = null;
-function load(onProgress) {
+function load(onProgress, onRetry) {
   ready ??= (async () => {
-    await download(onProgress);
-    importScripts(`${BASE}pyodide.js`);
-    const py = await self.loadPyodide({ indexURL: BASE });
-    py.runPython(HARNESS);
-    return py;
+    await download(onProgress, onRetry);
+    try {
+      importScripts(`${BASE}pyodide.js`);
+      const py = await self.loadPyodide({ indexURL: BASE });
+      py.runPython(HARNESS);
+      return py;
+    } catch (e) {
+      // In case a saved piece is damaged, the next run downloads afresh.
+      try { await caches.delete(CACHE); } catch { /* nothing saved */ }
+      throw e;
+    }
   })();
   return ready;
 }
@@ -102,11 +120,13 @@ self.onmessage = async ({ data }) => {
   const { id, code, tests, call } = data;
   try {
     let last = 0;
+    let fraction = 0;
     const py = await load((done, total) => {
+      fraction = done;
       if (Date.now() - last < 300 && done < 1) return;
       last = Date.now();
       self.postMessage({ id, progress: done, total });
-    });
+    }, () => self.postMessage({ id, progress: fraction, total: TOTAL, retrying: true }));
     self.postMessage({ id, ready: true });
     const run = py.globals.get('_run');
     const json = run(JSON.stringify({ code, tests, call }));
@@ -114,6 +134,6 @@ self.onmessage = async ({ data }) => {
     self.postMessage({ id, result: JSON.parse(json) });
   } catch (e) {
     // A load failure, or a crash that leaves the interpreter unusable (stack overflow, memory).
-    self.postMessage({ id, fatal: String(e?.message || e) });
+    self.postMessage({ id, fatal: String(e?.message || e), download: e?.download, kept: e?.kept });
   }
 };
