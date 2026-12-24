@@ -1,4 +1,4 @@
-// Entry: theme → shell → router → view (prologue, dashboard, chapter or "being written").
+// Entry: theme → shell → router → view (home, prologue, dashboard, chapter or "being written").
 import { el } from './core/dom.js';
 import { initTheme } from './layout/theme.js';
 import { createShell } from './layout/shell.js';
@@ -6,6 +6,7 @@ import { onRoute } from './core/router.js';
 import { loadChapter } from './core/loader.js';
 import { renderPage, renderStub, renderLoading, renderLoadError } from './views/reader.js';
 import { renderChapter } from './views/chapter.js';
+import { renderHome } from './views/home.js';
 import { renderDashboard } from './views/dashboard.js';
 import { renderPractice } from './views/practice.js';
 import { renderRevision } from './views/revision.js';
@@ -31,6 +32,7 @@ const shell = createShell({ themeButton: initTheme(), diagnostics });
 document.getElementById('app').replaceChildren(shell.node);
 
 const PAGE_VIEWS = {
+  home: ['', renderHome],
   dashboard: ['Your progress', renderDashboard],
   practice: ['Practice', renderPractice],
   revision: ['Revision', renderRevision],

@@ -15,7 +15,7 @@ export function initTheme() {
   let mode = storage.get('dsa.theme', 'system');
   if (!ORDER.includes(mode)) mode = 'system';
   apply(mode);
-  const btn = el('button', { class: 'btn btn-quiet btn-icon', type: 'button' });
+  const btn = el('button', { class: 'btn btn-quiet btn-icon btn-theme', type: 'button' });
   const sync = () => { btn.replaceChildren(icon(ICON[mode])); btn.setAttribute('aria-label', LABEL[mode]); btn.title = LABEL[mode]; };
   btn.addEventListener('click', () => { mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length]; apply(mode); storage.set('dsa.theme', mode); sync(); });
   sync();

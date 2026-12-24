@@ -1,0 +1,56 @@
+/* Home page: a night sky in both themes (dark tokens are applied to :root[data-home] in tokens.css). */
+:root[data-home] { --bg: #08090e; background: var(--bg); }
+:root[data-home] .page { padding: 0; }
+:root[data-home] .bar { position: fixed; inset-inline: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:root[data-home] :is(.bar-progress, .crumb) { visibility: hidden; }
+:root[data-home] .btn-theme { display: none; }
+
+.home-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.home-canvas { display: block; width: 100%; height: 100%; }
+.home-scenes { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.home-scene { height: 100vh; height: 100svh; }
+.home-scene:is(.is-sort, .is-search) { height: 330vh; }
+.home-scene.is-map { height: 130vh; }
+
+.home-words { position: sticky; top: 0; box-sizing: border-box; height: 100vh; height: 100svh; max-width: 1240px; margin-inline: auto; padding: 0 max(24px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-5); opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.home-scene.is-on .home-words { opacity: 1; transform: none; }
+.home-scene:is(.is-sort, .is-search) .home-words { justify-content: flex-start; padding-top: 13vh; gap: var(--space-4); }
+.home-scene:not(.is-on) .home-words { visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.home-words a { pointer-events: auto; }
+.home-words h1, .home-words h2 { font-weight: 400; letter-spacing: -.035em; line-height: .98; font-variation-settings: "opsz" 72; text-shadow: 0 0 40px var(--bg); }
+.home-words h1 { font-size: clamp(2.9rem, 6.6vw, 6rem); max-width: 8.6em; }
+.home-words h2 { font-size: clamp(2.6rem, 5.6vw, 5rem); max-width: 9em; }
+.home-words p { font: 400 clamp(1.05rem, 1.5vw, 1.3rem)/1.5 var(--font-ui); color: var(--ink-2); max-width: 32em; text-wrap: balance; text-shadow: 0 0 16px var(--bg); }
+
+.is-tree .home-words p { max-width: 24em; }
+
+.home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.home-actions .btn { min-height: 50px; padding-inline: var(--space-5); border-radius: var(--radius-pill); }
+.home-actions .btn-quiet { color: var(--ink); }
+.home-go { background: var(--ink); border-color: var(--ink); color: var(--bg); max-width: 100%; }
+.home-go:hover { background: var(--mark); }
+.home-go svg { transition: transform var(--dur) var(--ease); }
+.home-go:hover svg { transform: translateX(4px); }
+
+.home-stats { display: flex; gap: var(--space-7); font: 400 var(--ui-sm)/1.4 var(--font-ui); color: var(--muted); }
+.home-stat { display: grid; gap: 2px; }
+.home-stat b { font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: var(--mark); }
+.home-stat b.is-dim { color: var(--muted); }
+
+.home-spot { position: absolute; top: 0; left: 0; z-index: 1; display: grid; gap: 3px; padding: 8px 12px; border-radius: var(--radius-2); background: color-mix(in srgb, var(--raised) 88%, transparent); color: var(--ink); text-decoration: none; white-space: nowrap; font: 500 var(--ui-sm)/1.2 var(--font-ui); pointer-events: none; }
+.home-spot span { font-size: var(--ui-xs); font-weight: 400; color: var(--mark); }
+.home-cue { position: absolute; inset-inline: 0; bottom: 22px; display: grid; justify-items: center; gap: 8px; font: 400 var(--ui-xs)/1 var(--font-ui); color: var(--ink-2); pointer-events: none; }
+.home-cue { transition: opacity .3s; }
+.home-cue.is-off { opacity: 0; }
+.home-cue i { width: 1px; height: 26px; background: linear-gradient(var(--ink), transparent); transform-origin: top; animation: home-cue 2s var(--ease) infinite; }
+@keyframes home-cue { from { transform: scaleY(0); } 60%, to { transform: scaleY(1); opacity: 0; } }
+
+@media (hover: none) { .home-spot { pointer-events: auto; } }
+@media (max-width: 759px) {
+  .home-scene.is-tree .home-words { justify-content: flex-end; padding-bottom: 76px; gap: var(--space-4); }
+  .home-scene.is-map .home-words { justify-content: flex-start; padding-top: 84px; gap: var(--space-4); }
+  .home-stats { gap: var(--space-6); }
+  .home-actions { gap: var(--space-1); }
+  .home-actions .btn { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-words { transform: none; transition: none; } .home-cue i { animation: none; } }

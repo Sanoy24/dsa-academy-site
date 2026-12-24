@@ -90,7 +90,7 @@
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"], :root[data-home] {
   --bg: #141417; --surface: #1c1c21; --surface-2: #25252b; --raised: #1f1f25; --ink: #ececf0; --ink-2: #c9c9d1; --muted: #9a9aa6;
   --line: #2d2d34; --accent: #8db0ff; --accent-ink: #141417; --accent-soft: #1e2944; --mark: #f5c35a; --mark-soft: #3a2f16; --mark-ink: #141417;
   --good: #6fd3a0; --good-soft: #15302a; --bad: #ff8d7a; --bad-soft: #3a1c17; --essential: #6fd3a0; --essential-soft: #15302a;

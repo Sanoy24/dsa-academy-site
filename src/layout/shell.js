@@ -26,7 +26,7 @@ export function createShell({ themeButton, diagnostics }) {
   const bar = el('header', { class: 'bar' },
     el('div', { class: 'bar-row' },
       menuBtn,
-      el('a', { class: 'brand', href: '#prologue', 'aria-label': 'DSA Mastery Academy, prologue' }, logo(), el('span', { class: 'brand-name' }, 'DSA Mastery')),
+      el('a', { class: 'brand', href: '#home', 'aria-label': 'DSA Mastery Academy, home' }, logo(), el('span', { class: 'brand-name' }, 'DSA Mastery')),
       crumb,
       barModes,
       progressLink,
@@ -46,7 +46,7 @@ export function createShell({ themeButton, diagnostics }) {
   const drawer = el('div', { class: 'drawer', id: 'drawer', hidden: true }, el('div', { class: 'drawer-scrim' }), panel);
   const main = el('main', { class: 'page', id: 'main' });
 
-  let currentId = 'prologue';
+  let currentId = 'home';
   const renderMap = () => {
     const { lessons, written, mastered } = courseCounts();
     sub.textContent = `${written} of ${lessons} chapters written · ${mastered} mastered`;
