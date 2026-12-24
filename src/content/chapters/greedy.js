@@ -141,7 +141,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([4, 1, 1], [0], {}), caption: 'Largest coin first for 6 with coins `[1, 3, 4]`: $4 + 1 + 1$, three coins. The optimum is $3 + 3$. The first greedy choice, the 4, is in no optimal solution: the greedy-choice property fails. Static figures: no greedy visualizer is planned.' },
+    { diagram: A([4, 1, 1], [0], {}), caption: 'Largest coin first for 6 with coins `[1, 3, 4]`: $4 + 1 + 1$, three coins. The optimum is $3 + 3$. The first greedy choice, the 4, is in no optimal solution: the greedy-choice property fails.' },
     { diagram: A(['(60, 10)', '(100, 20)', '(120, 30)'], [0, 1], { 'ratio 6': 0, 'ratio 5': 1, 'ratio 4': 2 }), caption: '0/1 knapsack, capacity 50: best ratio first takes the highlighted items (value 160) and the last no longer fits. The optimum skips the best-ratio item: $100 + 120 = 220$. Allowing fractions, the greedy is optimal: 240.' },
     { diagram: A([2, 3, 1, 1, 4], [0, 1, 2], { 'reach 2': 0, 'reach 4': 1 }), caption: 'Jump game on `[2, 3, 1, 1, 4]`: from index 0 the reach is 2; index 1 extends it to 4, the last index. The reach only grows, and an index beyond it can never be reached.' },
     { diagram: MERGE_TREE, caption: 'Cheapest-merge tree for sticks 1, 3, 5, 8 (cost 30). Each stick is paid for once per level above it, so the shortest sticks belong at the bottom.' },

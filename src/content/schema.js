@@ -40,7 +40,7 @@ export const SCHEMA_VERSION = 1;
  *   { kind: 'array', values: (string|number)[], pointers?: Record<string, number>, highlight?: number[] } |
  *   { kind: 'linked-list', values: (string|number)[], doubly?: boolean, pointers?: Record<string, number> } |
  *   { kind: 'tree', nodes: { id: string, label: string, children?: (string|null)[] }[], root: string, highlight?: string[], red?: string[] } |   // red: red-black colouring (listed ids red, all others black)
- *   { kind: 'graph', nodes: string[], edges: [string, string, number?][], directed?: boolean, highlight?: string[] } |
+ *   { kind: 'graph', nodes: string[], edges: [string, string, (string|number)?][], directed?: boolean, highlight?: string[] } |
  *   { kind: 'grid', cells: (string|number)[][], highlight?: [number, number][] } |
  *   { kind: 'stack' | 'queue', values: (string|number)[] }
  * )} DiagramSpec

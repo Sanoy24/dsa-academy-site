@@ -197,7 +197,7 @@ console.log((BigInt(M - 1) * BigInt(M - 1)) % BigInt(M));   // 1n          (righ
 
   // E — visuals
   visuals: [
-    { diagram: G([[0, 1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17, 18, 19, 20], [21, 22, 23, 24, 25, 26, 27]], [[0, 3], [1, 3], [2, 3], [3, 3]]), caption: 'The integers in rows of 7. Each column is one residue class mod 7, and the highlighted one holds the numbers congruent to 3. Adding 7 moves down a row and stays in the column. Static figures: no Stage 4 visualizer fits this chapter.' },
+    { diagram: G([[0, 1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17, 18, 19, 20], [21, 22, 23, 24, 25, 26, 27]], [[0, 3], [1, 3], [2, 3], [3, 3]]), caption: 'The integers in rows of 7. Each column is one residue class mod 7, and the highlighted one holds the numbers congruent to 3. Adding 7 moves down a row and stays in the column.' },
     { diagram: TABLE(7), caption: 'Products of the non-zero residues mod 7. Every row is a permutation, and the highlighted 1s are the inverse pairs: 1–1, 2–4, 3–5, 6–6.' },
     { diagram: G([['e', 13, 6, 3, 1, 0], ['base', 3, 2, 4, 2, 4], ['result', 1, 3, 3, 5, 3]], [[2, 5]]), caption: 'Fast exponentiation for $3¹³ mod 7$, one column per loop test. In every column $result · baseᵉ ≡ 3 (mod 7)$. For example the third: $3 · 4³ = 192 = 27 · 7 + 3$.' },
   ],

@@ -125,7 +125,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: EX, caption: 'A bipartite graph with two components; the highlighted vertices are one colour class. Static figures: the `graph-search` visualizer of Stage 4 will animate the BFS colouring.' },
+    { diagram: EX, caption: 'A bipartite graph with two components; the highlighted vertices are one colour class.' },
     { diagram: C4, caption: 'An even cycle alternates colours and closes correctly: sides ${0, 2}$ and ${1, 3}$.' },
     { diagram: C5, caption: 'An odd cycle cannot: BFS from 0 colours 2 and 3 both with colour 0 (layer 2), and they are adjacent.' },
     { diagram: G([['0', '1', '0', '1'], ['1', '0', '1', '0'], ['0', '1', '0', '1']]), caption: 'A grid graph is bipartite: colour $(r, c)$ by $(r + c) % 2$. Every up/down/left/right move changes $r + c$ by exactly 1, so it flips the colour. (So does every knight move, which changes $r + c$ by 1 or 3.)' },

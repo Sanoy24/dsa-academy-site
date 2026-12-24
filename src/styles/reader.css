@@ -36,6 +36,7 @@
 :where(.prose) li + li { margin-top: .35em; }
 :where(.prose) :not(pre) > code:not([class]) { font: 500 .8em/1 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--line); padding: 2px 5px; border-radius: 5px; white-space: nowrap; }
 .prose strong { font-weight: 600; }
+.math :is(sub, sup) { font-size: .74em; line-height: 0; padding-inline: .06em; }
 .math { font-style: italic; white-space: nowrap; padding-inline-end: 0.12em; } /* italic correction: the last glyph's overhang otherwise eats the following space */
 /* Phones: long inline code or formulas may wrap rather than widen the page. Clone keeps each piece's chip edges. */
 @media (max-width: 720px) {

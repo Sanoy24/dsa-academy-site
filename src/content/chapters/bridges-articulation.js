@@ -184,7 +184,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: G7, caption: 'The running example with its articulation points highlighted. Static figures: Stage 4\'s `graph-search` visualizer does not show low values.' },
+    { diagram: G7, caption: 'The running example with its articulation points highlighted.' },
     { diagram: TREE7, caption: 'Its DFS tree from 0 (listing 2). Back edges not drawn: 2–0 (low 0 for 2 and 1), 5–3 (low 3 for 5 and 4). `disc = [0, 1, 2, 3, 4, 5, 6]`, `low = [0, 0, 0, 3, 3, 3, 6]`.' },
     { diagram: BOWTIE, caption: 'The bow tie: an articulation point without any bridge, and the counterexample for using `low[w]` on back edges.' },
     { diagram: BTREE, caption: 'The bridge tree: 2-edge-connected components joined by bridges.' },

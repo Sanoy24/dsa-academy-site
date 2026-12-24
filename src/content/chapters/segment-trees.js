@@ -240,7 +240,7 @@ print([kth(t, 4, k) for k in (1, 2, 3)])   # [1, 1, 3]` },
 
   // E — visuals
   visuals: [
-    { diagram: SUMS, caption: 'The sum tree of `[2, 5, 1, 4, 9, 3, 6, 8]`. In the array layout it is `t[1:16]`, level by level. Static figures: no segment-tree visualizer is planned for Stage 4.' },
+    { diagram: SUMS, caption: 'The sum tree of `[2, 5, 1, 4, 9, 3, 6, 8]`. In the array layout it is `t[1:16]`, level by level.' },
     { diagram: QUERY, caption: 'The four pieces of the query `1:7`: at most two per level.' },
     { diagram: UPDATED, caption: 'After `a[2] = 10`: only the four ringed nodes changed (10, 14, 21 and 47).' },
     { diagram: A([38, 12, 26, 7, 5, 12, 14, 2, 5, 1, 4, 9, 3, 6, 8]), caption: 'The same tree as an array, starting at index 1. Children of $v$ are at $2v$ and $2v + 1$; the leaves are the last 8 entries.' },

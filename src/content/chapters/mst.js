@@ -144,7 +144,7 @@ export default {
         ] },
         { t: 'p', text: '**With ties there may be several MSTs**: a square with four edges of weight 1 has four, one for each edge left out. Kruskal and Prim then return one of them depending on tie-breaking, and "the" MST of a problem is ambiguous unless the problem says how ties break. What is **not** ambiguous is the total weight, and more:' },
         { t: 'callout', tone: 'proof', title: 'Every MST has the same multiset of edge weights', blocks: [
-          { t: 'p', text: 'Fix any threshold $L$ and let $G_≤L$ be the graph of edges with weight $≤ L$, with $c(L)$ components. Claim: every MST $T$ has exactly $n − c(L)$ edges of weight $≤ L$. Its edges of weight $≤ L$ form a forest inside $G_≤L$, so there are at most $n − c(L)$. If there were fewer, some edge $e$ of $G_≤L$ would join two different trees of that forest. $T + e$ has a cycle through $e$, and the cycle must use an edge $f$ of weight $> L$ (otherwise $e$\'s endpoints were already joined by light tree edges). $T + e − f$ is lighter: contradiction. Since the count of edges $≤ L$ is fixed for every $L$, the sorted list of weights is the same for every MST. ∎' },
+          { t: 'p', text: 'Fix any threshold $L$ and let $G_{≤L}$ be the graph of edges with weight $≤ L$, with $c(L)$ components. Claim: every MST $T$ has exactly $n − c(L)$ edges of weight $≤ L$. Its edges of weight $≤ L$ form a forest inside $G_{≤L}$, so there are at most $n − c(L)$. If there were fewer, some edge $e$ of $G_{≤L}$ would join two different trees of that forest. $T + e$ has a cycle through $e$, and the cycle must use an edge $f$ of weight $> L$ (otherwise $e$\'s endpoints were already joined by light tree edges). $T + e − f$ is lighter: contradiction. Since the count of edges $≤ L$ is fixed for every $L$, the sorted list of weights is the same for every MST. ∎' },
         ] },
         { t: 'p', text: 'Consequences used in interviews: the **largest edge** of an MST is the same for all MSTs; and any tie-breaking rule in Kruskal is fine. Checked by enumerating every spanning tree of 3,000 random small graphs with many ties: all MSTs had identical sorted weight lists in every case.' },
       ],
@@ -180,7 +180,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: G1, caption: 'The running example. Static figures: there is no MST visualizer in Stage 4\'s plan.' },
+    { diagram: G1, caption: 'The running example.' },
     { diagram: CUT, caption: 'A cut and its crossing edges. The lightest crossing edge (1–3, weight 5) is in every MST of this graph.' },
     { diagram: G1_MST, caption: 'Its MST (weight 13), found identically by Kruskal and by Prim from any start vertex.' },
     { diagram: A(['0–2·1', '1–2·2', '3–4·2', '4–5·3', '0–1·4', '1–3·5', '3–5·6', '2–3·8', '2–4·10']), caption: 'Kruskal\'s view: the edges sorted by weight (`u–v·w`). It adds 0–2, 1–2, 3–4, 4–5, skips 0–1 (0 and 1 are already connected through 2), adds 1–3 and stops at $n − 1 = 5$ edges.' },

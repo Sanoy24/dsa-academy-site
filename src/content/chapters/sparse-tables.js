@@ -179,7 +179,7 @@ print(extend(table, 8, 0, 2), extend(table, 8, 5, 3), extend(table, 8, 1, 3))   
 
   // E — visuals
   visuals: [
-    { diagram: TABLE(), caption: 'The complete table for `[5, 2, 4, 7, 1, 3, 6, 8]` under min: 8 + 7 + 5 + 1 = 21 entries. Static figures: no sparse-table visualizer is planned for Stage 4.' },
+    { diagram: TABLE(), caption: 'The complete table for `[5, 2, 4, 7, 1, 3, 6, 8]` under min: 8 + 7 + 5 + 1 = 21 entries.' },
     { diagram: TABLE([[1, 1], [1, 2]]), caption: 'Query `a[1:4]` (length 3, $k = 1$): the blocks `a[1:3]` and `a[2:4]` have minima 2 and 4; the answer is 2. `a[2]` is looked at twice.' },
     { diagram: TREE(), caption: 'The example tree with 9 nodes. `up[0]` = the parents, `up[1][8]` = 4, `up[2][8]` = 0.' },
     { diagram: A([0, 1, 3, 1, 4, 6, 8, 6, 4, 7, 4, 1, 0, 2, 5, 2, 0], [2, 3, 4, 5, 6]), caption: 'Its Euler tour, 17 entries. Between the first 3 and the first 8 (ringed), the shallowest node is 1: LCA(3, 8) = 1.' },

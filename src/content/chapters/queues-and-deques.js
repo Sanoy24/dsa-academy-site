@@ -184,7 +184,7 @@ print(recent)            # deque([3, 4, 5], maxlen=3)` },
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'queue', values: ['A', 'B', 'C', 'D'] }, caption: 'A FIFO queue: A arrived first and leaves first; a new value joins behind D. The interactive stack-and-queue visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: { kind: 'queue', values: ['A', 'B', 'C', 'D'] }, caption: 'A FIFO queue: A arrived first and leaves first; a new value joins behind D.' },
     { diagram: { kind: 'array', values: ['G', 'H', '·', '·', 'E', 'F'], pointers: { head: 4 }, highlight: [4, 5, 0, 1] }, caption: 'A circular buffer of capacity 6 after wrapping: `head = 4`, `size = 4`, queue E F G H. The back slot is $(4 + 4) \% 6 = 2$.' },
     { diagram: { kind: 'array', values: ['E', 'F', 'G', 'H', '·', '·', '·', '·'], pointers: { head: 0 } }, caption: 'The same queue after growing to capacity 8: the elements are copied in queue order starting at slot 0, so the wrap disappears and `head = 0`.' },
   ],
@@ -952,7 +952,7 @@ print("".join(d))`, answer: 'zcd',
       { type: 'complexity', id: 'cx-ring-growth', prompt: [{ t: 'p', text: 'A circular-buffer queue starts with capacity 1 and doubles when full. What is the total cost of $n$ enqueues?' }], options: [
         { text: '$O(n)$: growth copies total $1 + 2 + 4 + … < 2n$.', correct: true, why: 'A growth copies the current size, and the sizes at growth are powers of two below $n$, summing to less than $2n$. Add $n$ writes: $O(n)$, so $O(1)$ amortized.' },
         { text: '$O(n²)$: each growth copies everything.', correct: false, why: 'Growths are rare: there are only about $\log₂ n$ of them, and the early ones are small.' },
-        { text: '$O(n log n)$: $\\log n$ growths of $n$ each.', correct: false, why: 'Only the last growth copies about $n$; earlier ones copy $n/2$, $n/4$, …, a geometric series.' },
+        { text: '$O(n log n)$: $log n$ growths of $n$ each.', correct: false, why: 'Only the last growth copies about $n$; earlier ones copy $n/2$, $n/4$, …, a geometric series.' },
         { text: '$O(1)$', correct: false, why: 'Each enqueue writes at least one slot, so the total is at least $n$.' },
       ] },
       { type: 'mcq', id: 'mcq-queue-queue', prompt: [{ t: 'p', text: 'In a single-threaded BFS, a teammate uses `queue.Queue` from the standard library. What is the best comment?' }], options: [

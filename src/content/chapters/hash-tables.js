@@ -54,8 +54,8 @@ export default {
         { t: 'p', text: 'If the keys are small non-negative integers, say ages from 0 to 130, no cleverness is needed: use an array of 131 slots and store the value for key $k$ in slot $k$. Lookup, insert and delete are single array accesses, $O(1)$ in the worst case. This is a **direct-address table**, and you have used it whenever you wrote `count = [0] * 26` and `count[ord(c) - ord("a")] += 1`.' },
         { t: 'p', text: 'It breaks down when the set of **possible** keys (the universe) is huge compared with the keys you actually store. A table indexed by every possible 64-bit integer would need $2⁶⁴$ slots; one indexed by every possible string is infinite.' },
         { t: 'h', text: 'Step 2: hash the key into a small range' },
-        { t: 'p', text: 'A **hash function** $h$ maps any key to an integer, and reducing it modulo the table size $m$ gives a slot in $0 … m − 1$. The table then needs only about as many slots as there are keys stored. To look up key $k$: compute $h(k) \\bmod m$, go to that slot, and **compare** the key stored there with $k$, because different keys can land in the same slot.' },
-        { t: 'figure', diagram: { kind: 'array', values: ['·', '"ann": 31', '·', '"bo": 7', '"cy": 12', '·', '·', '·'], highlight: [1, 3, 4] }, caption: 'A table with $m = 8$ slots. Each key is stored at slot $h(key) \\bmod 8$ (here 1, 3 and 4). A lookup computes the slot from the key and checks what is there, without looking at any other slot.' },
+        { t: 'p', text: 'A **hash function** $h$ maps any key to an integer, and reducing it modulo the table size $m$ gives a slot in $0 … m − 1$. The table then needs only about as many slots as there are keys stored. To look up key $k$: compute $h(k) mod m$, go to that slot, and **compare** the key stored there with $k$, because different keys can land in the same slot.' },
+        { t: 'figure', diagram: { kind: 'array', values: ['·', '"ann": 31', '·', '"bo": 7', '"cy": 12', '·', '·', '·'], highlight: [1, 3, 4] }, caption: 'A table with $m = 8$ slots. Each key is stored at slot $h(key) mod 8$ (here 1, 3 and 4). A lookup computes the slot from the key and checks what is there, without looking at any other slot.' },
         { t: 'h', text: 'Collisions cannot be avoided' },
         { t: 'p', text: 'When two different keys hash to the same slot, they **collide**. Collisions are not a flaw of a particular hash function: if the universe has more possible keys than the table has slots, some two keys must share a slot (the **pigeonhole principle**). They are also common long before the table is full. With 23 keys in 365 slots, the chance that some two collide is already 50.7%, the "birthday paradox"; with 2,000 keys in a million slots it is 86.5%.' },
         { t: 'p', text: 'So every hash table needs a **collision-resolution** strategy: keep a small list at each slot (chaining), or look for another free slot (open addressing). Either way, a lookup checks a few candidates and uses `==` to find the right key. [Inside a Hash Table](#hashing-internals) analyses both. For using hash tables, three facts suffice:' },
@@ -198,7 +198,7 @@ print(p in s, Point(1, 2) in s, len(s))   # False False 1` },
           ['grid cells', '`(row, col)`', '$O(1)$'],
           ['unordered pairs `{a, b}`', '`(min(a, b), max(a, b))` or `frozenset((a, b))`', '$O(1)$'],
           ['strings equal up to a shift (`"abc"`, `"bcd"`)', 'tuple of differences between consecutive letters, mod 26', '$O(k)$'],
-          ['a whole board or puzzle state', 'a tuple of tuples, or a string', '$O(\\text{size})$'],
+          ['a whole board or puzzle state', 'a tuple of tuples, or a string', '$O(size)$'],
         ] },
         { t: 'p', text: 'The cost of hashing a key is proportional to its size: hashing a string of length $k$ reads all $k$ characters (Python caches a string\'s hash after the first time, and tuples are re-hashed every time). So "$O(1)$ per lookup" really means $O(k)$ for keys of size $k$, which matters when the keys are long.' },
       ],
@@ -207,7 +207,7 @@ print(p in s, Point(1, 2) in s, len(s))   # False False 1` },
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'array', values: ['·', '"ann"', '·', '"bo"', '"cy"', '·', '·', '·'], highlight: [3] }, caption: 'Looking up `"bo"`: compute its slot (3) from its hash, go there, and confirm with `==`. No other slot is read. The interactive hash-table visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: { kind: 'array', values: ['·', '"ann"', '·', '"bo"', '"cy"', '·', '·', '·'], highlight: [3] }, caption: 'Looking up `"bo"`: compute its slot (3) from its hash, go there, and confirm with `==`. No other slot is read.' },
     { diagram: { kind: 'array', values: [2, 7, 11, 15], pointers: { i: 2 }, highlight: [0, 1] }, caption: 'Two sum with target 9 at index 2: the dict already holds `{2: 0, 7: 1}`. The value 11 needs −2, which is not there, so 11 is added; at index 1 the needed 2 was found, giving `[0, 1]`.' },
   ],
 

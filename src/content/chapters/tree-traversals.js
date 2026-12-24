@@ -166,7 +166,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: F(['F', 'B', 'A']), caption: '**Preorder** F B A D C E G I H: each node before its subtrees. The first three visits go straight down the left edge. The interactive tree visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: F(['F', 'B', 'A']), caption: '**Preorder** F B A D C E G I H: each node before its subtrees. The first three visits go straight down the left edge.' },
     { diagram: F(['A', 'B', 'C']), caption: '**Inorder** A B C D E F G H I: left subtree, node, right subtree. For a binary search tree this is sorted order.' },
     { diagram: F(['A', 'C', 'E']), caption: '**Postorder** A C E D B H I G F: each node after its subtrees, so leaves come early and the root is last.' },
     { diagram: F(['B', 'G']), caption: '**Level order** F | B G | A D I | C E H: one level at a time, left to right, using a queue.' },

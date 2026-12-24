@@ -204,7 +204,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: NET(['s', 'a', 'b']), caption: 'Flow network (capacities on edges). Edmonds–Karp augments s→a→t (1), s→b→t (3), s→a→b→t (1): value 5. The vertices still reachable from s afterwards, {s, a, b}, are the source side of a minimum cut of capacity 1 + 4 = 5. Static figure; no Stage 4 visualizer covers flows.' },
+    { diagram: NET(['s', 'a', 'b']), caption: 'Flow network (capacities on edges). Edmonds–Karp augments s→a→t (1), s→b→t (3), s→a→b→t (1): value 5. The vertices still reachable from s afterwards, {s, a, b}, are the source side of a minimum cut of capacity 1 + 4 = 5.' },
     { diagram: G(HOUSE_NODES, HOUSE_EDGES, ['0', '1'], false), caption: 'Euler path existence by degrees: the house has exactly two odd vertices (0 and 1), so it can be drawn in one stroke from 0 to 1.' },
     { diagram: G(AST_NODES, AST_EDGES, ['b']), caption: 'A* with the admissible but inconsistent h(a) = 4: b is closed at cost 3 before a reveals the cost-2 route to it; with a closed set A* returns 6, the truth is 5.' },
     { diagram: DIAMOND, caption: 'Ford–Fulkerson\'s bad case: alternating through the middle edge needs 2C = 200 augmentations; shortest augmenting paths need 2.' },

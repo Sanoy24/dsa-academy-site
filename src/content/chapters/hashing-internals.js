@@ -78,11 +78,11 @@ export default {
         { t: 'h', text: 'The cost of a search, under uniform hashing' },
         { t: 'p', text: 'To analyse a hash table we need a model of the hash function. **Simple uniform hashing** assumes each key is equally likely to land in any of the $m$ buckets, independently of the other keys. No fixed function achieves this for every possible set of keys (an adversary can always find colliding keys), but good functions behave like it on real data, and the randomized schemes in the last section achieve it in a provable sense.' },
         { t: 'callout', tone: 'proof', title: 'Chaining: expected search cost is Θ(1 + α)', blocks: [
-          { t: 'p', text: '**Unsuccessful search** for a key $k$ not in the table: we compute the bucket (cost 1) and compare $k$ with every key in it. For each of the $n$ stored keys $x$, let $Xₓ = 1$ if $x$ is in $k$\'s bucket. Under uniform hashing $P(Xₓ = 1) = 1/m$, so by linearity of expectation the expected chain length is $\\sum E[X_x] = n/m = α$. Expected cost: $1 + α$.' },
+          { t: 'p', text: '**Unsuccessful search** for a key $k$ not in the table: we compute the bucket (cost 1) and compare $k$ with every key in it. For each of the $n$ stored keys $x$, let $Xₓ = 1$ if $x$ is in $k$\'s bucket. Under uniform hashing $P(Xₓ = 1) = 1/m$, so by linearity of expectation the expected chain length is $Σ E[X_x] = n/m = α$. Expected cost: $1 + α$.' },
           { t: 'p', text: '**Successful search** for the key inserted $i$-th ($i = 1 … n$), with new keys appended at the end of their chain: the search compares it with itself and with every key **before** it in its chain. Those are the earlier keys (there are $i − 1$ of them) that landed in the same bucket, each with probability $1/m$, so the expected number of comparisons is $1 + (i − 1)/m$. Averaging over the $n$ keys: $1 + (0 + 1 + … + (n − 1))/(nm) = 1 + (n − 1)/(2m) = 1 + α/2 − 1/(2m)$.' },
           { t: 'p', text: 'Both are $Θ(1 + α)$. If the table resizes to keep $α ≤$ a constant, every operation is $O(1)$ expected. ∎' },
         ] },
-        { t: 'p', text: '**The longest chain** is longer than the average, but not by much: with $n = m$ under uniform hashing it grows like $\\ln n / \\ln \\ln n$. In a simulation with $n = m = 65,536$ the longest chain had 8 keys, while the average was 1.' },
+        { t: 'p', text: '**The longest chain** is longer than the average, but not by much: with $n = m$ under uniform hashing it grows like $ln n / ln ln n$. In a simulation with $n = m = 65,536$ the longest chain had 8 keys, while the average was 1.' },
         { t: 'p', text: '**Trade-offs.** Chaining is simple, degrades gracefully as $α$ grows, and deletion is a plain list removal. Its costs are a separate list or node per bucket (extra memory and pointer chasing, poor cache locality). Java\'s `HashMap` uses chaining and, since Java 8, turns a chain longer than 8 into a balanced tree so the worst case is $O(log n)$ instead of $O(n)$.' },
       ],
     },
@@ -167,7 +167,7 @@ i = hash & mask                    # first probe: low bits
 while slot i is taken by another key:
     perturb >>= 5                  # shift in 5 more high bits each step
     i = (5 * i + 1 + perturb) & mask`, lang: 'text' },
-        { t: 'p', text: 'While `perturb` is non-zero, each step mixes in more of the hash\'s high bits, so keys with the same low bits follow different sequences (no secondary clustering). Once `perturb` reaches 0, the recurrence $i ← 5i + 1 mod 2ᵏ$ is a full-period sequence that visits every slot (a linear congruential generator with multiplier $5 ≡ 1 \\pmod 4$ and odd increment), so an empty slot is always found.' },
+        { t: 'p', text: 'While `perturb` is non-zero, each step mixes in more of the hash\'s high bits, so keys with the same low bits follow different sequences (no secondary clustering). Once `perturb` reaches 0, the recurrence $i ← 5i + 1 mod 2ᵏ$ is a full-period sequence that visits every slot (a linear congruential generator with multiplier $5 ≡ 1 (mod 4)$ and odd increment), so an empty slot is always found.' },
         { t: 'h', text: '3. Cheap comparisons' },
         { t: 'p', text: 'Each entry stores its key\'s hash. On a probe, CPython first checks whether the stored key is the **same object** (`is`), then whether the stored hash equals the search hash, and only then calls `==`. Most mismatches are rejected by the integer hash comparison without running a possibly expensive `__eq__`. The stored hashes also make resizing cheaper: no key is hashed again.' },
       ],
@@ -186,7 +186,7 @@ while slot i is taken by another key:
         { t: 'p', text: 'The classic family (Carter and Wegman, 1979), for integer keys in $0 … p − 1$ with $p$ prime and $m < p$:' },
         { t: 'formula', text: 'h(k) = ((a·k + b) mod p) mod m,   a ∈ {1, …, p − 1}, b ∈ {0, …, p − 1} chosen at random' },
         { t: 'callout', tone: 'proof', title: 'Why it is universal (sketch)', blocks: [
-          { t: 'p', text: 'Fix $x ≠ y$ and let $r = (ax + b) mod p$, $s = (ay + b) mod p$. Because $p$ is prime and $a ≠ 0$, $r ≠ s$, and the map $(a, b) ↦ (r, s)$ is a bijection onto the pairs of distinct residues; so a random $(a, b)$ gives a uniformly random pair $r ≠ s$. The keys collide when $r ≡ s \\pmod m$. For a fixed $r$, at most $⌈p/m⌉ − 1 ≤ (p − 1)/m$ of the other $p − 1$ residues share its remainder mod $m$, so the collision probability is at most $1/m$. ∎' },
+          { t: 'p', text: 'Fix $x ≠ y$ and let $r = (ax + b) mod p$, $s = (ay + b) mod p$. Because $p$ is prime and $a ≠ 0$, $r ≠ s$, and the map $(a, b) ↦ (r, s)$ is a bijection onto the pairs of distinct residues; so a random $(a, b)$ gives a uniformly random pair $r ≠ s$. The keys collide when $r ≡ s (mod m)$. For a fixed $r$, at most $⌈p/m⌉ − 1 ≤ (p − 1)/m$ of the other $p − 1$ residues share its remainder mod $m$, so the collision probability is at most $1/m$. ∎' },
         ] },
       ],
     },
@@ -194,7 +194,7 @@ while slot i is taken by another key:
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'array', values: ['28', '22 → 15', '·', '10 → 31 → 17', '4', '·', '·'] }, caption: 'Separate chaining, $m = 7$, $α = 1$: chains of length 1, 2, 0, 3, 1, 0, 0. The interactive hash-table visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: { kind: 'array', values: ['28', '22 → 15', '·', '10 → 31 → 17', '4', '·', '·'] }, caption: 'Separate chaining, $m = 7$, $α = 1$: chains of length 1, 2, 0, 3, 1, 0, 0.' },
     { diagram: { kind: 'array', values: [7, '·', '·', 3, '†', 19, 6, 14], pointers: { 'h(19)': 3 }, highlight: [3, 4, 5] }, caption: 'Linear probing after deleting 11 with a tombstone (†). A search for 19 starts at its home slot 3, passes the tombstone in slot 4 and finds 19 in slot 5. Had slot 4 been emptied, the search would have stopped there and missed it.' },
     { diagram: { kind: 'array', values: ['·', 1, '·', 3, '·', '·', '·', '·', '·', 9, '·', '·', '·', '·', '·', '·'], highlight: [9] }, caption: 'Doubling from 8 to 16 slots. With 8 slots, keys 1 and 9 shared home slot 1 (9 sat in slot 2 after probing). Every key is re-inserted at `hash % 16`: 9 moves to slot 9. Copying slots to the same indices would leave 9 in slot 2, where no search for it would look.' },
   ],
@@ -432,7 +432,7 @@ print(cpython_probes(5, 3, 4), cpython_probes(37, 3, 4))   # [5, 2, 3, 0] [5, 3,
   complexity: {
     rows: [
       { operation: 'Search / insert / delete, separate chaining', best: '$O(1)$', average: '$Θ(1 + α)$', worst: '$O(n)$', space: '$O(n + m)$', why: 'One hash plus a scan of one chain. Under uniform hashing a chain holds $α$ keys on average (linearity of expectation); if all keys collide, one chain holds $n$.' },
-      { operation: 'Unsuccessful search / insert, uniform probing (≈ double hashing)', best: '$O(1)$', average: '$≤ 1/(1 − α)$ probes', worst: '$O(n)$', space: '$O(m)$', why: 'Each further probe is occupied with probability at most $α$, so $P(\\text{more than } i \\text{ probes}) ≤ αⁱ$; summing gives the geometric series.' },
+      { operation: 'Unsuccessful search / insert, uniform probing (≈ double hashing)', best: '$O(1)$', average: '$≤ 1/(1 − α)$ probes', worst: '$O(n)$', space: '$O(m)$', why: 'Each further probe is occupied with probability at most $α$, so $P(more than  i  probes) ≤ αⁱ$; summing gives the geometric series.' },
       { operation: 'Successful search, uniform probing', average: '$(1/α) ln(1/(1 − α))$ probes', worst: '$O(n)$', space: '$O(m)$', why: 'Averages the insertion cost $1/(1 − α\')$ over the load $α\'$ at which each key was inserted.' },
       { operation: 'Linear probing', average: '$½(1 + 1/(1 − α))$ hit, $½(1 + 1/(1 − α)²)$ miss', worst: '$O(n)$', space: '$O(m)$', why: 'Primary clustering lengthens runs (Knuth\'s analysis); confirmed by simulation within 1%. Cache-friendly, so fast in practice for $α ≤ 0.7$.' },
       { operation: 'Resize (rehash all)', worst: '$O(n)$', space: '$O(n)$ for the new table', why: 'Every live key is re-inserted with the new modulus. With growth by a factor, total rehash work over $n$ insertions is $< 2n$: $O(1)$ amortized.' },
@@ -1131,7 +1131,7 @@ class ProbeMap:
       '**Deletion in open addressing uses tombstones:** searches pass them, inserts reuse the first one only after searching to an empty slot, and they count toward the load. Invariant: no empty slot on a key\'s path before it.',
       '**Resizing:** rehash every key into the new table (`% new_m`); doubling makes total rehash work $< 2n$, so insertion is $O(1)$ amortized. Constant-increment growth is quadratic.',
       '**CPython dict:** open addressing, $2ᵏ$ slots, resize at 2/3; compact layout (sparse indices + dense insertion-ordered entries); perturbed probing $i ← 5i + 1 + perturb$; stored hashes speed comparisons and resizes.',
-      '[Advanced] **Hash flooding** exploits a known hash; defences are randomized seeds (Python\'s SipHash for `str`), tree-ified buckets (Java), and universal hashing ($P(\\text{collision}) ≤ 1/m$ for any two keys).',
+      '[Advanced] **Hash flooding** exploits a known hash; defences are randomized seeds (Python\'s SipHash for `str`), tree-ified buckets (Java), and universal hashing ($P(collision) ≤ 1/m$ for any two keys).',
     ],
     complexity: [
       { operation: 'Chaining, any operation', average: '$Θ(1 + α)$', worst: '$O(n)$', why: 'Scan one chain of expected length $α$.' },
@@ -1173,7 +1173,7 @@ for entry in old:
     { id: 'fc-sum-hash', front: 'Why is "sum of character codes" a bad string hash?', back: 'It ignores order (all anagrams collide) and sums fall in a narrow range.' },
     { id: 'fc-modulus', front: 'Why prefer a prime table size (or mixing) with `h % m`?', back: 'Keys with a stride sharing a factor with $m$ would use only a fraction of the slots.' },
     { id: 'fc-chain-cost', front: 'Chaining: expected unsuccessful and successful search cost?', back: '$α$ comparisons for a miss; about $1 + α/2$ for a hit. Both $Θ(1 + α)$.' },
-    { id: 'fc-uniform', front: 'Uniform probing: bound on probes for a miss?', back: '$1/(1 − α)$, from $P(\\text{more than } i) ≤ αⁱ$.' },
+    { id: 'fc-uniform', front: 'Uniform probing: bound on probes for a miss?', back: '$1/(1 − α)$, from $P(more than  i) ≤ αⁱ$.' },
     { id: 'fc-linear', front: 'Linear probing: expected probes for a miss, and why it is high?', back: '$½(1 + 1/(1 − α)²)$ (50.5 at $α = 0.9$), due to primary clustering.' },
     { id: 'fc-tombstone', front: 'Why tombstones?', back: 'Emptying a slot would end searches early and hide keys stored beyond it.' },
     { id: 'fc-tomb-insert', front: 'How does insert treat tombstones?', back: 'Remember the first, keep probing to an empty slot (to rule out a duplicate), then store at the remembered tombstone.' },

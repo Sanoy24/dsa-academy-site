@@ -164,7 +164,7 @@ print(grid)            # [[9, 0, 0], [0, 0, 0]]` },
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'array', values: [12, 7, 3, 9, 5], pointers: { 'base + 3 × 8': 3 }, highlight: [3] }, caption: 'Indexing: `a[3]` is found at `base + 3 × 8` without looking at slots 0–2. The interactive pointer visualizer for arrays arrives with the other visualizers; until then, these figures are static.' },
+    { diagram: { kind: 'array', values: [12, 7, 3, 9, 5], pointers: { 'base + 3 × 8': 3 }, highlight: [3] }, caption: 'Indexing: `a[3]` is found at `base + 3 × 8` without looking at slots 0–2.' },
     { diagram: { kind: 'array', values: [3, 1, 3, 2, 3, 4], pointers: { write: 2, read: 4 }, highlight: [0, 1] }, caption: 'Compaction, removing every 3 from `[3, 1, 3, 2, 3, 4]`. The read index has reached 4; the kept values 1 and 2 have been copied to slots 0 and 1 (highlighted), and `write` = 2 is where the next kept value goes. `write ≤ read` always.' },
     { diagram: { kind: 'array', values: [7, 6, 5, 1, 2, 3, 4], pointers: { 'k = 3': 2 }, highlight: [0, 1, 2] }, caption: 'Rotation by 3, midway. After reversing everything (`[7, 6, 5, 4, 3, 2, 1]`) and then the last four (`[1, 2, 3, 4]`), one reversal remains: the first three, `7 6 5` → `5 6 7`, giving `[5, 6, 7, 1, 2, 3, 4]`.' },
     { diagram: { kind: 'grid', cells: [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]], highlight: [[1, 2]] }, caption: 'Row-major numbering of a $3 × 4$ grid: each cell shows its flat index. Cell $(1, 2)$ is $1 × 4 + 2 = 6$; going back, $6 // 4 = 1$ and $6 % 4 = 2$.' },

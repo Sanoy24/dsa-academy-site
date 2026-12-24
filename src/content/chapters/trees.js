@@ -227,7 +227,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: T1, caption: 'The running example: root A, leaves D, F and G, height 3. Every node except A has exactly one parent, so 7 nodes have 6 edges. The interactive tree visualizer arrives with the other visualizers; the figures in this chapter are static.' },
+    { diagram: T1, caption: 'The running example: root A, leaves D, F and G, height 3. Every node except A has exactly one parent, so 7 nodes have 6 edges.' },
     { diagram: { kind: 'tree', root: 'a', nodes: [
       { id: 'a', label: '1', children: ['b', 'c'] },
       { id: 'b', label: '2', children: ['d', 'e'] },

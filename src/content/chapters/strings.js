@@ -227,7 +227,7 @@ print(len("\\U0001F44D\\U0001F3FD"))                  # 2  thumbs up + skin tone
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'array', values: ['h', 'e', 'l', 'l', 'o'], pointers: { lo: 0, hi: 4 } }, caption: 'Two pointers from both ends on `"hello"`: compare `s[lo]` with `s[hi]`, then move both inwards. Here `h ≠ o`, so it is not a palindrome. The interactive pointer visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: { kind: 'array', values: ['h', 'e', 'l', 'l', 'o'], pointers: { lo: 0, hi: 4 } }, caption: 'Two pointers from both ends on `"hello"`: compare `s[lo]` with `s[hi]`, then move both inwards. Here `h ≠ o`, so it is not a palindrome.' },
     { diagram: { kind: 'array', values: ['h', 'C3', 'A9', 'l', 'l', 'o'], pointers: { 'é': 1 }, highlight: [1, 2] }, caption: 'The UTF-8 bytes of `"héllo"`: six bytes for five characters. `é` takes two bytes (`C3 A9`, highlighted), so the character at index 2 (`l`) starts at byte 3, not byte 2.' },
     { diagram: { kind: 'array', values: ['s', 'k', 'y', ' ', 'i', 's', ' ', 'b', 'l', 'u', 'e'], highlight: [7, 8, 9, 10] }, caption: 'Reversing the words of `"sky is blue"` in a list of characters (worked example 4): reverse the whole list, then reverse each word back. The last word, highlighted, must end up first.' },
   ],

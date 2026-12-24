@@ -27,15 +27,21 @@ const pointerMap = (pointers = {}) => {
   for (const [name, i] of Object.entries(pointers)) at.set(i, [...(at.get(i) ?? []), name]);
   return at;
 };
+// Cell sizing: a cell is never narrower than its longest word (else the figure scrolls) and grows
+// to fit the whole label on one line when there is room.
+const chars = (s) => [...String(s)].length * 8.4 + 4;
+const cellVars = (values, n) => `--n:${Math.max(n, 1)};--cell-min:${Math.ceil(Math.max(0, ...values.flatMap((v) => String(v).split(' ')).map(chars)))}px;--cell-max:${Math.ceil(Math.max(64, ...values.map(chars)))}px`;
+const pointerRow = (labels) => el('div', { class: 'dg-ptrs' }, labels.map((t) => el('div', { class: 'dg-ptr' }, t)));
+const scroll = (node) => el('div', { class: 'dg-scroll' }, node);
 const describe = (d) => `${d.kind}: ${(d.values ?? []).join(', ')}`;
 
 function arrayDiagram(d) {
   const hl = new Set(d.highlight ?? []);
   const ptr = pointerMap(d.pointers);
   const n = d.values.length;
-  return el('div', { class: 'dg dg-array', style: `--n:${Math.max(n, 1)}`, role: 'img', 'aria-label': describe(d) + (d.pointers ? `; ${Object.entries(d.pointers).map(([k, v]) => `${k} at ${v}`).join(', ')}` : '') },
+  return scroll(el('div', { class: 'dg dg-array', style: cellVars(d.values, n), role: 'img', 'aria-label': describe(d) + (d.pointers ? `; ${Object.entries(d.pointers).map(([k, v]) => `${k} at ${v}`).join(', ')}` : '') },
     el('div', { class: 'dg-cells' }, d.values.map((v, i) => el('div', { class: `dg-cell${hl.has(i) ? ' is-hl' : ''}` }, el('span', { class: 'v' }, String(v)), el('span', { class: 'i' }, String(i))))),
-    d.pointers ? el('div', { class: 'dg-ptrs' }, d.values.map((_, i) => el('div', { class: 'dg-ptr' }, ptr.has(i) ? ptr.get(i).join(' ') : ''))) : null);
+    d.pointers ? pointerRow(d.values.map((_, i) => (ptr.get(i) ?? []).join('\n'))) : null));
 }
 
 function linkedList(d) {
@@ -53,7 +59,7 @@ function linkedList(d) {
 
 function stackDiagram(d) {
   const top = d.values.length - 1;
-  return el('div', { class: 'dg dg-stack', role: 'img', 'aria-label': `stack, bottom to top: ${d.values.join(', ')}` },
+  return el('div', { class: 'dg dg-stack', style: cellVars(d.values, 1), role: 'img', 'aria-label': `stack, bottom to top: ${d.values.join(', ')}` },
     [...d.values].reverse().map((v, j) => el('div', { class: 'dg-row' },
       el('div', { class: `dg-cell${j === 0 ? ' is-hl' : ''}` }, el('span', { class: 'v' }, String(v))),
       el('span', { class: 'dg-ptr' }, j === 0 ? '← top' : top - j === 0 ? '← bottom' : ''))),
@@ -62,16 +68,16 @@ function stackDiagram(d) {
 
 function queueDiagram(d) {
   const n = d.values.length;
-  return el('div', { class: 'dg dg-array', style: `--n:${Math.max(n, 1)}`, role: 'img', 'aria-label': `queue, front to back: ${d.values.join(', ')}` },
+  return scroll(el('div', { class: 'dg dg-array', style: cellVars(d.values, n), role: 'img', 'aria-label': `queue, front to back: ${d.values.join(', ')}` },
     el('div', { class: 'dg-cells' }, n ? d.values.map((v, i) => el('div', { class: `dg-cell${i === 0 ? ' is-hl' : ''}` }, el('span', { class: 'v' }, String(v)))) : el('div', { class: 'dg-empty' }, 'empty')),
-    el('div', { class: 'dg-ptrs' }, d.values.map((_, i) => el('div', { class: 'dg-ptr' }, i === 0 && i === n - 1 ? 'front back' : i === 0 ? 'front' : i === n - 1 ? 'back' : ''))));
+    pointerRow(d.values.map((_, i) => (i === 0 && i === n - 1 ? 'front\nback' : i === 0 ? 'front' : i === n - 1 ? 'back' : '')))));
 }
 
 function gridDiagram(d) {
   const hl = new Set((d.highlight ?? []).map(([r, c]) => `${r},${c}`));
   const cols = Math.max(...d.cells.map((r) => r.length), 1);
-  return el('div', { class: 'dg dg-grid', style: `--n:${cols}`, role: 'img', 'aria-label': `grid of ${d.cells.length} rows and ${cols} columns` },
-    d.cells.flatMap((row, r) => row.map((v, c) => el('div', { class: `dg-cell${hl.has(`${r},${c}`) ? ' is-hl' : ''}` }, el('span', { class: 'v' }, String(v))))));
+  return scroll(el('div', { class: 'dg dg-grid', style: cellVars(d.cells.flat(), cols), role: 'img', 'aria-label': `grid of ${d.cells.length} rows and ${cols} columns` },
+    d.cells.flatMap((row, r) => row.map((v, c) => el('div', { class: `dg-cell${hl.has(`${r},${c}`) ? ' is-hl' : ''}` }, el('span', { class: 'v' }, String(v)))))));
 }
 
 function treeDiagram(d) {
@@ -122,12 +128,32 @@ function graphDiagram(d) {
   const id = `ah-${Math.random().toString(36).slice(2, 7)}`;
   const g = svg('svg', { class: 'dg dg-svg', viewBox: `0 0 ${size} ${size}`, style: `max-width:${Math.min(size, 420)}px`, role: 'img', 'aria-label': `${d.directed ? 'directed ' : ''}graph with nodes ${d.nodes.join(', ')}` },
     svg('defs', {}, svg('marker', { id, viewBox: '0 0 10 10', refX: 10, refY: 5, markerUnits: 'userSpaceOnUse', markerWidth: 10.5, markerHeight: 10.5, orient: 'auto-start-reverse' }, svg('path', { d: 'M0 0 10 5 0 10z', class: 'dg-arrow' }))));
+  const pairs = new Set(d.edges.map(([u, v]) => `${u}\n${v}`));
+  const arrow = d.directed ? `url(#${id})` : null;
+  const weight = (x, y, w) => { if (w != null) g.append(svg('text', { x, y, class: 'dg-weight', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, String(w))); };
   for (const [u, v, w] of d.edges) {
     const a = at.get(u), b = at.get(v);
     if (!a || !b) continue;
+    if (u === v) { // self-loop: a small arc on the outer side of the ring
+      const t = Math.atan2(a.y - c, a.x - c), at2 = (r, o) => `${a.x + r * Math.cos(t + o)} ${a.y + r * Math.sin(t + o)}`;
+      g.append(svg('path', { d: `M${at2(R, -0.5)} C${at2(R + 30, -0.55)} ${at2(R + 30, 0.55)} ${at2(R + 2, 0.5)}`, class: 'dg-edge', 'marker-end': arrow }));
+      weight(a.x - Math.cos(t) * (R + 10), a.y - Math.sin(t) * (R + 10), w);
+      continue;
+    }
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
-    g.append(svg('line', { x1: a.x + ux * R, y1: a.y + uy * R, x2: b.x - ux * (R + 2), y2: b.y - uy * (R + 2), class: 'dg-edge', 'marker-end': d.directed ? `url(#${id})` : null }));
-    if (w != null) g.append(svg('text', { x: (a.x + b.x) / 2 - uy * 10, y: (a.y + b.y) / 2 + ux * 10, class: 'dg-weight', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, String(w)));
+    // Distance from an edge at which a label of this width no longer touches it.
+    const clear = (t) => 4 + Math.abs(uy) * String(t ?? '').length * 3.4 + Math.abs(ux) * 6;
+    if (d.directed && pairs.has(`${v}\n${u}`)) { // edges both ways: bend each to its own side
+      const q = { x: (a.x + b.x) / 2 - uy * 28, y: (a.y + b.y) / 2 + ux * 28 };
+      const from = (p, r) => { const l = Math.hypot(q.x - p.x, q.y - p.y); return `${p.x + ((q.x - p.x) / l) * r} ${p.y + ((q.y - p.y) / l) * r}`; };
+      g.append(svg('path', { d: `M${from(a, R)} Q${q.x} ${q.y} ${from(b, R + 2)}`, class: 'dg-edge', 'marker-end': arrow }));
+      const off = 14 + clear(w);
+      weight((a.x + b.x) / 2 - uy * off, (a.y + b.y) / 2 + ux * off, w);
+      continue;
+    }
+    g.append(svg('line', { x1: a.x + ux * R, y1: a.y + uy * R, x2: b.x - ux * (R + 2), y2: b.y - uy * (R + 2), class: 'dg-edge', 'marker-end': arrow }));
+    const off = Math.max(10, clear(w));
+    weight((a.x + b.x) / 2 - uy * off, (a.y + b.y) / 2 + ux * off, w);
   }
   for (const [name, p] of at) g.append(svg('circle', { cx: p.x, cy: p.y, r: R, class: `dg-vertex${hl.has(name) ? ' is-hl' : ''}` }), svg('text', { x: p.x, y: p.y, class: 'dg-label', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, name));
   return el('div', { class: 'dg-scroll' }, g);

@@ -227,7 +227,7 @@ print(out)                     # [[], [], [], []]`, caption: 'Four answers, all 
 
   // E — visuals
   visuals: [
-    { diagram: PERM_TREE, caption: 'Permutation tree of `[1, 2, 3]`: depth $d$ has $3!/(3 − d)!$ nodes (1, 3, 6, 6), 16 in total, fewer than $e · 3! ≈ 16.3$. The six leaves (ringed) are the answers. Static figures: no Stage 4 visualizer fits backtracking yet.' },
+    { diagram: PERM_TREE, caption: 'Permutation tree of `[1, 2, 3]`: depth $d$ has $3!/(3 − d)!$ nodes (1, 3, 6, 6), 16 in total, fewer than $e · 3! ≈ 16.3$. The six leaves (ringed) are the answers.' },
     { diagram: SUBSET_TREE, caption: 'The subset tree records an answer at **every** node: $2³ = 8$ nodes for 8 subsets, in the order ∅, 1, 12, 123, 13, 2, 23, 3 (preorder).' },
     { diagram: S(['r0 c1', 'r1 c3', 'r2 c0', 'r3 c2']), caption: 'The call stack when 4-queens records its first solution: one frame per row, holding that row\'s column. The stack is the path from the root; its depth is $n$, so memory is $O(n)$ however large the tree is.' },
     { diagram: A(['1', '2', '2'], [2], { start: 1, i: 2 }), caption: 'Subsets of `[1, 2, 2]`: at the node `[1]` (start = 1) the child for index 2 is skipped, because index 1 already chose the value 2 at this level. `[1, 2, 2]` is still produced, deeper, from the node `[1, 2]`.' },

@@ -200,7 +200,7 @@ print(small_labels_early(3, [(2, 0)]))     # [2, 0, 1]`, caption: 'Fill the orde
 
   // E — visuals
   visuals: [
-    { diagram: EX(['4', '5']), caption: 'The running example with its two sources highlighted. Kahn starts with both in the queue. Static figures: the `graph-search` visualizer of Stage 4 will animate Kahn and DFS.' },
+    { diagram: EX(['4', '5']), caption: 'The running example with its two sources highlighted. Kahn starts with both in the queue.' },
     { diagram: A([2, 2, 1, 1, 0, 0]), caption: 'Initial in-degree counters `indeg[0..5]`. Vertex 0 waits for 5 and 4, vertex 1 for 4 and 3. Each counter only decreases, and a vertex is queued the moment its counter reaches 0.' },
     { diagram: Q(['2', '0']), caption: 'The queue after popping 4 and 5: popping 5 dropped the counters of 2 and 0 to zero, in that order. The final Kahn order is `[4, 5, 2, 0, 3, 1]`.' },
     { diagram: S(['5', '2', '3']), caption: 'The DFS call stack (grey vertices) at its deepest when the search starts from 5 instead of 0: path $5 → 2 → 3$, about to look at 1. The grey vertices are exactly the current path; an edge into one of them would close a cycle.' },

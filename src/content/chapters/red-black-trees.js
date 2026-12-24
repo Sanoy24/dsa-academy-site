@@ -299,7 +299,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: rb('4B(2R(1B, 3B), 6R(5B, 7B(·, 8R)))'), caption: 'A red-black tree of black height 2 (red nodes and links in red, black nodes solid). As a 2-3-4 tree: [2 4 6] above [1], [3], [5], [7 8]. The interactive BST visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: rb('4B(2R(1B, 3B), 6R(5B, 7B(·, 8R)))'), caption: 'A red-black tree of black height 2 (red nodes and links in red, black nodes solid). As a 2-3-4 tree: [2 4 6] above [1], [3], [5], [7 8].' },
     { diagram: rb('2B(1B, 4B(3R, 5R))'), caption: 'After inserting 1 … 5 with the classic algorithm. The 2-3-4 node [3 4 5] is "full": inserting 6 below it triggers case 1 (a split), recolouring 4 red.' },
     { diagram: rb('4B(2B(1B, 3B), 8B(6R(5B, 7B), 10B(9R, ·)))'), caption: 'LLRB after inserting 1 … 10 in order. The 2-3 tree it encodes: [4] over [2] and [6 8], with leaves [1], [3], [5], [7], [9 10], all at depth 2.' },
   ],

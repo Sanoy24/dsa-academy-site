@@ -147,7 +147,7 @@ export default {
           { t: 'p', text: 'Initialising the whole row 0 to False apart from $M(0, 0)$ looks natural ("an empty string matches nothing"). It makes "" vs "*" False, and, because row 0 feeds the rest of the table, also "a" vs "*a": the `a` reads $M(0, 1)$, which should be True (the star matched nothing). Listing 6 prints both.' },
         ] },
         { t: 'h', text: 'Regular-expression matching with `.` and `*`' },
-        { t: 'p', text: 'Here `*` belongs to the element before it, so the pattern is read in **units** ("x" or "x*"). If $p[j − 1]$ is not `*`, as before: $M(i, j) = $ match($s[i − 1]$, $p[j − 1]$) and $M(i − 1, j − 1)$. If $p[j − 1] = *$, the unit is $p[j − 2 … j − 1]$ and:' },
+        { t: 'p', text: 'Here `*` belongs to the element before it, so the pattern is read in **units** (`x` or `x*`). If $p[j − 1]$ is not `*`, as before: $M(i, j) = $ match($s[i − 1]$, $p[j − 1]$) and $M(i − 1, j − 1)$. If $p[j − 1]$ is `*`, the unit is $p[j − 2 … j − 1]$ and:' },
         { t: 'list', items: [
           '**zero copies:** drop the whole unit, $M(i, j − 2)$;',
           '**one or more copies:** $s[i − 1]$ must match $p[j − 2]$, and then the unit can still match more of what comes before: $M(i − 1, j)$.',

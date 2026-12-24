@@ -151,7 +151,7 @@ console.log(-5 >> 1, -5 >>> 28);  // -3 15      (>> copies the sign bit, >>> shi
 
   // E — visuals
   visuals: [
-    { diagram: A(bits(104), [4], { 'b3': 4 }), caption: '$x = 104 = 01101000$. The lowest set bit is bit 3 (highlighted). Static figures: no Stage 4 visualizer fits bit manipulation.' },
+    { diagram: A(bits(104), [4], { 'b3': 4 }), caption: '$x = 104 = 01101000$. The lowest set bit is bit 3 (highlighted).' },
     { diagram: A(bits(103), [4, 5, 6, 7], {}), caption: '$x − 1 = 103 = 01100111$: the borrow turned bit 3 into 0 and the three bits below it into 1s; bits above are unchanged.' },
     { diagram: A(bits(96), [], {}), caption: '$x & (x − 1) = 96 = 01100000$: exactly the lowest set bit has been cleared. Repeating this until 0 takes popcount(104) $= 3$ steps.' },
     { diagram: A(bits(251), [0], { sign: 0 }), caption: '$−5$ as 8-bit two\'s complement: $11111011$, i.e. $−128 + 123$. In Python, `-5 & 0xFF` gives this pattern as the unsigned number 251.' },

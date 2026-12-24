@@ -157,7 +157,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: RUN(['s', 'd', 'c', 'b', 'a']), caption: 'The shortest path to a, s → d → c → b → a (weight 2), has $V − 1 = 4$ edges. With the edges listed backwards along it, Bellman–Ford needs all four rounds. The interactive visualizer is planned for Stage 4; these figures are static.' },
+    { diagram: RUN(['s', 'd', 'c', 'b', 'a']), caption: 'The shortest path to a, s → d → c → b → a (weight 2), has $V − 1 = 4$ edges. With the edges listed backwards along it, Bellman–Ford needs all four rounds.' },
     { diagram: A(['s:0', 'a:6', 'b:∞', 'c:10', 'd:2'], [4]), caption: 'After round 1 of listing 1 (edges in the order b→a, c→b, d→c, s→d, s→a, a→c): only paths of at most one edge, plus the chained a → c, have been used.' },
     { diagram: G(RUN_NODES, CYC_EDGES, ['a', 'c', 'b', 'd']), caption: 'Add a → d of weight −5: the cycle d → c → b → a → d weighs $3 − 4 + 1 − 5 = −5$. Round $V$ still relaxes an edge, and walking parents from it lands on this cycle (listing 2).' },
     { diagram: A(['s:0', 'a:−∞', 'b:−∞', 'c:−∞', 'd:−∞'], [1, 2, 3, 4]), caption: 'With the negative cycle, every vertex reachable from it is −∞ (listing 3); here that is everything but s.' },

@@ -202,7 +202,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: PASCAL(7), caption: 'Rows 0–6 of Pascal\'s triangle. Every entry is the sum of the one above and the one above-left. Row 6 adds up to 64. Static figures: no Stage 4 visualizer fits this chapter.' },
+    { diagram: PASCAL(7), caption: 'Rows 0–6 of Pascal\'s triangle. Every entry is the sum of the one above and the one above-left. Row 6 adds up to 64.' },
     { diagram: A(['★', '|', '★', '★', '★', '|', '★'], [1, 5]), caption: 'Stars and bars for $x₁ + x₂ + x₃ = 5$: this row means $(1, 3, 1)$. There are $C(7, 2) = 21$ ways to place the two bars.' },
     { diagram: A([0, 1, 2, 1, 2, 1, 0], [0, 6]), caption: 'Heights of the correct string `(()())`: never below 0, and back at 0. There are $Cat(3) = 5$ such paths among the $C(6, 3) = 20$ paths with three ups and three downs.' },
     { diagram: G([['n', 0, 1, 2, 3, 4, 5, 6], ['D(n)', 1, 0, 1, 2, 9, 44, 265], ['Cat(n)', 1, 1, 2, 5, 14, 42, 132]]), caption: 'Two sequences worth recognizing when your brute force prints them.' },

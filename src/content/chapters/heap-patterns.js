@@ -175,7 +175,7 @@ print(sorted((-c, -nv) for c, nv in heap))   # [(-2, 1), (-2, 2)]` },
 
   // E — visuals
   visuals: [
-    { diagram: H([5, 12, 11]), caption: 'The size-3 min-heap after scanning `[3, 1, 5, 12, 2, 11]` (worked example 1). The top 5 is the weakest of the three largest: any later item must beat 5 to get in. The `heap` visualizer is a Stage 4 item, so this chapter uses static figures.' },
+    { diagram: H([5, 12, 11]), caption: 'The size-3 min-heap after scanning `[3, 1, 5, 12, 2, 11]` (worked example 1). The top 5 is the weakest of the three largest: any later item must beat 5 to get in.' },
     { diagram: A(['1 · 4 · 7', '2 · 5', '0 · 3 · 8 · 9'], [2], {}), caption: 'K-way merge: three sorted lists. The heap holds one front from each, `(1, 0, 0)`, `(2, 1, 0)` and `(0, 2, 0)`; the smallest front, 0 from list 2 (highlighted), is output first and replaced by 3.' },
     { diagram: A(['low: 3 · 1', 'high: 5 · 15'], [0, 1], {}), caption: 'Two heaps after the stream 5, 15, 1, 3: `low` = {1, 3} (max 3) and `high` = {5, 15} (min 5). Sizes are equal, so the median is $(3 + 5)/2 = 4.0$.' },
     { diagram: { kind: 'grid', cells: [[3, 5, 7], [9, 11, 13], [13, 15, 17]], highlight: [[0, 0], [0, 1], [0, 2]] }, caption: 'The pair sums of `nums1 = [1, 7, 11]` and `nums2 = [2, 4, 6]`: row $i$, column $j$ holds $nums1[i] + nums2[j]$. Every row and column is sorted, so a frontier that starts at column 0 of each row pops 3, 5, 7 (highlighted) for $k = 3$ without building the grid.' },

@@ -246,7 +246,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: G8, caption: 'The running example. Static figures: Stage 4\'s `graph-search` visualizer does not show low-links or two-pass searches yet.' },
+    { diagram: G8, caption: 'The running example.' },
     { diagram: COND, caption: 'Its condensation: always a DAG. Kosaraju numbers the components 0, 1, 2 in this topological order; Tarjan emits them as ${5, 6, 7}$, ${3, 4}$, ${0, 1, 2}$ (reverse).' },
     { diagram: GR(V8, E8.map(([u, v]) => [v, u])), caption: 'The reverse graph $Gᴿ$ used by Kosaraju\'s second pass. Its SCCs are the same, but now ${0, 1, 2}$ is a **sink**, so a search started there stays inside it.' },
   ],

@@ -157,7 +157,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: TL(SELECT, 8, [1, 2, 3, 4]), caption: 'Activity selection on `[[0, 8], [1, 3], [3, 5], [5, 7], [7, 8]]`: sorted by end, the greedy takes the four short intervals (highlighted). The long interval that starts first blocks all of them. Static figures: no interval visualizer is planned.' },
+    { diagram: TL(SELECT, 8, [1, 2, 3, 4]), caption: 'Activity selection on `[[0, 8], [1, 3], [3, 5], [5, 7], [7, 8]]`: sorted by end, the greedy takes the four short intervals (highlighted). The long interval that starts first blocks all of them.' },
     { diagram: TL(ROOMS, 8, [0, 1, 2], true), caption: 'Depth of `[[0, 3], [1, 3], [2, 5], [4, 7], [5, 8]]`: the bottom row counts meetings in progress per time unit. Its maximum, 3, is the number of rooms (section D proves it).' },
     { diagram: A(['(0, +1)', '(1, +1)', '(2, +1)', '(3, −1)', '(3, −1)', '(4, +1)', '(5, −1)', '(5, +1)', '(7, −1)', '(8, −1)'], [2], {}), caption: 'The same meetings as sorted events. The running total is 1, 2, **3**, 2, 1, 2, 1, 2, 1, 0. At time 5, the end $(5, −1)$ sorts before the start $(5, +1)$: the room frees first.' },
     { diagram: A(['[1, 3]', '[2, 6]', '[8, 10]', '[15, 18]'], [0, 1], {}), caption: 'Merging closed intervals sorted by start: $[2, 6]$ starts before the last block $[1, 3]$ ends, so they merge into $[1, 6]$; $[8, 10]$ and $[15, 18]$ each start after the last block ends and open new blocks.' },

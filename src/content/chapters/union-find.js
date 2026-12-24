@@ -153,7 +153,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([0, 0, 0, 2, 4, 4]), caption: '`parent` after `union(0, 1), union(2, 3), union(1, 3), union(4, 5)` with union by size (listing 3): roots 0 and 4 point to themselves; two sets ${0, 1, 2, 3}$ and ${4, 5}$. Static figures: there is no union-find visualizer in Stage 4\'s plan.' },
+    { diagram: A([0, 0, 0, 2, 4, 4]), caption: '`parent` after `union(0, 1), union(2, 3), union(1, 3), union(4, 5)` with union by size (listing 3): roots 0 and 4 point to themselves; two sets ${0, 1, 2, 3}$ and ${4, 5}$.' },
     { diagram: CHAIN, caption: 'Quick-union with arbitrary linking: `union(i, i + 1)` builds a chain of height $n − 1$.' },
     { diagram: FLAT, caption: 'The same chain after one `find(0)` with path compression: every node on the path now points at the root.' },
     { diagram: BINOM8, caption: 'The worst case for union by size, $n = 8$: height $3 = log₂ 8$, reached only by merging equal sizes at every round.' },

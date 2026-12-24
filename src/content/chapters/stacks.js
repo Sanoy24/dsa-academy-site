@@ -166,7 +166,7 @@ print(undo, redo)                # ['type a', 'type b'] ['type c']` },
 
   // E — visuals
   visuals: [
-    { diagram: { kind: 'stack', values: ['{', '[', '('] }, caption: 'Checking `{[()]}` after reading `{[(`: the top is `(`, the most recently opened bracket, which the next character `)` must match. The interactive stack visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: { kind: 'stack', values: ['{', '[', '('] }, caption: 'Checking `{[()]}` after reading `{[(`: the top is `(`, the most recently opened bracket, which the next character `)` must match.' },
     { diagram: { kind: 'stack', values: ['(2, −1)', '(1, +1)'] }, caption: 'The basic-calculator stack (mastery challenge) inside `2 − (1 + (4 …`: each entry saves the result so far and the sign in front of a `(`, to be restored at the matching `)`.' },
     { diagram: { kind: 'stack', values: ['[1, [2, [3]]]'] }, caption: 'An explicit stack replacing recursion (worked example 4): it starts with the whole nested list; each pop pushes the sublists it contains, so the stack holds the work still to do.' },
   ],

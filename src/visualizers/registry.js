@@ -32,7 +32,7 @@ const REGISTRY = {
 
 export function mountViz(id, state) {
   const fn = REGISTRY[id];
-  if (!fn) return el('div', { class: 'viz-missing' }, `Interactive "${id}" is coming in a later stage.`);
+  if (!fn) return el('div', { class: 'viz-missing' }, `Interactive "${id}" is not available.`);
   try { return fn(state); }
   catch (e) { console.error(e); return el('div', { class: 'viz-missing' }, `Interactive "${id}" failed to load.`); }
 }

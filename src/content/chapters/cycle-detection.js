@@ -123,7 +123,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: UCYC(['0', '1', '2']), caption: 'Undirected: from 2, the visited neighbour 0 is not 2\'s parent, so 0–1–2 is a cycle. The edge 2–3 is a tree edge. Static figures; the graph-search visualizer is planned for Stage 4.' },
+    { diagram: UCYC(['0', '1', '2']), caption: 'Undirected: from 2, the visited neighbour 0 is not 2\'s parent, so 0–1–2 is a cycle. The edge 2–3 is a tree edge.' },
     { diagram: DAG3(['B']), caption: 'Directed and acyclic: B is reached from A and from C. A visited set calls this a cycle; colours see that B is black (finished), so C → B is a cross edge.' },
     { diagram: S(['a', 'b', 'c', 'd']), caption: 'The gray path (the DFS stack) when d → b is examined in the directed example. b is on it, so the cycle is the stack from b to the top: b, c, d.' },
   ],

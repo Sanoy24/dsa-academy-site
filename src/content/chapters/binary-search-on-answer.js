@@ -154,7 +154,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A(['F', 'F', 'F', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T'], [3], { first_true: 3 }), caption: 'Koko\'s predicate "hours ≤ 8" over speeds 1–11 (slot $i$ is speed $i + 1$) for piles `[3, 6, 7, 11]`. One switch from F to T: the answer is the first T, speed 4. Static figures: the planned `binary-search` visualizer steps through arrays, not answer ranges.' },
+    { diagram: A(['F', 'F', 'F', 'T', 'T', 'T', 'T', 'T', 'T', 'T', 'T'], [3], { first_true: 3 }), caption: 'Koko\'s predicate "hours ≤ 8" over speeds 1–11 (slot $i$ is speed $i + 1$) for piles `[3, 6, 7, 11]`. One switch from F to T: the answer is the first T, speed 4.' },
     { diagram: A([1, 2, 3, 4, 7], [0, 3, 4], { 'ball 1': 0, 'ball 2': 3, 'ball 3': 4 }), caption: 'Magnetic force, positions `[1, 2, 3, 4, 7]`, $m = 3$. With $d = 3$ greedy places balls at 1, 4 and 7 (highlighted): feasible. With $d = 4$ it places 1 and 7 only, so the answer is 3, the **last** feasible $d$.' },
     { diagram: G([[1, 2, 3], [2, 4, 6], [3, 6, 9]], [[0, 0], [0, 1], [0, 2], [1, 0], [2, 0]]), caption: 'The $3 × 3$ multiplication table. Five entries are $≤ 3$ (highlighted) and only three are $≤ 2$, so for $k = 5$ the first $v$ with $count(≤ v) ≥ 5$ is $v = 3$, the 5th smallest entry.' },
     { diagram: A([1, 2, 4, 5], [2, 3], { x: 2 }), caption: 'Counts $c(m)$ of items $≤ m$ in `[3, 1, 3, 4, 2]` for $m = 1 … 4$. The test $c(m) > m$ first holds at $m = 3$ (slot 2): 3 is the duplicate.' },

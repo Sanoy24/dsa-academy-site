@@ -151,7 +151,7 @@ D[r + 1] -= v      # from r + 1 on, cancel it again (D has n + 1 slots)` },
   visuals: [
     { diagram: A([0, 3, 4, 8, 9, 14], [1, 4], { 'P[l]': 1, 'P[r + 1]': 4 }), caption: 'Prefix sums of `[3, 1, 4, 1, 5]`. The sum of `a[1..3]` is $P[4] − P[1] = 9 − 3 = 6$: the readings at the two ends of the range.' },
     { diagram: A([0, 4, 4, 4, 2, 4, 0], [1, 2, 3, 5], {}), caption: 'Remainders mod 5 of the prefix sums of `[4, 5, 0, −2, −3, 1]`. Equal remainders bracket subarrays divisible by 5: the four 4s give $4 · 3/2 = 6$ subarrays and the two 0s give 1, so 7 in all.' },
-    { diagram: G(GRID, rect(1, 1, 2, 2)), caption: 'A rectangle query on a grid; the 2D prefix table answers it with four reads (section D). Static figures: an interactive prefix-sum visualizer is not part of the plan.' },
+    { diagram: G(GRID, rect(1, 1, 2, 2)), caption: 'A rectangle query on a grid; the 2D prefix table answers it with four reads (section D).' },
     { diagram: A([-2, 2, 3, 2, -2, -3], [0, 1, 2, 3, 4, 5], {}), caption: 'Difference array of length $n + 1 = 6$ after the updates $(1, 3, +2)$, $(2, 4, +3)$ and $(0, 2, −2)$ on five zeros: $D = [−2, 2, 3, 2, −2, −3]$. Its running sums over the first five slots, $[−2, 0, 3, 5, 3]$, are the final array (listing 4 and worked example 4).' },
   ],
 

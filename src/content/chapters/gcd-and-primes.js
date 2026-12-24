@@ -202,7 +202,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([252, 105, 42, 21, 0], [3], { gcd: 3 }), caption: 'The remainder sequence of Euclid on 252 and 105: each entry is the remainder of the two before it. The last non-zero entry is the gcd. Static figures: no Stage 4 visualizer fits this chapter.' },
+    { diagram: A([252, 105, 42, 21, 0], [3], { gcd: 3 }), caption: 'The remainder sequence of Euclid on 252 and 105: each entry is the remainder of the two before it. The last non-zero entry is the gcd.' },
     { diagram: A([13, 8, 5, 3, 2, 1, 0], [5], { gcd: 5 }), caption: 'The slowest possible descent: consecutive Fibonacci numbers. Every quotient is 1 until the last step, so each division removes as little as possible. Five divisions for $(13, 8)$.' },
     { diagram: SIEVE((n) => n === 1 || (n % 2 === 0 && n > 2), (n) => n === 2), caption: 'Sieve, step 1: prime 2 crosses out 4, 6, 8, …' },
     { diagram: SIEVE((n) => !isP(n), isP), caption: 'Finished for $n = 48$: only the primes 2, 3 and 5 had to cross anything out, because $7² = 49 > 48$. The 15 survivors are the primes.' },

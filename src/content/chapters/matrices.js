@@ -150,7 +150,7 @@ for dr, dc in DIRS4:
 
   // E — visuals
   visuals: [
-    { diagram: G(M34, [[0, 2], [1, 1], [1, 3], [2, 2]]), caption: 'The four neighbours of `g[1][2] = 7` in a $3 × 4$ grid: up `g[0][2]`, left `g[1][1]`, right `g[1][3]`, down `g[2][2]`. The interactive grid visualizers come with the graph-search chapters; these figures are static.' },
+    { diagram: G(M34, [[0, 2], [1, 1], [1, 3], [2, 2]]), caption: 'The four neighbours of `g[1][2] = 7` in a $3 × 4$ grid: up `g[0][2]`, left `g[1][1]`, right `g[1][3]`, down `g[2][2]`.' },
     { diagram: G([[7, 4, 1], [8, 5, 2], [9, 6, 3]], [[0, 2], [2, 2]]), caption: '`[[1, 2, 3], [4, 5, 6], [7, 8, 9]]` rotated 90° clockwise. The first row `1, 2, 3` is now the last column, top to bottom; the old top-right 3 is at the bottom-right.' },
     { diagram: G(M34, [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [2, 2], [2, 1], [2, 0], [1, 0]]), caption: 'The outer ring of a $3 × 4$ spiral: `1 2 3 4 8 12 11 10 9 5`. The inner rectangle is the single row `6 7`, which the next pass outputs as its top side; the checks stop it from being output again as a bottom side.' },
     { diagram: G(SORTED, [[0, 3], [0, 2], [1, 2], [2, 2]]), caption: 'Staircase search for 9: left, down, down. Each comparison removes a column or a row.' },

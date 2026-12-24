@@ -208,7 +208,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: ROT_BEFORE, caption: 'Right rotation, before: y with left child x. The interactive BST visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: ROT_BEFORE, caption: 'Right rotation, before: y with left child x.' },
     { diagram: ROT_AFTER, caption: 'Right rotation, after: x on top. T1 rose a level, T3 sank a level, T2 changed parent but not depth. Inorder unchanged.' },
     { diagram: { kind: 'tree', root: 'a', nodes: [
       { id: 'a', label: '30', children: ['b', 'c'] },

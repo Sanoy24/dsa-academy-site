@@ -53,7 +53,7 @@ export default {
         { t: 'p', text: 'Step 6 is the one that gets skipped. A pattern whose precondition fails does not crash: it returns a plausible wrong answer.' },
         { t: 'table', head: ['Asked for', 'First candidates'], rows: [
           ['all subsets, orderings, placements', '[backtracking](#backtracking)'],
-          ['number of ways', '[DP](#dp-1d), [counting](#counting-and-combinatorics)'],
+          ['number of ways', '[DP](#dp-1d), [counting](#combinatorics)'],
           ['best value over sequences of choices', 'DP, or [greedy](#greedy) with a proof'],
           ['fewest moves', '[BFS](#bfs); [Dijkstra](#dijkstra) if moves have weights'],
           ['smallest value that is large enough', '[binary search on the answer](#binary-search-on-answer)'],

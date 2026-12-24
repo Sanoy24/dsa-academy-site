@@ -164,7 +164,7 @@ print(bool(r[3] >> 2 & 1), bool(r[2] >> 0 & 1))
 
   // E — visuals
   visuals: [
-    { diagram: GRAPH, caption: 'The running example. The interactive dijkstra visualizer (Stage 4) is single-source; these figures are static.' },
+    { diagram: GRAPH, caption: 'The running example.' },
     { diagram: M(D_INIT), caption: 'D₀: direct edges only (0 on the diagonal, ∞ for missing edges). Rows are sources, columns targets.' },
     { diagram: M(D_K3, [[3, 2]]), caption: 'Final distances. The last iteration (k = 3) improves only d[2][1]: 2 → 3 → 1 = 1 + 4 = 5 beats 2 → 0 → 1 = 8.' },
     { diagram: NEG, caption: 'A negative cycle 1 → 2 → 3 → 1 (weight −1): the diagonal entries of 1, 2, 3 end negative.' },

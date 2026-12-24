@@ -144,7 +144,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([2, 1, 2, 4, 3], [3], { i: 3 }), caption: 'Next greater for `[2, 1, 2, 4, 3]`. When the 4 at index 3 arrives, the waiting indices 2 and 0 (values 2, 2) are popped and get the answer 4; index 1 was already answered by index 2. Result `[4, 2, 4, -1, -1]`. Static figures: the `stack-queue` visualizer is planned for Stage 4.' },
+    { diagram: A([2, 1, 2, 4, 3], [3], { i: 3 }), caption: 'Next greater for `[2, 1, 2, 4, 3]`. When the 4 at index 3 arrives, the waiting indices 2 and 0 (values 2, 2) are popped and get the answer 4; index 1 was already answered by index 2. Result `[4, 2, 4, -1, -1]`.' },
     { diagram: S(['3', '2', '1']), caption: 'For `[3, 2, 1, 4]`, the stack before index 3 holds three waiting indices (0, 1, 2) with decreasing values, the smallest on top. The 4 pops all three in one step; this is the "one step pops many" case that the amortized argument pays for with three earlier pushes.' },
     { diagram: A([2, 1, 5, 6, 2, 3], [2, 3], { L: 1, R: 4 }), caption: 'Histogram `[2, 1, 5, 6, 2, 3]`. The bar of height 5 has previous lower bar at index 1 and next lower bar at index 4, so its rectangle spans indices 2–3: $5 × 2 = 10$, the maximum.' },
     { diagram: A([3, 1, 2, 4], [1], { L: -1, R: 4 }), caption: 'Sum of subarray minimums for `[3, 1, 2, 4]`. The 1 at index 1 has no smaller element on either side ($L = −1$, $R = 4$), so it is the minimum of $(1 − (−1)) · (4 − 1) = 6$ subarrays and contributes 6 of the total 17.' },

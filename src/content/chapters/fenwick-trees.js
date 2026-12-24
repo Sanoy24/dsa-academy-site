@@ -199,7 +199,7 @@ print(t)                      # [0, 2, 7, 10, 21, 9, 12, 6, 47]` },
 
   // E — visuals
   visuals: [
-    { diagram: COVER, caption: 'Which elements each slot covers for $n = 8$. In column $p$, reading downwards, stand the slots an update of that element must change. Static figures: no Fenwick visualizer is planned for Stage 4.' },
+    { diagram: COVER, caption: 'Which elements each slot covers for $n = 8$. In column $p$, reading downwards, stand the slots an update of that element must change.' },
     { diagram: COVER7, caption: 'Query: `prefix(7)` reads the slots 7, 6 and 4. No two share a column.' },
     { diagram: COVER3, caption: 'Update of `a[2]`: the slots in its column are 3, 4 and 8, the path $i → i + low(i)$.' },
     { diagram: UPTREE(), caption: 'The slots as a tree with parent $i + low(i)$. The root 8 covers everything.' },
