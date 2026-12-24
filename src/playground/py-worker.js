@@ -55,9 +55,41 @@ def _run(payload):
     return json.dumps(res)
 `;
 
+// The large files are fetched here first, so the page can show how far the download is, and then
+// handed to Pyodide from memory so nothing is downloaded twice. Sizes are those of VERSION.
+const FILES = [
+  ['pyodide.asm.wasm', 8645967, 'application/wasm'],
+  ['python_stdlib.zip', 2416866, 'application/zip'],
+  ['pyodide-lock.json', 109732, 'application/json'],
+];
+const TOTAL = FILES.reduce((n, [, size]) => n + size, 0);
+
+async function download(onProgress) {
+  let got = 0;
+  const realFetch = self.fetch.bind(self);
+  const held = new Map();
+  for (const [name, , type] of FILES) {
+    const res = await realFetch(BASE + name);
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const parts = [];
+    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+      parts.push(chunk.value);
+      got += chunk.value.length;
+      onProgress(Math.min(got / TOTAL, 1), TOTAL);
+    }
+    held.set(BASE + name, new Blob(parts, { type }));
+  }
+  self.fetch = (input, init) => {
+    const blob = held.get(new URL(input.url ?? input, self.location.href).href);
+    return blob ? Promise.resolve(new Response(blob, { headers: { 'Content-Type': blob.type } })) : realFetch(input, init);
+  };
+}
+
 let ready = null;
-function load() {
+function load(onProgress) {
   ready ??= (async () => {
+    await download(onProgress);
     importScripts(`${BASE}pyodide.js`);
     const py = await self.loadPyodide({ indexURL: BASE });
     py.runPython(HARNESS);
@@ -69,7 +101,12 @@ function load() {
 self.onmessage = async ({ data }) => {
   const { id, code, tests, call } = data;
   try {
-    const py = await load();
+    let last = 0;
+    const py = await load((done, total) => {
+      if (Date.now() - last < 300 && done < 1) return;
+      last = Date.now();
+      self.postMessage({ id, progress: done, total });
+    });
     self.postMessage({ id, ready: true });
     const run = py.globals.get('_run');
     const json = run(JSON.stringify({ code, tests, call }));

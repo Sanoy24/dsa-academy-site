@@ -56,8 +56,9 @@ function build({ key, starter, tests, onRun }) {
     output.replaceChildren();
     try {
       const code = editor.value;
-      const res = await runPython({ code, tests, call: call.value.trim() }, (phase) => {
-        status.textContent = phase === 'loading' ? 'Loading Python (about 12 MB, the first time only)…' : 'Running…';
+      const res = await runPython({ code, tests, call: call.value.trim() }, (phase, fraction, bytes) => {
+        const at = fraction == null ? '' : ` ${Math.round(fraction * 100)}% of ${Math.round(bytes / 1e6)} MB`;
+        status.textContent = phase !== 'loading' ? 'Running…' : fraction === 1 ? 'Starting Python…' : `Loading Python, the first time only…${at}`;
       });
       const passed = res.tests.filter((t) => t.ok).length;
       status.textContent = res.error ? 'Your code raised an error.' : tests.length ? `${passed} of ${tests.length} tests pass.` : 'Finished.';

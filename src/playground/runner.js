@@ -1,6 +1,8 @@
 // One shared Python worker. Runs queue up; a run that takes too long, or crashes the
 // interpreter, terminates the worker and the next run starts a fresh one.
-const LOAD_LIMIT = 120_000;   // first load downloads about 12 MB
+// The first load downloads about 12 MB, which can take many minutes on a slow connection, so it
+// has no total limit: it is stopped only when nothing arrives for this long.
+const STALL_LIMIT = 240_000;
 const RUN_LIMIT = 15_000;
 
 let worker = null;
@@ -18,7 +20,7 @@ function stop() {
 
 /**
  * @param {{ code: string, tests?: {input: string, expected: string}[], call?: string }} job
- * @param {(phase: 'loading'|'running') => void} [onPhase]
+ * @param {(phase: 'loading'|'running', fraction?: number, bytes?: number) => void} [onPhase]
  * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null }>}
  *   rejects with an Error whose message can be shown to the reader.
  */
@@ -35,15 +37,23 @@ function exec(job, onPhase) {
     const fail = (message) => { clearTimeout(timer); stop(); reject(new Error(message)); };
     try { worker ??= new Worker(new URL('./py-worker.js', import.meta.url)); } catch (e) { fail(`Python cannot start here (${e.message}). Copy the code and run it on your computer.`); return; }
     onPhase?.(loaded ? 'running' : 'loading');
-    timer = setTimeout(() => fail(loaded ? 'Stopped: the run took too long. Look for a loop that never ends.' : 'Python did not finish loading. Check your connection and try again, or copy the code and run it on your computer.'), loaded ? RUN_LIMIT : LOAD_LIMIT);
+    const tooLong = () => fail('Stopped after 15 seconds. Look for a loop that never ends.');
+    const stalled = () => fail('The Python download stopped. Check your connection and run again, or copy the code and run it on your computer.');
+    timer = setTimeout(loaded ? tooLong : stalled, loaded ? RUN_LIMIT : STALL_LIMIT);
     worker.onerror = (e) => fail(`Python cannot run here (${e.message || 'the worker failed to load'}). Copy the code and run it on your computer.`);
     worker.onmessage = ({ data }) => {
       if (data.id !== id) return;
       if (data.fatal) return fail(loaded ? `The interpreter crashed: ${data.fatal}. Very deep recursion is the usual cause.` : `Python cannot run here (${data.fatal}). Copy the code and run it on your computer.`);
+      if (data.progress != null) {
+        clearTimeout(timer);
+        timer = setTimeout(stalled, STALL_LIMIT);
+        onPhase?.('loading', data.progress, data.total);
+        return;
+      }
       if (data.ready) {
         loaded = true;
         clearTimeout(timer);
-        timer = setTimeout(() => fail('Stopped after 15 seconds. Look for a loop that never ends.'), RUN_LIMIT);
+        timer = setTimeout(tooLong, RUN_LIMIT);
         onPhase?.('running');
         return;
       }
