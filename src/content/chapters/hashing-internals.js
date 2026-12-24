@@ -194,6 +194,7 @@ while slot i is taken by another key:
 
   // E — visuals
   visuals: [
+    { viz: 'hash-table', state: { mode: 'probing' }, caption: 'Linear probing step by step. After a delete, see what an emptied slot would break; the other tabs show chaining, rehashing on resize, and two sum.' },
     { diagram: { kind: 'array', values: ['28', '22 → 15', '·', '10 → 31 → 17', '4', '·', '·'] }, caption: 'Separate chaining, $m = 7$, $α = 1$: chains of length 1, 2, 0, 3, 1, 0, 0.' },
     { diagram: { kind: 'array', values: [7, '·', '·', 3, '†', 19, 6, 14], pointers: { 'h(19)': 3 }, highlight: [3, 4, 5] }, caption: 'Linear probing after deleting 11 with a tombstone (†). A search for 19 starts at its home slot 3, passes the tombstone in slot 4 and finds 19 in slot 5. Had slot 4 been emptied, the search would have stopped there and missed it.' },
     { diagram: { kind: 'array', values: ['·', 1, '·', 3, '·', '·', '·', '·', '·', 9, '·', '·', '·', '·', '·', '·'], highlight: [9] }, caption: 'Doubling from 8 to 16 slots. With 8 slots, keys 1 and 9 shared home slot 1 (9 sat in slot 2 after probing). Every key is re-inserted at `hash % 16`: 9 moves to slot 9. Copying slots to the same indices would leave 9 in slot 2, where no search for it would look.' },

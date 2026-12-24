@@ -146,6 +146,7 @@ export default {
 
   // E — visuals
   visuals: [
+    { viz: 'hash-table', state: { mode: 'twosum' }, caption: 'Two sum with the map drawn as a hash table: it fills as the scan moves, and each element looks up its partner before storing itself.' },
     { diagram: A([0, -1, 0, 1, 0, -1, -2, -1], [1, 7], {}), caption: 'Balances for `[0, 1, 1, 0, 0, 0, 1]` (+1 for a 1, −1 for a 0), starting with $b₀ = 0$ for the empty prefix. Equal balances bracket a balanced subarray: $b₀ = b₄ = 0$ gives items 1–4, `[0, 1, 1, 0]` (length 4), and $b₁ = b₇ = −1$ gives items 2–7, `[1, 1, 0, 0, 0, 1]` (length 6), the longest.' },
     { diagram: A(['∅', '{3:1}', '{3:2}', '{3:3}'], [], {}), caption: 'Counting pairs with sum 6 in `[3, 3, 3]` with look-up-then-insert: the map before each step is ∅, then `{3: 1}`, then `{3: 2}`, so the lookups add 0, 1 and 2. The final map `{3: 3}` is never consulted for a pair. Total 3 = the pairs (0, 1), (0, 2), (1, 2).' },
     { diagram: A(['abc → (0,1,2)', 'bcd → (0,1,2)', 'xyz → (0,1,2)', 'az → (0,25)', 'ba → (0,25)'], [], {}), caption: 'Canonical keys for "same string up to a shift": each letter\'s distance from the first letter, mod 26. `"az"` and `"ba"` share a key because `a → z` and `b → a` are both 25 steps forward (wrapping around).' },

@@ -207,6 +207,7 @@ print(p in s, Point(1, 2) in s, len(s))   # False False 1` },
 
   // E — visuals
   visuals: [
+    { viz: 'hash-table', state: { mode: 'chaining' }, caption: 'Put, look up and delete keys in a chained table. Watch the slot computed from each key, the comparisons along one chain, and the resize when the load factor passes 0.75.' },
     { diagram: { kind: 'array', values: ['·', '"ann"', '·', '"bo"', '"cy"', '·', '·', '·'], highlight: [3] }, caption: 'Looking up `"bo"`: compute its slot (3) from its hash, go there, and confirm with `==`. No other slot is read.' },
     { diagram: { kind: 'array', values: [2, 7, 11, 15], pointers: { i: 2 }, highlight: [0, 1] }, caption: 'Two sum with target 9 at index 2: the dict already holds `{2: 0, 7: 1}`. The value 11 needs −2, which is not there, so 11 is added; at index 1 the needed 2 was found, giving `[0, 1]`.' },
   ],

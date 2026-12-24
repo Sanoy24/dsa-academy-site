@@ -14,6 +14,7 @@ import { mount as dpTable } from './dp-table.js';
 import { mount as heap } from './heap.js';
 import { mount as dijkstra } from './dijkstra.js';
 import { mount as bst } from './bst.js';
+import { mount as hashTable } from './hash-table.js';
 
 const REGISTRY = {
   'find-game': findGame,
@@ -28,6 +29,7 @@ const REGISTRY = {
   heap,
   dijkstra,
   bst,
+  'hash-table': hashTable,
 };
 
 export function mountViz(id, state) {

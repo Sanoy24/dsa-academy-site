@@ -278,6 +278,23 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .gs-figure .dg-edge.is-tree { stroke: var(--accent); stroke-width: 3; }
 .gs-figure .dg-edge.is-now { stroke: var(--mark); stroke-width: 3.5; }
 
+/* Hash table: a wrapping row of slots; a chain grows downwards inside its slot. */
+.ht { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.ht-table { display: grid; justify-content: center; gap: var(--space-2); }
+.ht-table.is-old { opacity: 0.65; }
+.ht-label { font: 400 var(--ui-xs)/1.2 var(--font-ui); color: var(--muted); }
+.ht-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 56px)); gap: var(--space-2) 3px; }
+.ht-slot { display: grid; grid-template-rows: auto 1fr; gap: 3px; min-width: 0; }
+.ht-idx { font: 400 10px/1 var(--font-mono); color: var(--muted); text-align: center; }
+.ht-box { display: grid; align-content: start; gap: 2px; min-height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--raised); transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.ht-slot.is-path .ht-box { border: 2px dashed var(--accent); padding: 1px; }
+.ht-slot.is-cur .ht-box { border: 2px solid var(--mark); background: var(--mark-soft); padding: 1px; }
+.ht.is-wrong .ht-slot.is-cur .ht-box { border-color: var(--bad); background: var(--bad-soft); }
+.ht-key { display: grid; place-content: center; min-height: 30px; border-radius: var(--radius-1); font: 600 12.5px/1.1 var(--font-mono); color: var(--ink); white-space: nowrap; }
+.ht-key.is-hit { background: var(--mark-soft); box-shadow: inset 0 0 0 2px var(--mark); }
+.ht-key.is-found { background: var(--good-soft); box-shadow: inset 0 0 0 2px var(--good); }
+.ht-key.is-tomb { color: var(--muted); }
+
 /* Linked list: arrows are redrawn each step; current is amber, the answer is green. */
 .ll-figure { display: flex; justify-content: center; }
 .ll-figure svg { max-width: 100%; height: auto; overflow: visible; }
