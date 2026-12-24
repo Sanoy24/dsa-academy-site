@@ -153,7 +153,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: UG(['A', 'B', 'D', 'C', 'E']), caption: 'DFS from A visits A, B, D, C, E (highlighted). Tree edges A–B, B–D, D–C, D–E; the edge C–A is a back edge. The graph-search visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'graph-search', state: { mode: 'dfs' }, caption: 'Iterative DFS with an explicit stack. Watch for an older copy of a vertex being popped and skipped. Thick edges form the DFS tree.' },
+    { diagram: UG(['A', 'B', 'D', 'C', 'E']), caption: 'DFS from A visits A, B, D, C, E (highlighted). Tree edges A–B, B–D, D–C, D–E; the edge C–A is a back edge.' },
     { diagram: S(['A', 'B', 'D', 'C']), caption: 'The recursion stack when C is being explored: the path A → B → D → C, all gray. C\'s neighbour A is gray, so C–A is a back edge.' },
     { diagram: DG(['d', 'a']), caption: 'Directed example: d → a is a back edge (a is gray when d examines it), a → d a forward edge, c → d and e → c cross edges.' },
     { diagram: A(['(a', '(b', '(d', 'd)', 'b)', '(c', 'c)', 'a)', '(e', '(f', 'f)', 'e)']), caption: 'Times 1 to 12 as brackets: properly nested, as the parenthesis theorem says. Nested brackets are ancestor and descendant; disjoint ones are unrelated.' },

@@ -269,3 +269,9 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; background: var(--line); }
 .dot.ok { background: var(--good); } .dot.fail { background: var(--bad); } .dot.wait { background: var(--mark); }
 .detail { display: block; color: var(--muted); font-size: 11.5px; }
+
+/* Graph search states: current is .is-hl (amber), done is filled, waiting is dashed. */
+.gs-figure .dg-vertex, .gs-figure .dg-edge { transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease); }
+.gs-figure .dg-vertex.is-done { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.gs-figure .dg-vertex.is-wait { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.gs-figure .dg-edge.is-tree { stroke: var(--accent); stroke-width: 3; }

@@ -206,7 +206,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([2, 1, 3, 4, 7, 5, 6, 8], [3]), caption: 'After the Lomuto partition of `[2, 8, 7, 1, 3, 5, 6, 4]` around 4: the pivot is at index 3, its final sorted position; `2 1 3` (all smaller) are on its left and `7 5 6 8` on its right, each part still unsorted. Worked example 1 traces every step. The interactive sorting visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'sorting', state: { mode: 'quick' }, caption: 'Lomuto partition with a random pivot. Before each comparison, say whether `i` will move. *All equal* shows the weakness of this partition.' },
+    { diagram: A([2, 1, 3, 4, 7, 5, 6, 8], [3]), caption: 'After the Lomuto partition of `[2, 8, 7, 1, 3, 5, 6, 4]` around 4: the pivot is at index 3, its final sorted position; `2 1 3` (all smaller) are on its left and `7 5 6 8` on its right, each part still unsorted. Worked example 1 traces every step.' },
     { diagram: BAL, caption: 'Perfect pivots on 15 items: every partition splits $m − 1$ items into two halves. Four levels, each costing at most $n$: $Θ(n log n)$.' },
     { diagram: CHAIN, caption: 'The worst case: a fixed last-item pivot on sorted input peels off one item per partition. Depth $n − 1$, work $n(n − 1)/2$.' },
     { diagram: A([1, 1, 2, 2, 2, 2, 3, 5, 4], [2, 3, 4, 5], { lt: 2, gt: 5 }), caption: 'A three-way partition around 2: `a[lo:lt]` $< 2$, `a[lt:gt + 1]` $= 2$ (highlighted, finished), `a[gt + 1:]` $> 2$. Only the outer parts are sorted further.' },

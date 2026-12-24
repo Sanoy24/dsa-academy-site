@@ -128,7 +128,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([1, 2, 1, 2], [], {}), caption: 'Counting sort of `[3, 1, 2, 3, 0, 1]` with $k = 4$: the count array (index = value) is `[1, 2, 1, 2]`. Writing value $v$ `count[v]` times gives `[0, 1, 1, 2, 3, 3]`. The interactive sorting visualizer arrives with the other visualizers; these figures are static.' },
+    { diagram: A([1, 2, 1, 2], [], {}), caption: 'Counting sort of `[3, 1, 2, 3, 0, 1]` with $k = 4$: the count array (index = value) is `[1, 2, 1, 2]`. Writing value $v$ `count[v]` times gives `[0, 1, 1, 2, 3, 3]`.' },
     { diagram: A([0, 1, 3, 4], [], {}), caption: 'The prefix sums of those counts, `start = [0, 1, 3, 4]`: the block of key $v$ starts at the number of keys smaller than $v$. The stable version places each record at `start[key]` and advances it.' },
     { diagram: A([2, 24, 45, 66, 75, 90, 170, 802], [], {}), caption: 'LSD radix sort of `[170, 45, 75, 90, 802, 24, 2, 66]` in base 10 after the third and last pass: three stable passes (units, tens, hundreds) sort three-digit keys.' },
     { diagram: { kind: 'array', values: ['.04 .07', '.13', '', '.35 .41', '.52', '.59', '.70', '', '.90 .95'], highlight: [0, 3, 8] }, caption: 'Bucket sort of ten values in $[0, 1)$ with 9 buckets (bucket $i$ = values in $[i/9, (i + 1)/9)$) drawn as cells: a few buckets get two items, most get one or none, so sorting inside them is cheap. On uniform input the expected sum of squared bucket sizes is $2n − 1$.' },

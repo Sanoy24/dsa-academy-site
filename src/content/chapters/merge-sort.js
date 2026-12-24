@@ -174,7 +174,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: MS8, caption: 'The recursion tree of merge sort on 8 items: $log₂ 8 = 3$ levels of merges, each level touching every item once, $Θ(n log n)$ in total. The interactive sorting visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'sorting', state: { mode: 'merge' }, caption: 'Merge sort step by step. In each merge, predict which side supplies the next item before pressing *Next step*.' },
+    { diagram: MS8, caption: 'The recursion tree of merge sort on 8 items: $log₂ 8 = 3$ levels of merges, each level touching every item once, $Θ(n log n)$ in total.' },
     { diagram: A([1, 4, 7, '|', 2, 3, 8, 9], [0, 4], { i: 0, j: 4 }), caption: 'Merging `[1, 4, 7]` with `[2, 3, 8, 9]`: compare the fronts, output the smaller, advance its index. Worked example 1 traces it.' },
     { diagram: A([2, 3, 5, '|', 1, 4], [0, 1, 2, 3]), caption: 'Counting inversions while merging: when 1 (right) is output first, it is smaller than all three remaining left items, so 3 cross inversions are counted at once.' },
   ],

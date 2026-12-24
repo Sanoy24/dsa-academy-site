@@ -168,7 +168,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: SG(['S', 'A', 'B']), caption: 'BFS from S after its first step: layer 1 = {A, B} is discovered and queued. The interactive graph-search visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'graph-search', state: { mode: 'bfs' }, caption: 'BFS one vertex at a time. The amber vertex is being processed, dashed ones wait in the queue, filled ones are done, and thick edges form the BFS tree.' },
+    { diagram: SG(['S', 'A', 'B']), caption: 'BFS from S after its first step: layer 1 = {A, B} is discovered and queued.' },
     { diagram: Q(['C:2', 'D:2']), caption: 'The queue after A and B are popped: C and D, both at distance 2 (vertex:distance). By Lemma 1 the queue never holds more than two consecutive distances.' },
     { diagram: G(['s', 'a', 'b'], [['s', 'a'], ['s', 'b'], ['a', 'b']], ['b']), caption: 'The triangle counterexample. Marking on dequeue lets A push B again with distance 2, though B is a neighbour of S.' },
     { diagram: GR([[0, 1, 2, '#', 2], [1, '#', 3, 2, 1], [2, 3, 4, '#', 0], ['#', 4, '#', 2, 1]], [[0, 0], [2, 4]]), caption: 'Multi-source BFS (listing 5): distance from every open cell to the nearest source (highlighted, distance 0). Walls are `#`.' },

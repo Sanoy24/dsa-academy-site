@@ -193,7 +193,8 @@ xs.sort((a, b) => a - b);     // [1, 9, 10, 100]: numeric comparator
 
   // E — visuals
   visuals: [
-    { diagram: DT, caption: 'The decision tree for sorting three items: 6 leaves (one per ordering) force height $⌈log₂ 6⌉ = 3$. The interactive sorting visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'sorting', state: { mode: 'selection' }, caption: 'Six sorting algorithms on the same input. The last step lists how many comparisons each one needed; try your own array and predict the order first.' },
+    { diagram: DT, caption: 'The decision tree for sorting three items: 6 leaves (one per ordering) force height $⌈log₂ 6⌉ = 3$.' },
     { diagram: A(['1♥', '2♣', '3♠', '3♥'], [2, 3]), caption: 'Stable sort of `3♠ 1♥ 3♥ 2♣` by number: the two 3s keep their input order.' },
     { diagram: A([5, 4, 3, 2, 1]), caption: 'A strictly decreasing list: every one of the $5 · 4/2 = 10$ pairs is an inversion, the most possible. Adjacent-swap sorts need 10 swaps here; Timsort reverses it in one pass.' },
   ],

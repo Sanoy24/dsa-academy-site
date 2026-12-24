@@ -151,7 +151,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: A([1, 2, 4, 5, 3], [0, 1]), caption: 'Selection sort on `[5, 2, 4, 1, 3]` after two steps: the highlighted prefix holds the two smallest items and is final. The interactive sorting visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'sorting', state: { mode: 'insertion' }, caption: 'Step through the three quadratic sorts. Run *Already sorted* and then *Reversed* in each, and compare the counters before reading the explanation of why they differ.' },
+    { diagram: A([1, 2, 4, 5, 3], [0, 1]), caption: 'Selection sort on `[5, 2, 4, 1, 3]` after two steps: the highlighted prefix holds the two smallest items and is final.' },
     { diagram: A([2, 4, '·', 5, 6], [3, 4], { gap: 2 }), caption: 'Insertion sort inserting $x = 3$ (taken out of index 4) into the sorted prefix `[2, 4, 5, 6]`: 6 and 5 have shifted right, leaving a gap. Next 4 shifts, the loop stops at 2, and 3 fills the gap at index 1.' },
     { diagram: A([2, 3, 4, 5, 1], [4]), caption: 'A turtle: one small item at the end. Insertion sort fixes it with one inner loop (4 shifts); bubble sort needs 4 passes, moving it one step per pass.' },
   ],

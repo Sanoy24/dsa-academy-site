@@ -7,6 +7,8 @@ import { mount as halvingScale } from './halving-scale.js';
 import { mount as bsStepper } from './bs-stepper.js';
 import { mount as growthPlot } from './growth-plot.js';
 import { mount as slidingWindow } from './sliding-window.js';
+import { mount as sorting } from './sorting.js';
+import { mount as graphSearch } from './graph-search.js';
 
 const REGISTRY = {
   'find-game': findGame,
@@ -14,6 +16,8 @@ const REGISTRY = {
   'bs-stepper': bsStepper,
   'growth-plot': growthPlot,
   'sliding-window': slidingWindow,
+  sorting,
+  'graph-search': graphSearch,
 };
 
 export function mountViz(id, state) {

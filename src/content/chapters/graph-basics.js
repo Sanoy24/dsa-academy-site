@@ -205,7 +205,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: UG, caption: 'Undirected example: degrees 2, 3, 2, 1, 1, 1 add up to $10 = 2m$. Static figures: the `graph-search` visualizer arrives with the BFS and DFS chapters in Stage 4.' },
+    { diagram: UG, caption: 'Undirected example: degrees 2, 3, 2, 1, 1, 1 add up to $10 = 2m$.' },
     { diagram: DG, caption: 'Directed example: out-degrees 2, 1, 1, 1, 1 and in-degrees 0, 2, 1, 2, 1 both add up to $m = 6$. Vertex 0 has in-degree 0: nothing points to it, so any set of start vertices that reaches everything must include it.' },
     { diagram: G([['.', '.', '#'], ['.', '#', '.'], ['.', '.', '.']], [[0, 0], [1, 0], [0, 1]]), caption: 'A grid as an implicit graph: open cells (`.`) are vertices, walls (`#`) are not. Cell $(0, 0)$ has the two highlighted neighbours $(1, 0)$ and $(0, 1)$; computing them takes four bounds checks, and no adjacency list is ever built.' },
     { diagram: S(['1', '2']), caption: 'Reachability from 0 in the directed example, after 0 is popped: its neighbours 1 and 2 are marked seen and pushed. Next 2 is popped (it pushes 3), then 3 (pushes 4), then 4 (its neighbour 1 is already seen), then 1. Each vertex enters the stack once.' },

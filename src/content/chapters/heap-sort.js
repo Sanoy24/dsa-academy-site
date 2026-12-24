@@ -154,7 +154,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: H([10, 5, 3, 4, 1], [0]), caption: 'The max-heap built from `[4, 10, 3, 5, 1]`: array `[10, 5, 3, 4, 1]`, maximum at the root. The interactive heap and sorting visualizers arrive with the other visualizers; these figures are static.' },
+    { viz: 'sorting', state: { mode: 'heap' }, caption: 'Heap sort on the array itself: the build phase, then repeated removal of the maximum. Green cells are final.' },
+    { diagram: H([10, 5, 3, 4, 1], [0]), caption: 'The max-heap built from `[4, 10, 3, 5, 1]`: array `[10, 5, 3, 4, 1]`, maximum at the root.' },
     { diagram: A([5, 4, 3, 1, 10], [4], { end: 4 }), caption: 'After the first extraction: heap `a[0:4]`, sorted suffix `a[4:]`. The boundary moves left by one per extraction.' },
     { diagram: H([5, 4, 3, 1], [0, 1, 3]), caption: 'The repaired heap of size 4: the root 1 (moved from the end) sank along the larger children 5 and then 4. Highlighted: the root-to-leaf path that sift-down walked.' },
   ],
