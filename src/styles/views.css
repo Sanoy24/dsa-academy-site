@@ -36,6 +36,16 @@
 .toc-tick { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--line); transform: translateY(-1px); }
 .toc-link.is-seen .toc-tick { background: var(--good); border-color: var(--good); }
 
+/* Contents panel (below the rail's width): the same list in a drawer from the right. */
+.bar-contents[hidden] { display: none; }
+.drawer.is-right .drawer-panel { left: auto; right: 0; width: min(340px, 90vw); border-right: 0; border-left: 1px solid var(--line); transform: translateX(100%); padding-left: 0; padding-right: env(safe-area-inset-right, 0px); }
+.drawer.is-right.open .drawer-panel { transform: none; }
+.toc-host { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-5); }
+.toc-panel .toc-link { min-height: 44px; align-items: center; font-size: var(--ui-sm); }
+.toc-panel .toc-tick { transform: none; }
+@media (max-width: 720px) { .bar-contents, .toc-panel .drawer-head .btn { min-width: 44px; min-height: 44px; } }
+@media (min-width: 1380px) { .bar-contents { display: none; } }
+
 /* Sections */
 .ch-section { padding-top: var(--space-8); scroll-margin-top: 72px; }
 .ch-section:first-of-type { padding-top: var(--space-2); }

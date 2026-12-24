@@ -1,8 +1,10 @@
 // App shell: a quiet top bar (course menu, brand, current page, progress, theme) with a
-// reading-progress hairline, and a slide-in course drawer (course map).
+// reading-progress hairline, a slide-in course drawer (course map) and, on chapter pages, a
+// contents panel once the chapter's own Contents list has scrolled away.
 import { el, svg, icon } from '../core/dom.js';
 import { courseMap, filterCourseMap, courseCounts } from './sidebar.js';
 import { progress } from '../core/progress.js';
+import { createDrawer } from './drawer.js';
 
 function logo() {
   return svg('svg', { viewBox: '0 0 24 24', class: 'logo', 'aria-hidden': 'true' },
@@ -21,14 +23,16 @@ export function createShell({ themeButton }) {
   const drawerModes = el('nav', { class: 'drawer-modes', 'aria-label': 'Study modes' }, modeLinks());
   const crumb = el('span', { class: 'crumb' });
   const bar_progress = el('span');
-  const menuBtn = el('button', { class: 'btn btn-quiet bar-menu', type: 'button', 'aria-label': 'Course', 'aria-expanded': 'false', 'aria-controls': 'drawer' }, icon('menu'), el('span', {}, 'Course'));
+  const menuBtn = el('button', { class: 'btn btn-quiet bar-menu', type: 'button', 'aria-label': 'Course' }, icon('menu'), el('span', {}, 'Course'));
   const progressLink = el('a', { class: 'btn btn-quiet bar-link', href: '#dashboard', 'data-page': 'dashboard', 'aria-label': 'Progress' }, icon('chart'), el('span', {}, 'Progress'));
+  const contentsBtn = el('button', { class: 'btn btn-quiet bar-link bar-contents', type: 'button', 'aria-label': 'Contents', hidden: true }, icon('toc'), el('span', {}, 'Contents'));
   const bar = el('header', { class: 'bar' },
     el('div', { class: 'bar-row' },
       menuBtn,
       el('a', { class: 'brand', href: '#home', 'aria-label': 'DSA Mastery Academy, home' }, logo(), el('span', { class: 'brand-name' }, 'DSA Mastery')),
       crumb,
       barModes,
+      contentsBtn,
       progressLink,
       themeButton),
     el('div', { class: 'bar-progress', 'aria-hidden': 'true' }, bar_progress));
@@ -42,7 +46,16 @@ export function createShell({ themeButton }) {
     drawerModes,
     el('label', { class: 'dl-search-wrap' }, icon('search'), search),
     listHost);
-  const drawer = el('div', { class: 'drawer', id: 'drawer', hidden: true }, el('div', { class: 'drawer-scrim' }), panel);
+  const drawer = createDrawer({ id: 'drawer', panel, trigger: menuBtn });
+
+  // Contents panel: the open chapter supplies its list and read count.
+  const tocTitle = el('div', { class: 'drawer-head' });
+  const tocHost = el('div', { class: 'toc-host' });
+  const tocClose = el('button', { class: 'btn btn-quiet btn-icon', type: 'button', 'aria-label': 'Close contents' }, icon('close'));
+  const tocPanel = el('div', { class: 'drawer-panel toc-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Contents' }, tocTitle, tocHost);
+  const tocDrawer = createDrawer({ id: 'contents', panel: tocPanel, trigger: contentsBtn, side: 'right' });
+  /** @type {{ list: HTMLElement, count: HTMLElement, anchor: HTMLElement, jump: (id: string) => void } | null} */
+  let contents = null;
   const main = el('main', { class: 'page', id: 'main' });
 
   let currentId = 'home';
@@ -53,53 +66,49 @@ export function createShell({ themeButton }) {
     if (search.value) filterCourseMap(listHost, search.value);
   };
 
-  let lastFocus = null;
   const open = () => {
-    lastFocus = document.activeElement;
+    drawer.open();
     renderMap();
-    drawer.hidden = false;
-    requestAnimationFrame(() => drawer.classList.add('open'));
-    menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
     panel.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
     search.focus({ preventScroll: true });
   };
-  const close = () => {
-    drawer.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-    setTimeout(() => { drawer.hidden = true; }, 220);
-    lastFocus?.focus?.({ preventScroll: true });
-  };
   menuBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  drawer.querySelector('.drawer-scrim').addEventListener('click', close);
-  drawer.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-    if (e.key === 'Tab') {   // keep focus inside the open dialog
-      const f = [...panel.querySelectorAll('a[href], button, input, summary')].filter((x) => x.offsetParent !== null);
-      if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    }
+  closeBtn.addEventListener('click', () => drawer.close());
+  contentsBtn.addEventListener('click', () => {
+    tocDrawer.open();
+    const at = tocHost.querySelector('[aria-current]') ?? tocHost.querySelector('.toc-link');
+    at?.scrollIntoView({ block: 'center' });
+    at?.focus({ preventScroll: true });
   });
-  panel.addEventListener('click', (e) => { if (e.target.closest('a.dl-link, a[data-page]')) close(); });
+  tocClose.addEventListener('click', () => tocDrawer.close());
+  tocPanel.addEventListener('click', (e) => {
+    const link = e.target.closest('.toc-link');
+    if (!link) return;
+    tocDrawer.close({ restore: false });   // the jump moves focus to the section's heading
+    contents.jump(link.dataset.target);
+  });
+  panel.addEventListener('click', (e) => { if (e.target.closest('a.dl-link, a[data-page]')) drawer.close(); });
   search.addEventListener('input', () => filterCourseMap(listHost, search.value));
-  progress.subscribe(() => { if (!drawer.hidden) renderMap(); });
+  progress.subscribe(() => { if (!drawer.node.hidden) renderMap(); });
 
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar_progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     const title = main.querySelector('.page-title');
     crumb.classList.toggle('show', !!title && title.getBoundingClientRect().bottom < 60);
+    contentsBtn.hidden = !contents || contents.anchor.getBoundingClientRect().bottom >= 60;
   };
   addEventListener('scroll', onScroll, { passive: true });
 
   return {
-    node: el('div', { class: 'app' }, bar, main, drawer),
+    node: el('div', { class: 'app' }, bar, main, drawer.node, tocDrawer.node),
     main,
     open,
-    setPage({ id, crumbText }) {
+    setPage({ id, crumbText, contents: next = null }) {
+      tocDrawer.close({ restore: false });
+      contents = next;
+      tocTitle.replaceChildren(...(next ? [el('span', { class: 'drawer-title' }, 'Contents'), next.count, tocClose] : []));
+      tocHost.replaceChildren(...(next ? [next.list] : []));
       currentId = id;
       crumb.textContent = crumbText;
       search.value = '';

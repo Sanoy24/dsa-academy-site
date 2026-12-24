@@ -247,6 +247,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .predict-prompt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); font-size: 1.12rem; line-height: 1.55; }
 .predict-prompt .label { color: var(--advanced); }
 .predict-row { display: flex; gap: var(--space-2); }
+.predict-row .predict-input { width: 0; }   /* its default width would widen the card on a 360px phone */
 .predict-input { flex: 1; min-width: 0; height: 44px; padding: 0 var(--space-4); font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-2); }
 .predict-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .predict .btn { min-height: 44px; }

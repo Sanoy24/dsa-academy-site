@@ -33,11 +33,11 @@ const PAGE_VIEWS = {
 let teardown = null;
 let token = 0;   // ignores a slow chapter load that finishes after the reader moved on
 
-function show(node, { id, crumbText }, destroy) {
+function show(node, { id, crumbText, contents }, destroy) {
   teardown?.();
   teardown = destroy ?? null;
   shell.main.replaceChildren(node);
-  shell.setPage({ id, crumbText });
+  shell.setPage({ id, crumbText, contents });
   window.scrollTo(0, 0);
 }
 
@@ -55,7 +55,7 @@ async function openChapter(id, { resume = false } = {}) {
     if (mine !== token) return;
     if (problems.length) console.warn(`Chapter ${id}:`, problems);
     const view = renderChapter(meta, chapter, problems);
-    show(view.node, { id, crumbText: meta.title }, view.destroy);
+    show(view.node, { id, crumbText: meta.title, contents: view.contents }, view.destroy);
     if (resume) view.resume();
   } catch (e) {
     console.error(e);

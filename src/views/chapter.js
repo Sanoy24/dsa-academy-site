@@ -1,6 +1,7 @@
 // Chapter page: header → "before you start" → learning sections → summary → practice →
 // mastery check → flashcards → previous/next. A contents rail (wide screens) or a contents
-// disclosure (narrow) tracks where the reader is and which sections they have read.
+// disclosure (narrow) tracks where the reader is and which sections they have read; the shell
+// offers the same list in a panel once the disclosure has scrolled away.
 import { el, icon } from '../core/dom.js';
 import { inline } from '../render/inline.js';
 import { renderBlocks, placeNotes } from '../render/blocks.js';
@@ -19,7 +20,8 @@ const words = (x) => JSON.stringify(x).split(/\s+/).length;
  * @param {import('../data/curriculum.js').ChapterMeta & { num: number }} meta
  * @param {import('../content/schema.js').Chapter} ch
  * @param {string[]} problems  schema validation messages (shown to authors only when present)
- * @returns {{ node: HTMLElement, resume: () => void, destroy: () => void }}  resume: go to where the reader left off
+ * @returns {{ node: HTMLElement, contents: { list: HTMLElement, count: HTMLElement, anchor: HTMLElement, jump: (id: string) => void },
+ *   resume: () => void, destroy: () => void }}  contents: for the shell's panel; resume: go to where the reader left off
  */
 export function renderChapter(meta, ch, problems = []) {
   const part = PARTS.find((p) => p.id === meta.part);
@@ -58,7 +60,7 @@ export function renderChapter(meta, ch, problems = []) {
       sentinel);
   });
 
-  // ── Contents (same list, two placements)
+  // ── Contents (same list, three placements: rail, inline disclosure, the shell's panel)
   const tocList = () => el('ol', { class: 'toc-list' }, defs.map((d, i) => el('li', {},
     d.group === 'apply' && defs[i - 1]?.group === 'learn' ? el('span', { class: 'toc-divider label' }, 'Apply it') : null,
     el('button', { type: 'button', class: 'toc-link', 'data-target': d.id },
@@ -66,6 +68,8 @@ export function renderChapter(meta, ch, problems = []) {
       el('span', { class: 'toc-text' }, plain(d.title))))));
   const rail = el('nav', { class: 'toc', 'aria-label': 'On this page' }, el('span', { class: 'label toc-label' }, 'On this page'), tocList());
   const inlineToc = el('details', { class: 'toc-inline' }, el('summary', {}, icon('menu'), el('span', {}, 'Contents'), el('span', { class: 'toc-count' })), tocList());
+  const panelList = tocList();
+  const panelCount = el('span', { class: 'drawer-sub' });
 
   const minutes = Math.max(5, Math.round(words([ch.intro, ch.deep, ch.code, ch.workedExamples, ch.pitfalls, ch.summary]) / 200));
   const statusLine = el('p', { class: 'ch-status' });
@@ -107,12 +111,13 @@ export function renderChapter(meta, ch, problems = []) {
     target?.querySelector('h2').focus({ preventScroll: true });
   }
   sections.forEach((s) => s.querySelector('h2').setAttribute('tabindex', '-1'));
+  const tocLinks = [node, panelList].flatMap((root) => [...root.querySelectorAll('.toc-link')]);
 
   const syncProgress = () => {
     const rec = progress.record(ch.id);
     const seen = new Set(rec?.sections.seen ?? []);
-    node.querySelectorAll('.toc-link').forEach((b) => b.classList.toggle('is-seen', seen.has(b.dataset.target)));
-    inlineToc.querySelector('.toc-count').textContent = `${seen.size} of ${defs.length} read`;
+    tocLinks.forEach((b) => b.classList.toggle('is-seen', seen.has(b.dataset.target)));
+    panelCount.textContent = inlineToc.querySelector('.toc-count').textContent = `${seen.size} of ${defs.length} read`;
     const status = progress.status(ch.id);
     const { correct, total } = progress.quizScore(ch.id);
     statusLine.replaceChildren(
@@ -142,7 +147,7 @@ export function renderChapter(meta, ch, problems = []) {
     const line = innerHeight * 0.3;
     current = defs[0].id;
     for (const s of sections) if (s.getBoundingClientRect().top < line) current = s.dataset.section;
-    node.querySelectorAll('.toc-link').forEach((b) => { const on = b.dataset.target === current; b.classList.toggle('is-current', on); if (on) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
+    tocLinks.forEach((b) => { const on = b.dataset.target === current; b.classList.toggle('is-current', on); if (on) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); clearTimeout(settle); settle = setTimeout(savePlace, 400); };
   addEventListener('scroll', onScroll, { passive: true });
@@ -150,6 +155,7 @@ export function renderChapter(meta, ch, problems = []) {
 
   return {
     node,
+    contents: { list: panelList, count: panelCount, anchor: inlineToc, jump },
     resume() {
       if (!place) return;
       pickUp.remove();
