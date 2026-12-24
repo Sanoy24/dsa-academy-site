@@ -13,6 +13,7 @@ import { renderRevision } from './views/revision.js';
 import { renderInterview } from './views/interview.js';
 import { MASTERY_VIEWS } from './mastery/index.js';
 import { progress } from './core/progress.js';
+import { takeContinue } from './core/position.js';
 import { startSync } from './core/sync.js';
 import { chapterById } from './data/curriculum.js';
 
@@ -40,7 +41,7 @@ function show(node, { id, crumbText }, destroy) {
   window.scrollTo(0, 0);
 }
 
-async function openChapter(id) {
+async function openChapter(id, { resume = false } = {}) {
   const meta = chapterById.get(id);
   const mine = ++token;
   if (!meta.content) return show(renderStub(id), { id, crumbText: meta.title });
@@ -55,14 +56,16 @@ async function openChapter(id) {
     if (problems.length) console.warn(`Chapter ${id}:`, problems);
     const view = renderChapter(meta, chapter, problems);
     show(view.node, { id, crumbText: meta.title }, view.destroy);
+    if (resume) view.resume();
   } catch (e) {
     console.error(e);
-    if (mine === token) show(renderLoadError(id, e, () => openChapter(id)), { id, crumbText: meta.title });
+    if (mine === token) show(renderLoadError(id, e, () => openChapter(id, { resume })), { id, crumbText: meta.title });
   }
 }
 
 onRoute(({ view, id }) => {
-  if (view === 'chapter') return openChapter(id);
+  const resume = takeContinue(id);
+  if (view === 'chapter') return openChapter(id, { resume });
   token++;
   const [crumbText, render] = PAGE_VIEWS[view];
   const page = render();

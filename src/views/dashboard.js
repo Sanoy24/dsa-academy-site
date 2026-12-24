@@ -4,6 +4,7 @@
 import { el, icon } from '../core/dom.js';
 import { confirmButton, copyButton, levelBadge, LEVELS, meter, sectionHead, statusIcon, toast } from '../ui/kit.js';
 import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
+import { clearPositions, continueOnClick, getPosition } from '../core/position.js';
 import { syncStatus, onSyncStatus } from '../core/sync.js';
 import { replaceCode } from '../core/code-store.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
@@ -71,9 +72,11 @@ function continueCard(d) {
   const target = chapterById.has(last) && progress.status(last) !== 'mastered' ? last : firstOpen?.id ?? 'final-exam';
   const m = meta(target);
   const read = progress.readFraction(target);
-  return el('a', { class: 'continue', href: `#${target}` },
-    el('span', { class: 'label' }, d.ids.length ? 'Continue' : 'Start here'),
+  const place = getPosition(target);
+  return el('a', { class: 'continue', href: `#${target}`, onclick: continueOnClick(target) },
+    el('span', { class: 'label' }, place ? 'Where you left off' : d.ids.length ? 'Continue' : 'Start here'),
     el('span', { class: 'continue-title' }, `${m.num}. ${m.title}`),
+    place ? el('span', { class: 'continue-place' }, 'Continue at ', el('em', {}, place.title)) : null,
     el('span', { class: 'continue-meta' }, read ? `${Math.round(read * 100)}% read · ${progress.quizScore(target).correct} of ${progress.quizScore(target).total} questions correct` : m.blurb),
     read ? meter(read, { label: 'Share of chapter read' }) : null,
     el('span', { class: 'continue-arrow', 'aria-hidden': 'true' }, icon('arrow')));
@@ -217,5 +220,5 @@ function backup() {
         el('label', { class: 'btn btn-quiet', for: 'import-file' }, icon('upload'), 'Choose file…'), file),
       status, choice),
     el('div', { class: 'backup-reset' },
-      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase progress', message: 'Erase all progress, here and on your synced devices? Code you wrote in the editors is kept. Export a backup first if you may want your progress back.', onConfirm: () => { progress.reset(); toast('All progress erased.'); } })));
+      confirmButton({ label: 'Reset all progress', confirmLabel: 'Erase progress', message: 'Erase all progress, here and on your synced devices? Code you wrote in the editors is kept. Export a backup first if you may want your progress back.', onConfirm: () => { clearPositions(); progress.reset(); toast('All progress erased.'); } })));
 }

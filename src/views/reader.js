@@ -27,7 +27,7 @@ export function chapterNav(id) {
 function head(c, extra) {
   const part = partOf(c);
   return el('header', { class: 'page-head' },
-    el('span', { class: 'label kicker' }, `Part ${part.num} · ${part.title}${c.kind === 'assessment' ? '' : ` · Chapter ${c.num}`}`),
+    el('span', { class: 'label kicker' }, `Part\u00a0${part.num} · ${part.title}${c.kind === 'assessment' ? '' : ` · Chapter\u00a0${c.num}`}`),
     el('h1', { class: 'page-title' }, c.title),
     el('p', { class: 'dek' }, c.blurb),
     el('div', { class: 'byline' }, c.kind === 'assessment' ? el('span', { class: 'badge assessment' }, 'Assessment') : labelBadge(c.label)),

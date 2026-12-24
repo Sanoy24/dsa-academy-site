@@ -2,6 +2,7 @@
 // search → the map of the course. The drawing is in home/field.js; this file is the words around it.
 import { el, icon } from '../core/dom.js';
 import { progress } from '../core/progress.js';
+import { continueOnClick } from '../core/position.js';
 import { CHAPTERS, chapterById } from '../data/curriculum.js';
 import { createField } from '../home/field.js';
 
@@ -15,7 +16,7 @@ function nextUp() {
 function actions(openCourse) {
   const next = nextUp(), started = Object.keys(progress.state.chapters).length > 0;
   return el('div', { class: 'home-actions' },
-    el('a', { class: 'btn btn-primary home-go', href: `#${next.id}` }, started ? `Continue: ${next.title}` : 'Start learning', icon('arrow')),
+    el('a', { class: 'btn btn-primary home-go', href: `#${next.id}`, onclick: continueOnClick(next.id) }, started ? `Continue: ${next.title}` : 'Start learning', icon('arrow')),
     el('button', { class: 'btn btn-quiet', type: 'button', onclick: openCourse }, 'See all chapters'));
 }
 

@@ -7,17 +7,19 @@ import { renderBlocks, placeNotes } from '../render/blocks.js';
 import { labelBadge, statusIcon } from '../ui/kit.js';
 import { renderAssessment } from '../quiz/assessment.js';
 import { progress } from '../core/progress.js';
+import { getPosition, setPosition } from '../core/position.js';
 import { PARTS } from '../data/curriculum.js';
 import * as S from './chapter-sections.js';
 import { chapterNav } from './reader.js';
 
+const plain = (title) => title.replace(/[*`]/g, '');
 const words = (x) => JSON.stringify(x).split(/\s+/).length;
 
 /**
  * @param {import('../data/curriculum.js').ChapterMeta & { num: number }} meta
  * @param {import('../content/schema.js').Chapter} ch
  * @param {string[]} problems  schema validation messages (shown to authors only when present)
- * @returns {{ node: HTMLElement, destroy: () => void }}
+ * @returns {{ node: HTMLElement, resume: () => void, destroy: () => void }}  resume: go to where the reader left off
  */
 export function renderChapter(meta, ch, problems = []) {
   const part = PARTS.find((p) => p.id === meta.part);
@@ -61,14 +63,14 @@ export function renderChapter(meta, ch, problems = []) {
     d.group === 'apply' && defs[i - 1]?.group === 'learn' ? el('span', { class: 'toc-divider label' }, 'Apply it') : null,
     el('button', { type: 'button', class: 'toc-link', 'data-target': d.id },
       el('span', { class: 'toc-tick', 'aria-hidden': 'true' }),
-      el('span', { class: 'toc-text' }, d.title.replace(/[*`]/g, ''))))));
+      el('span', { class: 'toc-text' }, plain(d.title))))));
   const rail = el('nav', { class: 'toc', 'aria-label': 'On this page' }, el('span', { class: 'label toc-label' }, 'On this page'), tocList());
   const inlineToc = el('details', { class: 'toc-inline' }, el('summary', {}, icon('menu'), el('span', {}, 'Contents'), el('span', { class: 'toc-count' })), tocList());
 
   const minutes = Math.max(5, Math.round(words([ch.intro, ch.deep, ch.code, ch.workedExamples, ch.pitfalls, ch.summary]) / 200));
   const statusLine = el('p', { class: 'ch-status' });
   const header = el('header', { class: 'page-head' },
-    el('span', { class: 'label kicker' }, `Part ${part.num} · ${part.title} · Chapter ${meta.num}`),
+    el('span', { class: 'label kicker' }, `Part\u00a0${part.num} · ${part.title} · Chapter\u00a0${meta.num}`),
     el('h1', { class: 'page-title' }, meta.title),
     el('p', { class: 'dek' }, meta.blurb),
     el('div', { class: 'byline' },
@@ -82,18 +84,28 @@ export function renderChapter(meta, ch, problems = []) {
     el('strong', {}, `Schema check: ${problems.length} issue${problems.length > 1 ? 's' : ''} in this chapter file`),
     el('ul', {}, problems.slice(0, 10).map((p) => el('li', { class: 'mono' }, p)))) : null;
 
-  const article = el('article', { class: 'article chapter' }, header, banner, inlineToc, sections, el('footer', { class: 'page-foot' }, chapterNav(ch.id)));
+  // Where the reader left off on this device. A section the chapter no longer has is forgotten.
+  const saved = getPosition(ch.id);
+  const place = saved && defs.slice(1).find((d) => d.id === saved.section);
+  if (saved && !place) setPosition(ch.id, null);
+  const pickUp = place ? el('button', { type: 'button', class: 'btn btn-quiet pick-up', onclick: () => jump(place.id) },
+    icon('down'), el('span', {}, 'Pick up at ', el('em', {}, plain(place.title)))) : null;
+
+  const article = el('article', { class: 'article chapter' }, header, banner, pickUp, inlineToc, sections, el('footer', { class: 'page-foot' }, chapterNav(ch.id)));
   const node = el('div', { class: 'chapter-layout' }, el('aside', { class: 'toc-rail' }, rail), article);
 
   // ── Behaviour: contents navigation, scrollspy, read tracking, status line
   node.addEventListener('click', (e) => {
     const b = e.target.closest('.toc-link');
     if (!b) return;
-    const target = node.querySelector(`#s-${b.dataset.target}`);
     inlineToc.open = false;
-    target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    target?.querySelector('h2')?.focus?.({ preventScroll: true });
+    jump(b.dataset.target);
   });
+  function jump(id, { smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) {
+    const target = node.querySelector(`#s-${id}`);
+    target?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    target?.querySelector('h2').focus({ preventScroll: true });
+  }
   sections.forEach((s) => s.querySelector('h2').setAttribute('tabindex', '-1'));
 
   const syncProgress = () => {
@@ -117,20 +129,35 @@ export function renderChapter(meta, ch, problems = []) {
   node.querySelectorAll('.section-end').forEach((s) => io.observe(s));
 
   // Scrollspy: the current section is the last one whose top has passed a line near the top of the screen.
-  let raf = 0;
+  // Where scrolling settles is saved as the reader's place, except in the first section: going back
+  // to the top, or only opening the chapter, keeps the place saved before.
+  let raf = 0, settle = 0, current = defs[0].id;
+  const savePlace = () => {
+    clearTimeout(settle);
+    settle = 0;
+    if (current !== defs[0].id) setPosition(ch.id, { section: current, title: plain(defs.find((d) => d.id === current).title) });
+  };
   const spy = () => {
     raf = 0;
     const line = innerHeight * 0.3;
-    let current = defs[0].id;
+    current = defs[0].id;
     for (const s of sections) if (s.getBoundingClientRect().top < line) current = s.dataset.section;
     node.querySelectorAll('.toc-link').forEach((b) => { const on = b.dataset.target === current; b.classList.toggle('is-current', on); if (on) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
   };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); clearTimeout(settle); settle = setTimeout(savePlace, 400); };
   addEventListener('scroll', onScroll, { passive: true });
   requestAnimationFrame(spy);
 
   return {
     node,
-    destroy() { unsub(); io.disconnect(); removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); },
+    resume() {
+      if (!place) return;
+      pickUp.remove();
+      jump(place.id, { smooth: false });
+      // A font that arrives late can move the text; line the heading up again unless the reader has scrolled.
+      const landed = scrollY;
+      document.fonts?.ready.then(() => { if (node.isConnected && scrollY === landed) jump(place.id, { smooth: false }); });
+    },
+    destroy() { if (settle) savePlace(); unsub(); io.disconnect(); removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); },
   };
 }
