@@ -19,8 +19,9 @@ export function buildTree() {
   const place = (lo, hi, d, up, y0, y1, a0, a1) => {
     if (lo > hi) return;
     const mid = (lo + hi) >> 1, y = (y0 + y1) / 2, a = (a0 + a1) / 2, ring = Math.sqrt(1 - y * y), r = (d / 9) ** 0.85;
+    const turn = a + 2.4 * y + 1.1 * r; // a twist, so the borders between subtrees never line up into a gap
     parent[mid] = up; depth[mid] = d;
-    pos.set([Math.cos(a) * ring * r, y * r, Math.sin(a) * ring * r], mid * 3);
+    pos.set([Math.cos(turn) * ring * r, y * r, Math.sin(turn) * ring * r], mid * 3);
     if ((a1 - a0) * ring > (y1 - y0) / Math.max(ring, 0.2)) {
       place(lo, mid - 1, d + 1, mid, y0, y1, a0, a); place(mid + 1, hi, d + 1, mid, y0, y1, a, a1);
     } else {

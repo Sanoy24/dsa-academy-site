@@ -67,15 +67,14 @@ function build() {
 function continueCard(d) {
   const last = d.st.last && d.st.last !== 'dashboard' ? d.st.last : null;
   const firstOpen = lessons.find((c) => c.content && progress.status(c.id) !== 'mastered');
-  const target = last && last !== 'prologue' && progress.status(last) !== 'mastered' ? last : firstOpen?.id ?? 'prologue';
-  const isPrologue = target === 'prologue';
-  const m = isPrologue ? null : meta(target);
-  const read = isPrologue ? 0 : progress.readFraction(target);
+  const target = chapterById.has(last) && progress.status(last) !== 'mastered' ? last : firstOpen?.id ?? 'final-exam';
+  const m = meta(target);
+  const read = progress.readFraction(target);
   return el('a', { class: 'continue', href: `#${target}` },
     el('span', { class: 'label' }, d.ids.length ? 'Continue' : 'Start here'),
-    el('span', { class: 'continue-title' }, isPrologue ? 'Prologue: The Art of Not Looking' : `${m.num}. ${m.title}`),
-    el('span', { class: 'continue-meta' }, isPrologue ? 'A ten-minute first lesson on how this course teaches.' : read ? `${Math.round(read * 100)}% read · ${progress.quizScore(target).correct} of ${progress.quizScore(target).total} questions correct` : m.blurb),
-    isPrologue || !read ? null : meter(read, { label: 'Share of chapter read' }),
+    el('span', { class: 'continue-title' }, `${m.num}. ${m.title}`),
+    el('span', { class: 'continue-meta' }, read ? `${Math.round(read * 100)}% read · ${progress.quizScore(target).correct} of ${progress.quizScore(target).total} questions correct` : m.blurb),
+    read ? meter(read, { label: 'Share of chapter read' }) : null,
     el('span', { class: 'continue-arrow', 'aria-hidden': 'true' }, icon('arrow')));
 }
 

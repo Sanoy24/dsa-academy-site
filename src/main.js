@@ -1,10 +1,10 @@
-// Entry: theme → shell → router → view (home, prologue, dashboard, chapter or "being written").
+// Entry: theme → shell → router → view (home, dashboard, chapter or "being written").
 import { el } from './core/dom.js';
 import { initTheme } from './layout/theme.js';
 import { createShell } from './layout/shell.js';
 import { onRoute } from './core/router.js';
 import { loadChapter } from './core/loader.js';
-import { renderPage, renderStub, renderLoading, renderLoadError } from './views/reader.js';
+import { renderStub, renderLoading, renderLoadError } from './views/reader.js';
 import { renderChapter } from './views/chapter.js';
 import { renderHome } from './views/home.js';
 import { renderDashboard } from './views/dashboard.js';
@@ -16,7 +16,6 @@ import { runEnvChecks } from './core/env-check.js';
 import { progress } from './core/progress.js';
 import { startSync } from './core/sync.js';
 import { chapterById } from './data/curriculum.js';
-import prologue from './content/prologue.js';
 
 window.__dsaBooted = true;
 
@@ -32,7 +31,7 @@ const shell = createShell({ themeButton: initTheme(), diagnostics });
 document.getElementById('app').replaceChildren(shell.node);
 
 const PAGE_VIEWS = {
-  home: ['', renderHome],
+  home: ['', () => renderHome({ openCourse: shell.open })],
   dashboard: ['Your progress', renderDashboard],
   practice: ['Practice', renderPractice],
   revision: ['Revision', renderRevision],
@@ -74,12 +73,9 @@ async function openChapter(id) {
 onRoute(({ view, id }) => {
   if (view === 'chapter') return openChapter(id);
   token++;
-  if (view in PAGE_VIEWS) {
-    const [crumbText, render] = PAGE_VIEWS[view];
-    const page = render();
-    return show(page.node, { id: view, crumbText }, page.destroy);
-  }
-  show(renderPage(prologue), { id: 'prologue', crumbText: prologue.title });
+  const [crumbText, render] = PAGE_VIEWS[view];
+  const page = render();
+  show(page.node, { id: view, crumbText }, page.destroy);
 });
 runEnvChecks(addCheckRow);
 startSync(progress);

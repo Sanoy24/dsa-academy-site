@@ -24,7 +24,7 @@ function glow(rgb) {
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ read: () => { scene: 'tree'|'sort'|'search'|'map', p: number },
+ * @param {{ read: () => { scene: 'tree'|'sort'|'search'|'map', p: number, clear: number },   clear: where the words end
  *           onSort: (compared: number, done: boolean) => void, onSearch: (look: number, left: number) => void,
  *           onChapter: (spot: { index: number, x: number, y: number }|null) => void }} hooks
  */
@@ -57,7 +57,8 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
 
   let w = 0, h = 0, phone = false;
   let clock = 0, last = 0, raf = 0, spin = 0, mapSpin = 0;
-  let treeInk = 0, barInk = 0, mapInk = 0, beam = -1, found = 0;
+  let treeInk = 0, barInk = 0, mapInk = 0, beam = -1, found = 0, clear = 0;
+  let scene = '', since = 0, flow = 0; // the scene on show, seconds in it, and its eased scroll position
   const mouse = { x: 0, y: 0, ex: 0, ey: 0, px: -1, py: -1, on: false };
   let foundNow = false;
   let hovered = -1, tour = 40, tourAt = 0, chain = new Set();
@@ -77,10 +78,13 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     return [cx + X * R * k, cy + Y * R * k, k];
   }
 
+  /** Where the bars stand, and how tall they may be without touching the words above them. */
+  const ground = () => ({ base: h * 0.93, tall: Math.max(h * 0.2, Math.min(h * 0.56, h * 0.93 - clear - 28)) });
+
   const scenes = {
     tree() {
-      const R = phone ? Math.min(w * 0.47, h * 0.3) : Math.min(w * 0.285, h * 0.46);
-      const cx = phone ? w * 0.5 : w * 0.735, cy = phone ? h * 0.33 : h * 0.52;
+      const R = phone ? Math.min(w * 0.44, h * 0.27) : Math.min(w * 0.235, (h - 130) / 2.2);
+      const cx = phone ? w * 0.5 : w * 0.745, cy = phone ? 64 + h * 0.28 : 40 + h / 2;
       for (let i = 0; i < N; i++) {
         const [X, Y, k] = project(tree.pos[3 * i], tree.pos[3 * i + 1], tree.pos[3 * i + 2], spin + mouse.ex * 0.5, 0.35 + mouse.ey * 0.35, R, cx, cy);
         const d = tree.depth[i];
@@ -90,7 +94,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     sort(p) {
       const q = clamp(p * 1.12) * sort.passes, pass = Math.min(sort.passes - 1, Math.floor(q)), front = (q - pass) * N;
       const from = sort.slots[pass], to = sort.slots[pass + 1], pad = phone ? 12 : w * 0.05;
-      const base = h * 0.93, tall = h * (phone ? 0.5 : 0.54), moving = q > 0 && q < sort.passes;
+      const { base, tall } = ground(), moving = q > 0 && q < sort.passes;
       for (let i = 0; i < N; i++) {
         const slot = to[i] < front ? to[i] : from[i], near = moving && Math.abs(to[i] - front) < 14;
         tx[i] = pad + ((slot + 0.5) / N) * (w - 2 * pad); ty[i] = base - ((i + 1) / N) * tall;
@@ -102,7 +106,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     },
     search(p) {
       const k = Math.min(looks.length - 1, Math.floor(clamp(p * 1.08) * looks.length)), { lo, hi, mid } = looks[k], left = hi - lo + 1;
-      const pad = phone ? 12 : w * 0.05, base = h * 0.93, tall = h * (phone ? 0.5 : 0.54), grow = k / (looks.length - 1);
+      const pad = phone ? 12 : w * 0.05, { base, tall } = ground(), grow = k / (looks.length - 1);
       for (let i = 0; i < N; i++) {
         const inside = i >= lo && i <= hi;
         tx[i] = clamp(pad + ((i - lo + 0.5) / left) * (w - 2 * pad), -w * 0.4, w * 1.4);
@@ -114,12 +118,13 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
       onSearch(k + 1, left);
     },
     map() {
-      const R = phone ? w * 0.5 : Math.min(w * 0.36, h * 0.55), cx = phone ? w * 0.5 : w * 0.66, cy = phone ? h * 0.7 : h * 0.52;
+      const R = phone ? w * 0.5 : Math.min(w * 0.31, h * 0.52), cx = phone ? w * 0.5 : w * 0.7, cy = phone ? h * 0.7 : h * 0.54;
       for (let i = 0; i < N; i++) {
         const [r, t, lift] = disc[i], j = chapterAt[i];
         const [X, Y, k] = project(Math.cos(t) * r, lift, Math.sin(t) * r, mapSpin + mouse.ex * 0.12, -0.72 + mouse.ey * 0.15, R, cx, cy);
         tx[i] = X; ty[i] = Y;
         if (j < 0) { ts[i] = (5 + (i % 7)) * k; ta[i] = 0.55; } else { ts[i] = (chain.has(j) ? 32 : 19) * k; ta[i] = 1; }
+        if (!phone) ta[i] *= clamp((X - w * 0.36) / (w * 0.12), j < 0 ? 0 : 0.25); // keep the words clear
       }
     },
   };
@@ -129,6 +134,12 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     const seen = new Set([j]), todo = [j];
     while (todo.length) for (const q of prereqs[todo.pop()]) if (!seen.has(q)) { seen.add(q); todo.push(q); }
     return seen;
+  }
+
+  function enter(next, p) {
+    // The map bursts out of the one value the search found.
+    if (next === 'map') for (let i = 0; i < N; i++) if (a[i] < 0.06) { x[i] = x[TARGET]; y[i] = y[TARGET]; }
+    scene = next; since = 0; flow = p;
   }
 
   function pickChapter() {
@@ -236,17 +247,21 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     if (!still) { spin += dt * 0.16; if (hovered < 0) mapSpin += dt * 0.035; }
     mouse.ex += (mouse.x - mouse.ex) * ease(4); mouse.ey += (mouse.y - mouse.ey) * ease(4);
 
-    const { scene, p } = read();
+    const view = read();
+    clear = view.clear;
+    if (view.scene !== scene) enter(view.scene, view.p);
+    since += dt;
+    flow += (view.p - flow) * ease(7); // wheel steps become one continuous movement
     beam = -1; foundNow = false;
-    scenes[scene](p);
+    scenes[scene](flow);
     found = foundNow ? found + dt : 0;
     const rate = scene === 'tree' || scene === 'map' ? 4.2 : 8;
     for (let i = 0; i < N; i++) {
       const k = ease(rate * pace[i]);
       x[i] += (tx[i] - x[i]) * k; y[i] += (ty[i] - y[i]) * k; s[i] += (ts[i] - s[i]) * k; a[i] += (ta[i] - a[i]) * k;
     }
-    const ink = (v, on) => v + ((on ? 1 : 0) - v) * ease(on ? 2.2 : 6);
-    treeInk = ink(treeInk, scene === 'tree'); barInk = ink(barInk, scene === 'sort' || scene === 'search'); mapInk = ink(mapInk, scene === 'map');
+    const ink = (v, on) => v + ((on ? 1 : 0) - v) * ease(on ? 2.2 : 14);
+    treeInk = ink(treeInk, scene === 'tree'); barInk = ink(barInk, scene === 'sort' || scene === 'search'); mapInk = ink(mapInk, scene === 'map' && (since > 0.7 || still));
 
     ctx.clearRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'lighter';
@@ -255,7 +270,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     if (mapInk > 0.02) drawMap();
     for (let i = 0; i < N; i++) if (a[i] > 0.02 && s[i] > 0.3) stamp(chapterAt[i] >= 0 && mapInk > 0.4 && chain.has(chapterAt[i]) ? amber : sprite[tintOf(i)], x[i], y[i], s[i], a[i]);
     if (treeInk > 0.05 && !still) drawTrip();
-    if (scene === 'map') pickChapter(); else { hovered = -1; canvas.style.cursor = ''; onChapter(null); }
+    if (scene === 'map' && mapInk > 0.5) pickChapter(); else { hovered = -1; canvas.style.cursor = ''; onChapter(null); }
   }
 
   const point = (e) => { const r = canvas.getBoundingClientRect(); mouse.px = e.clientX - r.left; mouse.py = e.clientY - r.top; mouse.on = true; };
@@ -266,7 +281,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
   };
   const onLeave = () => { mouse.on = false; mouse.x = mouse.y = 0; };
   const onClick = (e) => {
-    if (read().scene !== 'map') return;
+    if (scene !== 'map') return;
     const hovering = mouse.on;
     point(e); pickChapter(); mouse.on = hovering;
     if (hovered >= 0) location.hash = CHAPTERS[hovered].id;

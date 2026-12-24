@@ -12,28 +12,30 @@ function nextUp() {
   return chapterById.get((CHAPTERS.find((c) => c.kind === 'lesson' && progress.status(c.id) !== 'mastered') ?? CHAPTERS[0]).id);
 }
 
-function actions() {
+function actions(openCourse) {
   const next = nextUp(), started = Object.keys(progress.state.chapters).length > 0;
   return el('div', { class: 'home-actions' },
     el('a', { class: 'btn btn-primary home-go', href: `#${next.id}` }, started ? `Continue: ${next.title}` : 'Start learning', icon('arrow')),
-    el('a', { class: 'btn btn-quiet', href: started ? '#dashboard' : '#prologue' }, started ? 'Your progress' : 'Try a 5-minute lesson'));
+    el('button', { class: 'btn btn-quiet', type: 'button', onclick: openCourse }, 'See all chapters'));
 }
 
 const number = (n) => n.toLocaleString('en-US');
 
-export function renderHome() {
+/** @param {{ openCourse: () => void }} shell */
+export function renderHome({ openCourse }) {
   document.documentElement.setAttribute('data-home', '');
   const canvas = el('canvas', { class: 'home-canvas', 'aria-hidden': 'true' });
   const compared = el('b', {}, '0'), look = el('b', {}, '1'), left = el('b', {}, '1,023');
   const stat = (value, label) => el('div', { class: 'home-stat' }, value, el('span', {}, label));
   const spot = el('a', { class: 'home-spot', hidden: true });
 
-  const scene = (id, ...kids) => el('section', { class: `home-scene is-${id}`, 'data-scene': id }, el('div', { class: 'home-words' }, ...kids));
-  const sections = [
+  // Words stay put and cross-fade; only the empty sections behind them scroll.
+  const scene = (id, ...kids) => el('section', { class: `home-words is-${id}` }, ...kids);
+  const words = [
     scene('tree',
       el('h1', {}, 'Learn algorithms by watching them think.'),
       el('p', {}, '100 interactive chapters, from first principles to interview ready.'),
-      actions()),
+      actions(openCourse)),
     scene('sort',
       el('h2', {}, 'Scroll to sort.'),
       el('p', {}, 'Merge sort, on 1,023 shuffled values.'),
@@ -45,18 +47,19 @@ export function renderHome() {
     scene('map',
       el('h2', {}, 'This is the whole course.'),
       el('p', {}, 'Every light is a chapter, joined to the ones it builds on. Pick any.'),
-      actions()),
+      actions(openCourse)),
   ];
-  const cue = el('div', { class: 'home-cue', 'aria-hidden': 'true' }, 'Scroll', el('i'));
-  const node = el('article', { class: 'home' }, el('div', { class: 'home-stage' }, canvas, spot, cue), el('div', { class: 'home-scenes' }, sections));
+  const sections = ['tree', 'sort', 'search', 'map'].map((id) => el('div', { class: `home-scene is-${id}`, 'data-scene': id }));
+  const cue = el('div', { class: 'home-cue', 'aria-hidden': 'true' }, el('i'), 'Scroll');
+  const node = el('article', { class: 'home' }, el('div', { class: 'home-stage' }, canvas, words, cue, spot), el('div', { class: 'home-scenes' }, sections));
 
   let active = null;
   const read = () => {
     const vh = canvas.clientHeight || innerHeight;
     let now = sections[0], box = now.getBoundingClientRect();
     for (const s of sections) { const b = s.getBoundingClientRect(); if (b.top < vh * 0.55) { now = s; box = b; } }
-    if (now !== active) { active?.classList.remove('is-on'); now.classList.add('is-on'); active = now; cue.classList.toggle('is-off', now !== sections[0]); }
-    return { scene: now.dataset.scene, p: Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - vh))) };
+    if (now !== active) { words.forEach((t, i) => t.classList.toggle('is-on', sections[i] === now)); active = now; cue.classList.toggle('is-off', now !== sections[0]); }
+    return { scene: now.dataset.scene, p: Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - vh))), clear: words[sections.indexOf(now)].lastElementChild.getBoundingClientRect().bottom };
   };
 
   let shown = -1;

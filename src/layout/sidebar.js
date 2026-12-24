@@ -60,8 +60,7 @@ export function courseMap(currentId) {
 
   return el('nav', { class: 'dl', 'aria-label': 'Course chapters' },
     el('ol', { class: 'dl-top' },
-      el('li', { 'data-q': 'your progress dashboard' }, el('a', { href: '#dashboard', class: 'dl-link is-view', 'aria-current': currentId === 'dashboard' ? 'page' : null }, el('span', { class: 'dl-num' }, icon('chart')), el('span', { class: 'dl-title' }, 'Your progress'))),
-      el('li', { 'data-q': 'prologue the art of not looking' }, el('a', { href: '#prologue', class: 'dl-link', 'aria-current': currentId === 'prologue' ? 'page' : null }, el('span', { class: 'dl-num mono' }, '0'), el('span', { class: 'dl-title' }, 'Prologue: The Art of Not Looking')))),
+      el('li', { 'data-q': 'your progress dashboard' }, el('a', { href: '#dashboard', class: 'dl-link is-view', 'aria-current': currentId === 'dashboard' ? 'page' : null }, el('span', { class: 'dl-num' }, icon('chart')), el('span', { class: 'dl-title' }, 'Your progress')))),
     parts);
 }
 

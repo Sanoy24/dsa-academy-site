@@ -29,7 +29,7 @@ export default {
       id: 'data-structures', title: 'What a data structure is', label: 'essential',
       blocks: [
         { t: 'p', text: 'A **data structure** is a way of organising data in memory together with the operations it supports. The same values can be arranged in different ways, and each arrangement makes some questions cheap and others expensive.' },
-        { t: 'p', text: 'Take five names. Kept in the order people arrived, they form a list: adding a newcomer at the end is instant, but finding a particular name means scanning. Kept in alphabetical order, finding a name is fast (you saw why in the [Prologue](#prologue)), but adding a name in the middle means shifting everything after it. Kept in a `set`, checking whether a name is present is fast, but the set has no order at all, so "the third name" means nothing.' },
+        { t: 'p', text: 'Take five names. Kept in the order people arrived, they form a list: adding a newcomer at the end is instant, but finding a particular name means scanning. Kept in alphabetical order, finding a name is fast (look at the middle one, and half the names are ruled out at once), but adding a name in the middle means shifting everything after it. Kept in a `set`, checking whether a name is present is fast, but the set has no order at all, so "the third name" means nothing.' },
         { t: 'table', head: ['Arrangement', 'Cheap', 'Expensive'], rows: [
           ['List in arrival order', 'add at the end; get item by position', 'find a value; remove from the front'],
           ['Sorted list', 'find a value by halving; smallest and largest', 'insert or delete in the middle'],
@@ -172,7 +172,7 @@ export default {
       ['3', '', '', '', '·', '✓'],
       ['4', '', '', '', '', '·'],
     ], highlight: [[1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [4, 5]] }, caption: 'All-pairs duplicate check for $n = 5$. Row $i$, column $j$: each pair with $i < j$ is compared once. That is 4 + 3 + 2 + 1 = 10 = 5 · 4 / 2 comparisons.' },
-    { viz: 'halving-scale', state: { exp: 10 }, caption: 'From the Prologue: work that grows like $n$ against work that grows like $log n$. Growth rates, not machines, decide what is possible at scale.' },
+    { viz: 'halving-scale', state: { exp: 10 }, caption: 'Work that grows like $n$ against work that grows like $log n$. Growth rates, not machines, decide what is possible at scale.' },
   ],
 
   // F — code

@@ -1,18 +1,14 @@
-// Reader pages that are not full chapters: the prologue (a standalone page of blocks), the
-// "being written" state for chapters without content, loading and error states, and the
-// Previous/Next navigation shared with chapter pages.
+// Reader pages that are not full chapters: the "being written" state for chapters without
+// content, loading and error states, and the Previous/Next navigation shared with chapter pages.
 import { el, icon } from '../core/dom.js';
-import { inline } from '../render/inline.js';
-import { renderBlocks, placeNotes } from '../render/blocks.js';
 import { labelBadge, statusIcon } from '../ui/kit.js';
 import { progress } from '../core/progress.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const partOf = (c) => PARTS.find((p) => p.id === c.part);
-const words = (blocks) => JSON.stringify(blocks).split(/\s+/).length;
-const ORDER = ['prologue', ...CHAPTERS.map((c) => c.id)];
-const titleOf = (id) => id === 'prologue' ? 'Prologue: The Art of Not Looking' : chapterById.get(id).title;
-const numOf = (id) => id === 'prologue' ? 'Prologue' : chapterById.get(id).kind === 'assessment' ? 'Assessment' : `Chapter ${chapterById.get(id).num}`;
+const ORDER = CHAPTERS.map((c) => c.id);
+const titleOf = (id) => chapterById.get(id).title;
+const numOf = (id) => chapterById.get(id).kind === 'assessment' ? 'Assessment' : `Chapter ${chapterById.get(id).num}`;
 
 /** Previous / next in course order. */
 export function chapterNav(id) {
@@ -21,24 +17,11 @@ export function chapterNav(id) {
   const card = (to, dir) => el('a', { class: `nav-card is-${dir}`, href: `#${to}`, rel: dir },
     el('span', { class: 'label' }, dir === 'prev' ? 'Previous' : 'Next', ' · ', numOf(to)),
     el('span', { class: 'nav-title' }, titleOf(to)),
-    to !== 'prologue' && dir === 'next' ? el('span', { class: 'nav-blurb' }, chapterById.get(to).blurb) : null,
+    dir === 'next' ? el('span', { class: 'nav-blurb' }, chapterById.get(to).blurb) : null,
     el('span', { class: 'nav-arrow', 'aria-hidden': 'true' }, icon(dir === 'prev' ? 'back' : 'arrow')));
   return el('nav', { class: 'chapter-nav', 'aria-label': 'Chapter navigation' },
     prev ? card(prev, 'prev') : el('span'),
     next ? card(next, 'next') : el('span'));
-}
-
-export function renderPage(page) {
-  progress.visit(page.id);
-  const minutes = Math.max(3, Math.round(words(page.blocks) / 170));
-  return el('article', { class: 'article' },
-    el('header', { class: 'page-head' },
-      el('span', { class: 'label kicker' }, page.kicker),
-      el('h1', { class: 'page-title' }, page.title),
-      el('p', { class: 'dek' }, ...inline(page.dek)),
-      el('p', { class: 'byline' }, `${minutes} min read · interactive`)),
-    el('div', { class: 'prose' }, placeNotes(renderBlocks(page.blocks))),
-    el('footer', { class: 'page-foot' }, chapterNav(page.id)));
 }
 
 function head(c, extra) {

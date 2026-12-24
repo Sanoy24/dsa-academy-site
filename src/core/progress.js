@@ -60,8 +60,8 @@ export const progress = {
 
   visit(id) {
     state.last = id;
-    if (id !== 'prologue') chapter(id).visitedAt = Date.now();
-    commit(id === 'prologue' ? null : id);
+    chapter(id).visitedAt = Date.now();
+    commit(id);
   },
 
   /** Store the chapter's shape so status can be computed without loading the chapter file. */
