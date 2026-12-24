@@ -206,7 +206,7 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: RUN(['s', 'b', 'a', 'c', 't']), caption: 'The running example with the cheapest path to t highlighted: s → b → a → c → t, weight 7. BFS would choose s → a → t (2 edges, weight 10). The interactive Dijkstra visualizer is planned for Stage 4; these figures are static.' },
+    { diagram: RUN(['s', 'b', 'a', 'c', 't']), caption: 'The running example with the cheapest path to t highlighted: s → b → a → c → t, weight 7. BFS would choose s → a → t (2 edges, weight 10).' },
     { diagram: G(['s', 'a', 't', 'c', 'b'], [['s', 'b', 1], ['b', 'a', 2], ['a', 'c', 1], ['c', 't', 3]], ['s']), caption: 'The shortest-path tree: only the parent edges. Every vertex has one parent, and following parents from any vertex leads back to s along a shortest path.' },
     { diagram: A(['r:∞', 's:0', 't:2', 'x:6', 'y:5', 'z:3'], [1]), caption: 'DAG relaxation (listing 4): the vertices in topological order with their final distances from s. Each vertex is final before its out-edges are relaxed.' },
     { diagram: G(['s', 'a', 'b', 'c', 't'], [['s', 'a', 1], ['a', 'b', 2], ['b', 'c', -4], ['c', 'a', 1], ['c', 't', 1]], ['a', 'b', 'c']), caption: 'A negative cycle (a, b, c; weight −1). Relaxation never settles: every sweep lowers the estimates of a, b, c and t by 1 (listing 5).' },

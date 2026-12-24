@@ -191,7 +191,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: B(), caption: 'The running example, built by inserting 8, 3, 10, 1, 6, 14, 4, 7, 13. Its inorder 1 3 4 6 7 8 10 13 14 is sorted. The interactive BST visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'bst', caption: 'Search, insert, delete and inorder on a tree you build yourself. Before each step, predict which way the walk goes. In *Delete*, try the root (two children), and enter keys in sorted order to see the tree turn into a chain.' },
+    { diagram: B(), caption: 'The running example, built by inserting 8, 3, 10, 1, 6, 14, 4, 7, 13. Its inorder 1 3 4 6 7 8 10 13 14 is sorted.' },
     { diagram: B(['n8', 'n10', 'n14', 'n13']), caption: 'Searching for 13 (or inserting 12, which would become the left child of 13): every step discards one subtree. The path is the whole cost: $O(h)$.' },
     { diagram: B(['n6'], ['n4']), caption: 'After deleting 4 (a leaf), 6 has only a right child, 7. Deleting 6 next would splice 7 into 6\'s place as 3\'s right child.' },
     { diagram: { kind: 'tree', root: 'a', nodes: [

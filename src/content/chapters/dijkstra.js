@@ -188,7 +188,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: RUN(['s', 'b', 'a', 'c', 't']), caption: 'Dijkstra on the running example settles s 0, b 1, a 3, c 4, t 7 (highlighted: the shortest path to t). The interactive Dijkstra visualizer is planned for Stage 4; these figures are static.' },
+    { viz: 'dijkstra', caption: 'The running example, step by step. Before each pop, predict which vertex comes next and whether the entry is stale. Highlighted edges form the current shortest-path tree; try your own graph as well.' },
+    { diagram: RUN(['s', 'b', 'a', 'c', 't']), caption: 'Dijkstra on the running example settles s 0, b 1, a 3, c 4, t 7 (highlighted: the shortest path to t).' },
     { diagram: Q(['(4,a)', '(4,c)', '(6,c)', '(9,t)']), caption: 'The heap right after a is expanded, listed in pop order as (distance, vertex). (4, a) is stale (a was lowered to 3 and already expanded) and so is (6, c) (c was lowered to 4); both are skipped when popped.' },
     { diagram: G(NEG_NODES, NEG_EDGES, ['a', 't']), caption: 'The negative-edge counterexample. The textbook algorithm settles a at 1 and never revisits it after b reveals s → b → a of weight 0.' },
     { diagram: A(['s:0', 'b:1', 'a:3', 'c:4', 't:7'], [0, 1, 2, 3, 4]), caption: 'Settlement order: distances are non-decreasing, a consequence of the invariant with non-negative weights.' },

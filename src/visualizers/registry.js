@@ -11,6 +11,9 @@ import { mount as sorting } from './sorting.js';
 import { mount as graphSearch } from './graph-search.js';
 import { mount as linkedList } from './linked-list.js';
 import { mount as dpTable } from './dp-table.js';
+import { mount as heap } from './heap.js';
+import { mount as dijkstra } from './dijkstra.js';
+import { mount as bst } from './bst.js';
 
 const REGISTRY = {
   'find-game': findGame,
@@ -22,6 +25,9 @@ const REGISTRY = {
   'graph-search': graphSearch,
   'linked-list': linkedList,
   'dp-table': dpTable,
+  heap,
+  dijkstra,
+  bst,
 };
 
 export function mountViz(id, state) {

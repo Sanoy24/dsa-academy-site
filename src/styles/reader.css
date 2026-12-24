@@ -275,6 +275,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .gs-figure .dg-vertex.is-done { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
 .gs-figure .dg-vertex.is-wait { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 4 3; }
 .gs-figure .dg-edge.is-tree { stroke: var(--accent); stroke-width: 3; }
+.gs-figure .dg-edge.is-now { stroke: var(--mark); stroke-width: 3.5; }
 
 /* Linked list: arrows are redrawn each step; current is amber, the answer is green. */
 .ll-figure { display: flex; justify-content: center; }

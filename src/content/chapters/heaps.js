@@ -160,7 +160,8 @@ export default {
 
   // E — visuals
   visuals: [
-    { diagram: H(EX), caption: 'The running example `[1, 3, 2, 7, 4, 5, 6]` as a tree. The interactive heap visualizer arrives with the other visualizers; these figures are static.' },
+    { viz: 'heap', caption: 'Push, pop and heapify, step by step, with the tree and its array side by side. Before each swap, predict which two indices will trade places. In *Heapify*, watch how few levels most nodes can sink: that is why building a heap is $O(n)$.' },
+    { diagram: H(EX), caption: 'The running example `[1, 3, 2, 7, 4, 5, 6]` as a tree.' },
     { diagram: A(EX, [1, 3, 4]), caption: 'The same heap as an array: node 1 (value 3) and its children at 2·1 + 1 = 3 and 2·1 + 2 = 4.' },
     { diagram: H([1, 2, 3, 4, 8, 5, 6, 9, 7], [8]), caption: 'After pushing 1 into `[2, 4, 3, 7, 8, 5, 6, 9]`: the new item climbed from index 8 to the root, and 7, the value it displaced last, ended at index 8.' },
   ],

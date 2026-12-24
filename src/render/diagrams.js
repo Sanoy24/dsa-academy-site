@@ -109,7 +109,7 @@ function treeDiagram(d) {
   }
   for (const [id, p] of pos) {
     const { cx, cy } = P(p);
-    g.append(svg('circle', { cx, cy, r: R, class: `dg-vertex${tone(id)}${hl.has(id) ? ' is-hl' : ''}` }),
+    g.append(svg('circle', { cx, cy, r: R, 'data-id': id, class: `dg-vertex${tone(id)}${hl.has(id) ? ' is-hl' : ''}` }),
       svg('text', { x: cx, y: cy, class: `dg-label${tone(id)}`, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, byId.get(id).label));
   }
   return el('div', { class: 'dg-scroll' }, g);
@@ -121,7 +121,7 @@ function graphDiagram(d) {
   const at = new Map(d.nodes.map((id, i) => [id, { x: c + ring * Math.sin((2 * Math.PI * i) / n), y: c - ring * Math.cos((2 * Math.PI * i) / n) }]));
   const id = `ah-${Math.random().toString(36).slice(2, 7)}`;
   const g = svg('svg', { class: 'dg dg-svg', viewBox: `0 0 ${size} ${size}`, style: `max-width:${Math.min(size, 420)}px`, role: 'img', 'aria-label': `${d.directed ? 'directed ' : ''}graph with nodes ${d.nodes.join(', ')}` },
-    svg('defs', {}, svg('marker', { id, viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, svg('path', { d: 'M0 0 10 5 0 10z', class: 'dg-arrow' }))));
+    svg('defs', {}, svg('marker', { id, viewBox: '0 0 10 10', refX: 10, refY: 5, markerUnits: 'userSpaceOnUse', markerWidth: 10.5, markerHeight: 10.5, orient: 'auto-start-reverse' }, svg('path', { d: 'M0 0 10 5 0 10z', class: 'dg-arrow' }))));
   for (const [u, v, w] of d.edges) {
     const a = at.get(u), b = at.get(v);
     if (!a || !b) continue;
