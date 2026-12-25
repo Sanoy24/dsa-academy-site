@@ -83,7 +83,7 @@ export default {
       id: 'relaxation', title: 'Relaxation and the triangle inequality', label: 'essential',
       blocks: [
         { t: 'p', text: 'Every algorithm in this part keeps an **estimate** `dist[v]` for each vertex: $0$ for the source and $∞$ for everything else at the start. It improves the estimates with one operation, **relaxing** an edge $u → v$ of weight $w$:' },
-        { t: 'code', lang: 'python', code: `if dist[u] + w < dist[v]:      # is going through u better than what we know?
+        { t: 'code', lang: 'python', run: false, code: `if dist[u] + w < dist[v]:      # is going through u better than what we know?
     dist[v] = dist[u] + w
     parent[v] = u` },
         { t: 'p', text: 'An edge is **tense** when `dist[u] + w < dist[v]`, so relaxing it changes something. The algorithms differ only in **which edges they relax, in what order**. Two facts make any order safe and say when to stop.' },

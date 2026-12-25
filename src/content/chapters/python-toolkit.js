@@ -74,7 +74,7 @@ export default {
       blocks: [
         { t: 'p', text: 'A string is a contiguous array of characters, so `s[i]` and `len(s)` are $O(1)$. It is **immutable**: no operation changes a string, every "change" builds a new one. `s.upper()`, `s.replace(a, b)`, `s.strip()`, `s[::-1]`, `s + t` and `s[i:j]` all cost the length of the string they produce.' },
         { t: 'p', text: 'The consequence that matters most is **building a string piece by piece**. `s = s + piece` must copy all of `s` into a new string each time. After $k$ pieces of length 1, the copies have lengths $1, 2, …, k$: $O(k²)$ in total. The fix is to collect the pieces in a list and join once at the end:' },
-        { t: 'code', code: `parts = []
+        { t: 'code', run: false, code: `parts = []
 for word in words:
     parts.append(word.upper())     # O(1) amortized each
 result = " ".join(parts)           # O(total length), once` },
@@ -418,7 +418,7 @@ print(reverse_words("  the sky  is blue")) # blue is sky the`,
       title: 'Pricing each line', level: 'beginner',
       problem: [
         { t: 'p', text: 'Give the time of each line and of the whole function, for a list `a` of length $n$.' },
-        { t: 'code', code: `def summary(a):
+        { t: 'code', call: 'summary([3, 1, 2])', code: `def summary(a):
     total = sum(a)               # line 2
     biggest = max(a)             # line 3
     has_zero = 0 in a            # line 4
@@ -439,7 +439,7 @@ print(reverse_words("  the sky  is blue")) # blue is sky the`,
       title: 'The hidden quadratic: `in` on a list', level: 'easy',
       problem: [
         { t: 'p', text: 'This function returns the values of `a` that also occur in `b`. Find its complexity, and fix it.' },
-        { t: 'code', code: `def common(a, b):
+        { t: 'code', call: 'common([1, 2, 3], [2, 3, 4])', code: `def common(a, b):
     out = []
     for x in a:
         if x in b and x not in out:

@@ -60,7 +60,7 @@ export default {
           'To show a claim is **true** for all inputs, you need an **argument**: a reason that does not depend on which input you picked.',
         ] },
         { t: 'callout', tone: 'counterexample', title: 'A function that passes every obvious test', blocks: [
-          { t: 'code', code: `def find_max(a):
+          { t: 'code', call: 'find_max([3, 9, 2])', code: `def find_max(a):
     best = 0
     for x in a:
         if x > best:
@@ -112,7 +112,7 @@ export default {
           ['**Termination**', 'when the loop stops, the invariant *plus the reason it stopped* gives the postcondition', 'using the result'],
         ], caption: 'The three parts of an invariant proof. The third is the reason for choosing that invariant.' },
         { t: 'p', text: 'Here is a correct maximum function, with the invariant as a comment:' },
-        { t: 'code', code: `def find_max(a):            # precondition: a is non-empty
+        { t: 'code', call: 'find_max([3, 9, 2])', code: `def find_max(a):            # precondition: a is non-empty
     best = a[0]
     for i in range(1, len(a)):
         # Invariant: best == max(a[0..i-1])
@@ -151,7 +151,7 @@ export default {
           ['`while b > 0: a, b = b, a % b` (Euclid)', '$b$', '`a % b` is always less than $b$'],
         ], caption: 'Variants for common loops. Finding one is usually a matter of asking "what gets smaller?"' },
         { t: 'callout', tone: 'counterexample', title: 'A loop nobody can prove terminates', blocks: [
-          { t: 'code', code: `def collatz_steps(n):
+          { t: 'code', call: 'collatz_steps(6)', code: `def collatz_steps(n):
     steps = 0
     while n != 1:
         n = n // 2 if n % 2 == 0 else 3 * n + 1
@@ -173,7 +173,7 @@ export default {
           '**Maintenance** forces the body. Look at `a[i]`. If it is odd, it already belongs at the end of the odd region: just advance `i`. If it is even, swap it with `a[w]` (the first odd element, or `a[i]` itself if the odd region is empty), then advance both `w` and `i`.',
           '**Termination** forces the loop bound: stop when the unseen region is empty, $i = n$. The invariant then says the list is evens followed by odds.',
         ] },
-        { t: 'code', code: `def evens_first(a):
+        { t: 'code', call: 'evens_first([1, 2, 3, 4])', code: `def evens_first(a):
     w = 0
     for i in range(len(a)):
         # Invariant: a[:w] all even, a[w:i] all odd
@@ -192,7 +192,7 @@ export default {
         { t: 'p', text: 'A proof on paper can have a mistake, and code can drift from its proof. Two cheap tools connect them.' },
         { t: 'h', text: 'Assertions' },
         { t: 'p', text: '`assert condition, message` raises `AssertionError` if the condition is false. Putting the invariant in an `assert` at the top of the loop turns your proof into a check that runs on every iteration of every test:' },
-        { t: 'code', code: `for i in range(1, len(a)):
+        { t: 'code', run: false, code: `for i in range(1, len(a)):
     assert best == max(a[:i]), (i, best)     # the invariant, checked
     if a[i] > best:
         best = a[i]` },
@@ -435,7 +435,7 @@ print(evens_first([2, 4, 1, 6, 7, 8]))   # [2, 4, 6, 8, 7, 1]`,
       title: 'A loop invariant for summing a list', level: 'easy',
       problem: [
         { t: 'p', text: 'Prove that this returns the sum of `a` for every list `a`, including the empty list.' },
-        { t: 'code', code: `def total(a):
+        { t: 'code', call: 'total([1, 2, 3])', code: `def total(a):
     s = 0
     i = 0
     while i < len(a):
@@ -786,7 +786,7 @@ print(evens_first([2, 4, 1, 6, 7, 8]))   # [2, 4, 6, 8, 7, 1]`,
         why: '$hi − lo + 1$ is the number of remaining candidates: a non-negative integer inside the loop, and each update moves `lo` above `mid` or `hi` below it, so it falls by at least 1. ($hi − lo$ also works: it is at least −1 and decreases, so shift it by one.)' },
     ],
     mcqs: [
-      { type: 'mcq', id: 'mcq-sum-invariant', prompt: [{ t: 'p', text: 'Which invariant proves this returns the sum of `a`?' }, { t: 'code', code: `s = 0
+      { type: 'mcq', id: 'mcq-sum-invariant', prompt: [{ t: 'p', text: 'Which invariant proves this returns the sum of `a`?' }, { t: 'code', run: false, code: `s = 0
 for i in range(len(a)):
     s += a[i]` }], options: [
         { text: 'At the start of each iteration, `s == sum(a[:i])`.', correct: true, why: 'True initially ($i = 0$, `s = 0`), kept by each `s += a[i]`, and at exit ($i = len(a)$) it is the sum of the whole list.' },

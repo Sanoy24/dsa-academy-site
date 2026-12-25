@@ -80,7 +80,7 @@ export default {
       id: 'middle', title: 'Finding the middle, and which middle', label: 'essential',
       blocks: [
         { t: 'p', text: 'An odd-length list has one middle node. An even-length list has two candidates, and different problems need different ones. Two loop conditions give the two answers (listing 1):' },
-        { t: 'code', lang: 'python', code: `# second middle: index n // 2
+        { t: 'code', lang: 'python', run: false, code: `# second middle: index n // 2
 slow = fast = head
 while fast and fast.next:
     slow = slow.next
@@ -110,7 +110,7 @@ while fast.next and fast.next.next:
         { t: 'p', text: 'A list whose walk never reaches `None` has a **rho shape** (like the Greek letter ρ): a **tail** of $μ$ nodes ($x[0] … x[μ−1]$, possibly none) followed by a **cycle** of $λ$ nodes ($x[μ] … x[μ+λ−1]$), after which the walk returns to $x[μ]$. A list of $n$ nodes has $μ + λ = n$.' },
         { t: 'figure', diagram: RHO(['1', '2', '3', '4', '5', '6'], 2, ['3']), caption: 'A rho-shaped list: `1 → 2 → 3 → 4 → 5 → 6`, and 6 links back to 3. Tail length $μ = 2$ (nodes 1 and 2), cycle length $λ = 4$ (nodes 3, 4, 5, 6). The highlighted node 3 is the cycle start $x[μ]$.' },
         { t: 'p', text: '**The simple method** keeps a set of visited nodes and stops at the first node seen twice: $O(n)$ time and $O(n)$ memory. **Floyd\'s method** (listing 2) moves `slow` one step and `fast` two steps, and reports a cycle if they ever stand on the same node; if `fast` reaches `None`, there is no cycle.' },
-        { t: 'code', lang: 'python', code: `slow = fast = head
+        { t: 'code', lang: 'python', run: false, code: `slow = fast = head
 while fast and fast.next:
     slow = slow.next
     fast = fast.next.next

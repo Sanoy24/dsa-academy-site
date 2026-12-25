@@ -183,7 +183,7 @@ print(deep)      # [[1, 2], [3, 4]]: fully independent`, caption: 'The shallow c
 
 print(add_item("a"))   # ['a']
 print(add_item("b"))   # ['a', 'b']: the same list again`, caption: 'The second call "remembers" the first.' },
-        { t: 'code', code: `def add_item(item, items=None):
+        { t: 'code', call: '[add_item(1), add_item(2)]', code: `def add_item(item, items=None):
     if items is None:
         items = []                     # a new list on every call
     items.append(item)
@@ -826,7 +826,7 @@ for x in nums:
           { input: 'make_grid(0, 5, 1)', expected: '[]' },
         ] },
       { id: 'ex-safe-append',
-        prompt: [{ t: 'p', text: 'This function has a mutable default argument. Fix it so that each call without `bucket` starts from a new empty list, while a caller-provided list is still appended to.' }, { t: 'code', code: `def collect(item, bucket=[]):
+        prompt: [{ t: 'p', text: 'This function has a mutable default argument. Fix it so that each call without `bucket` starts from a new empty list, while a caller-provided list is still appended to.' }, { t: 'code', run: false, code: `def collect(item, bucket=[]):
     bucket.append(item)
     return bucket` }],
         starterCode: `def collect(item, bucket=[]):
@@ -846,7 +846,7 @@ for x in nums:
       id: 'memory-and-references/copy-random-list', title: 'Copy a list with random pointers', level: 'medium', patterns: ['hash-counting', 'linked-list'],
       statement: [
         { t: 'p', text: 'Each node of a chain has a value, a `next` reference to the following node (or `None`), and a `random` reference to *any* node in the chain (or `None`):' },
-        { t: 'code', code: `class Node:
+        { t: 'code', run: false, code: `class Node:
     def __init__(self, val, next=None, random=None):
         self.val = val
         self.next = next

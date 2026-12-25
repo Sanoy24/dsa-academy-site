@@ -378,7 +378,7 @@ print(worst)                                # 3`,
       title: 'Counterexample: when a nested loop really is quadratic', level: 'hard',
       problem: [
         { t: 'p', text: 'Both functions below have a `while` inside a `for`. One is $O(n)$, one is $Θ(n²)$. Decide which, and prove it with the "consumed resource" test.' },
-        { t: 'code', code: `def f(a):                        # version A
+        { t: 'code', call: 'f([3, 1, 2])', code: `def f(a):                        # version A
     stack = []
     for x in a:
         while stack and stack[-1] < x:

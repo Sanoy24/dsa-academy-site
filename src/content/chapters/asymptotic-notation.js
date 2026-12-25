@@ -138,7 +138,7 @@ export default {
           ['**Average case**', '$T_avg(n) = Σ Pr(x) · T(x)$ over $x ∈ I_n$', 'the typical cost, *under an assumed distribution of inputs*'],
         ], caption: 'Three functions of $n$. Each is a perfectly ordinary function that can be bounded with $O$, $Ω$ or $Θ$.' },
         { t: 'h', text: 'Linear search, all three cases' },
-        { t: 'code', code: `def index_of(a, target):
+        { t: 'code', call: 'index_of([3, 9, 2], 9)', code: `def index_of(a, target):
     for i in range(len(a)):
         if a[i] == target:      # count these comparisons
             return i
@@ -159,7 +159,7 @@ export default {
       id: 'bounds-vs-cases', title: 'Bounds and cases are independent', label: 'essential',
       blocks: [
         { t: 'p', text: 'Here is the most common confusion in the whole subject: "Big O is the worst case, Omega is the best case, Theta is the average case." **This is false.** $O$, $Ω$, $Θ$ are *kinds of bound*; best, worst, average are *functions being bounded*. Every combination makes sense. Take a function with very different best and worst cases:' },
-        { t: 'code', code: `def has_duplicate(a):
+        { t: 'code', call: 'has_duplicate([1, 2, 1])', code: `def has_duplicate(a):
     for i in range(len(a)):
         for j in range(i + 1, len(a)):
             if a[i] == a[j]:        # count these comparisons

@@ -11,9 +11,10 @@ let uid = 0;
 /**
  * A collapsed "write and run" block. The editor is built when first opened.
  * @param {{ key: string, summary: string, starter: string|(() => Promise<string>),
- *           tests?: {input: string, expected: string}[], onRun?: (r: {passed: boolean, edited: boolean}) => void }} opts
+ *           tests?: {input: string, expected: string}[], call?: string,
+ *           onRun?: (r: {passed: boolean, edited: boolean}) => void }} opts  `call` pre-fills "Try your own call"
  */
-export function playground({ key, summary, starter, tests = [], onRun }) {
+export function playground({ key, summary, starter, tests = [], call, onRun }) {
   const body = el('div', { class: 'pg' });
   const d = disclosure({ summary, body, className: 'solution pg-wrap' });
   let built = false;
@@ -22,7 +23,7 @@ export function playground({ key, summary, starter, tests = [], onRun }) {
     built = true;
     try {
       const code = typeof starter === 'function' ? await starter() : starter;
-      body.append(...build({ key, starter: code, tests, onRun }));
+      body.append(...build({ key, starter: code, tests, sample: call, onRun }));
     } catch (e) {
       console.error(e);
       built = false;
@@ -32,7 +33,7 @@ export function playground({ key, summary, starter, tests = [], onRun }) {
   return d;
 }
 
-function build({ key, starter, tests, onRun }) {
+function build({ key, starter, tests, sample = '', onRun }) {
   const n = ++uid;
   const store = codeStore(key);
   const saved = storage.get(store);
@@ -48,6 +49,7 @@ function build({ key, starter, tests, onRun }) {
 
   const callId = `pg-call-${n}`;
   const call = el('input', { id: callId, class: 'pg-call', type: 'text', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', placeholder: tests[0]?.input ?? 'for example: f([1, 2, 3])' });
+  call.value = sample;
   const status = el('p', { class: 'pg-status', 'aria-live': 'polite' });
   const output = el('div', { class: 'pg-output' });
   const runBtn = el('button', { class: 'btn btn-primary', type: 'button' }, tests.length ? 'Run tests' : 'Run');
@@ -64,7 +66,8 @@ function build({ key, starter, tests, onRun }) {
           : fraction === 1 ? 'Starting Python…' : `Loading Python…${at}`;
       });
       const passed = res.tests.filter((t) => t.ok).length;
-      status.textContent = res.error ? 'Your code raised an error.' : tests.length ? `${passed} of ${tests.length} tests pass.` : 'Finished.';
+      status.textContent = res.error ? 'Your code raised an error.' : tests.length ? `${passed} of ${tests.length} tests pass.` : res.call == null && !res.out ? `Finished. Nothing was printed: ${/^def /m.test(code) ? 'type a call to your function above, or ' : ''}add a print().`
+        : 'Finished.';
       output.replaceChildren(...report(res, tests, call.value.trim()));
       if (!res.error) onRun?.({ passed: tests.length > 0 && passed === tests.length, edited: code !== starter });
     } catch (e) {
@@ -87,10 +90,10 @@ function build({ key, starter, tests, onRun }) {
 }
 
 function report(res, tests, call) {
-  const block = (title, text, tone = '') => el('div', { class: 'pg-block' }, el('span', { class: 'label' }, title), el('pre', { class: `pg-pre ${tone}` }, text));
+  const block = (title, text, tone = '', code = '') => el('div', { class: 'pg-block' }, el('span', { class: `label ${code}`.trim() }, title), el('pre', { class: `pg-pre ${tone}` }, text));
   return [
     res.error ? block('Error', res.error, 'bad') : null,
-    res.call != null ? block(call, res.call) : null,
+    res.call != null ? block(call, res.call, '', 'is-code') : null,
     res.out ? block('Printed output', res.out) : null,
     res.tests.length ? el('ul', { class: 'pg-tests' }, res.tests.map((t, i) => el('li', { class: t.ok ? 'is-pass' : 'is-fail' },
       el('span', { class: 'pg-mark', 'aria-hidden': 'true' }, t.ok ? icon('check') : '×'),

@@ -402,7 +402,7 @@ for n in (1_000, 1_000_000):
       title: 'Code → recurrence → answer: two binary searches', level: 'beginner',
       problem: [
         { t: 'p', text: 'Write and solve the recurrence for each version, for a sorted list of length $n$, in the worst case.' },
-        { t: 'code', code: `def bs(a, x, lo, hi):              # version A: indices
+        { t: 'code', call: 'bs([1, 3, 5, 7], 5, 0, 3)', code: `def bs(a, x, lo, hi):              # version A: indices
     if lo > hi:
         return -1
     mid = (lo + hi) // 2

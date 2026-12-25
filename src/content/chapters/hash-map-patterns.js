@@ -74,7 +74,7 @@ export default {
       id: 'complement', title: 'Complement lookup: check before you insert', label: 'essential',
       blocks: [
         { t: 'p', text: 'Two sum asks for $i < j$ with $aᵢ + aⱼ = t$. For each $j$, the partner it needs is the **complement** $t − aⱼ$, and the question is "has the complement appeared at an index before $j$?". The map holds exactly the items before $j$ if, at each step, you **look up first and insert second**:' },
-        { t: 'code', lang: 'python', code: `for j, x in enumerate(nums):
+        { t: 'code', lang: 'python', run: false, code: `for j, x in enumerate(nums):
     if target - x in seen:      # 1. partners among indices < j
         ...
     seen[x] = j                 # 2. only now does x become a partner` },

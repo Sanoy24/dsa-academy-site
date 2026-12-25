@@ -4,6 +4,7 @@ import { inline } from './inline.js';
 import { renderDiagram } from './diagrams.js';
 import { mountViz } from '../visualizers/registry.js';
 import { codePanel, labelBadge } from '../ui/kit.js';
+import { playground } from '../playground/playground.js';
 
 const CALLOUT_LABEL = { note: 'Note', tip: 'Tip', warning: 'Careful', proof: 'Why it works', interview: 'In interviews', counterexample: 'Counterexample' };
 
@@ -20,7 +21,7 @@ function renderBlock(b, h) {
     case 'p': return el('p', {}, ...inline(b.text));
     case 'h': return el(`h${Math.min(h, 4)}`, { id: b.id ?? null, class: 'block-h' }, ...inline(b.text), b.label ? labelBadge(b.label) : null);
     case 'list': return el(b.ordered ? 'ol' : 'ul', {}, b.items.map((i) => el('li', {}, ...inline(i))));
-    case 'code': return el('figure', { class: 'block-code' }, codePanel(b.code, { lang: b.lang ?? 'python', highlight: b.highlight }), b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
+    case 'code': return snippet(b);
     case 'figure': return el('figure', { class: 'block-figure' }, el('div', { class: 'figure-surface' }, renderDiagram(b.diagram)), b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
     case 'formula': return el('div', { class: 'formula', role: 'math' }, b.text);
     case 'table': return el('div', { class: `table-wrap${isRoomy(b) ? ' roomy' : ''}` }, el('table', { class: stacks(b) ? 'stack' : null },
@@ -35,6 +36,23 @@ function renderBlock(b, h) {
     case 'viz': return el('figure', { class: `block-viz${b.wide ? ' wide' : ''}` }, mountViz(b.id, b.state ?? {}), b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
     default: return el('p', { class: 'block-error' }, `Unknown block type "${b.t}"`);
   }
+}
+
+function snippet(b) {
+  const lang = b.lang ?? 'python';
+  return el('figure', { class: 'block-code' },
+    codePanel(b.code, { lang, highlight: b.highlight }),
+    b.caption ? el('figcaption', {}, ...inline(b.caption)) : null,
+    lang === 'python' && b.run !== false
+      ? playground({ key: `snippet/${hash(b.code)}`, summary: 'Run or change this code', starter: b.code, call: b.call })
+      : null);
+}
+
+/** A short, stable name for a snippet's saved edits (FNV-1a); changing the snippet starts afresh. */
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
 }
 
 const isLong = (c) => String(c).length > 60;

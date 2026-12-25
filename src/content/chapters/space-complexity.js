@@ -72,7 +72,7 @@ export default {
       id: 'peak', title: 'Space is a peak, not a total', label: 'essential',
       blocks: [
         { t: 'p', text: 'Time accumulates: every step ever taken counts. Memory does not: once an object is no longer reachable, its memory is released and can be reused. In CPython this happens immediately, through **reference counting**: every object counts the references to it, and when that count drops to zero the object is freed on the spot. So what matters is the largest amount alive **at the same time**.' },
-        { t: 'code', code: `def row_sums(n):
+        { t: 'code', call: 'row_sums(3)', code: `def row_sums(n):
     best = 0
     for i in range(n):
         row = [i * j for j in range(n)]   # a new list of n numbers
@@ -91,7 +91,7 @@ export default {
         { t: 'p', text: '[Chapter 2](#how-programs-run) described the **call stack**: each function call gets a **frame** holding its local variables and where to return to, the frame is pushed when the call starts and popped when it returns. A function calling another keeps its own frame while it waits. So the memory used by calls is' },
         { t: 'formula', text: 'stack space  =  (maximum number of calls active at once)  ×  (space per frame)', caption: 'The maximum number of active calls is the depth of nesting.' },
         { t: 'p', text: 'Most of the time the depth is a small constant (`main` calls `solve`, which calls `helper`), and the stack can be ignored. It matters when a function calls **itself**, which is called **recursion**. [Recursion](#recursion) teaches it properly; here we only need one example, to count its frames:' },
-        { t: 'code', code: `def sum_to(n):
+        { t: 'code', call: 'sum_to(5)', code: `def sum_to(n):
     """1 + 2 + ... + n, computed by calling itself on a smaller n."""
     if n == 0:
         return 0
@@ -108,7 +108,7 @@ export default {
       id: 'in-place', title: 'In-place algorithms', label: 'essential',
       blocks: [
         { t: 'p', text: 'An **in-place** algorithm transforms its input using only $O(1)$ auxiliary space (some authors allow $O(log n)$, for a recursion stack). It rearranges or overwrites the input instead of building a new structure. Reversing a list is the standard example:' },
-        { t: 'code', code: `def reverse_in_place(a):
+        { t: 'code', call: 'reverse_in_place([1, 2, 3])', code: `def reverse_in_place(a):
     i, j = 0, len(a) - 1
     while i < j:
         a[i], a[j] = a[j], a[i]     # swap the two ends
@@ -339,7 +339,7 @@ print(a, alias, alias is a)          # [4, 3, 2, 1] [4, 3, 2, 1] True`,
       title: 'Four functions, four space bounds', level: 'beginner',
       problem: [
         { t: 'p', text: 'Give the auxiliary space of each function for a list `a` of length $n$, and say whether the output should count.' },
-        { t: 'code', code: `def total(a):
+        { t: 'code', call: 'all_pairs([1, 2, 3])', code: `def total(a):
     s = 0
     for x in a:
         s += x
@@ -368,7 +368,7 @@ def median(a):
       title: 'Peak versus total allocation', level: 'easy',
       problem: [
         { t: 'p', text: '`lines` is a list of $n$ strings, with $L$ characters in total and at most $k$ characters per line. What is the auxiliary space of this function?' },
-        { t: 'code', code: `def longest_word(lines):
+        { t: 'code', call: 'longest_word(["a bb", "ccc d"])', code: `def longest_word(lines):
     best = ""
     for line in lines:
         words = line.split()        # a new list of new strings
@@ -390,7 +390,7 @@ def median(a):
       title: 'Counting stack frames', level: 'medium',
       problem: [
         { t: 'p', text: 'Find the stack space of each function. Which one fails with `RecursionError` for $n = 10⁶$?' },
-        { t: 'code', code: `def sum_to(n):
+        { t: 'code', call: 'bits(10)', code: `def sum_to(n):
     if n == 0:
         return 0
     return n + sum_to(n - 1)
@@ -414,7 +414,7 @@ def bits(n):
       title: 'The hidden quadratic: slices in recursion', level: 'hard',
       problem: [
         { t: 'p', text: 'Analyse the time and space of this recursive maximum, then fix it so that it uses $O(n)$ time and no copies.' },
-        { t: 'code', code: `def rmax(a):
+        { t: 'code', call: 'rmax([3, 9, 2])', code: `def rmax(a):
     """Largest element of a non-empty list."""
     if len(a) == 1:
         return a[0]

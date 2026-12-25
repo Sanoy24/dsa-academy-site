@@ -318,7 +318,7 @@ print(sum_squares([1, 2]))` },
       title: 'Counting steps and estimating time', level: 'medium',
       problem: [
         { t: 'p', text: 'Count the basic steps under the RAM model, then estimate the time in Python for $n = 10⁷$.' },
-        { t: 'code', code: `total = 0
+        { t: 'code', run: false, code: `total = 0
 for i in range(n):
     total += i * i` },
       ],
@@ -335,7 +335,7 @@ for i in range(n):
       title: 'Why building a string with + can be quadratic', level: 'hard',
       problem: [
         { t: 'p', text: 'This builds a string of $n$ characters. Under the RAM model, counting every character copied, how much work does it do?' },
-        { t: 'code', code: `s = ""
+        { t: 'code', run: false, code: `s = ""
 for i in range(n):
     s = s + "x"` },
       ],

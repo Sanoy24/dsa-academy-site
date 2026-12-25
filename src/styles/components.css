@@ -253,6 +253,8 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 .pg-block { display: grid; gap: var(--space-1); min-width: 0; }
 .pg-pre { margin: 0; max-height: 320px; overflow: auto; padding: var(--space-3) var(--space-4); font: 400 var(--ui-xs)/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border-radius: var(--radius-2); }
 .pg-pre.bad { background: var(--bad-soft); }
+/* A call is code: Python is case-sensitive, so it is not set in capitals like other labels. */
+.pg-block .label.is-code { font-family: var(--font-mono); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
 .pg-tests { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-2); }
 .pg-tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) var(--space-4); font: 400 var(--ui-sm)/1.6 var(--font-ui); }
 .pg-tests li + li { border-top: 1px solid var(--line); }

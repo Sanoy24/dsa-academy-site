@@ -50,7 +50,7 @@ export default {
           '**Unambiguous**: each step has exactly one meaning, so two people (or a computer) following it get the same result.',
         ] },
         { t: 'p', text: 'The first property is the one beginners skip. Here is a function that passes every test most people would write first.' },
-        { t: 'code', code: `def find_max(nums):
+        { t: 'code', call: 'find_max([3, 9, 2])', code: `def find_max(nums):
     best = 0
     for x in nums:
         if x > best:
@@ -91,7 +91,7 @@ export default {
         { t: 'p', text: 'Here is the opening story as code. Given a list of numbers, is any value repeated?' },
         { t: 'p', text: 'The all-pairs method makes up to $n(n − 1)/2$ comparisons, which is $O(n²)$. Notice what the inner loop really asks: *"have I seen this value before?"* It answers by searching, one by one, through everything seen so far.' },
         { t: 'p', text: 'A `set` answers exactly that question in one step on average. So keep a set of values seen so far; for each new value, ask the set, then add the value.' },
-        { t: 'code', code: `def contains_duplicate(nums):
+        { t: 'code', call: 'contains_duplicate([1, 2, 3, 1])', code: `def contains_duplicate(nums):
     seen = set()
     for x in nums:
         if x in seen:      # one lookup, not a scan

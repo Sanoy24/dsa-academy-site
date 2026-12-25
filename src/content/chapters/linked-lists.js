@@ -46,7 +46,7 @@ print(head.next.next.next)                           # None` },
         { t: 'p', text: '`next` stores a **reference**, not a copy ([Memory and References](#memory-and-references)). `a = head.next` makes `a` a second name for the node holding 7; changing `a.val` changes what `head.next.val` reads. This aliasing is what makes linked lists work, and it is also where the bugs come from.' },
         { t: 'h', text: 'Traversal' },
         { t: 'p', text: 'Almost every linked-list function contains the same loop: start a cursor at the head and follow `next` until it becomes `None`.' },
-        { t: 'code', code: `def to_list(head):
+        { t: 'code', run: false, code: `def to_list(head):
     out = []
     cur = head                  # a second name for the head; head itself is not changed
     while cur is not None:      # stop after the last node
@@ -87,12 +87,12 @@ print(to_list(None))                                    # []` },
         { t: 'p', text: 'Every change to a linked list is a small number of reference assignments. The one rule: **a reference you overwrite is gone, so save anything you still need first.** Draw the boxes and arrows before you write the code, and number the assignments.' },
         { t: 'h', text: 'Insert after a node' },
         { t: 'p', text: 'To insert `new` after `node`, `new` must point to what `node` pointed to, and then `node` must point to `new`. The order is forced:' },
-        { t: 'code', code: `new = ListNode(x)
+        { t: 'code', run: false, code: `new = ListNode(x)
 new.next = node.next      # 1. new points at the rest of the list
 node.next = new           # 2. node points at new` },
         { t: 'p', text: '**Counterexample: the wrong order.** `node.next = new` first overwrites the only reference to the rest of the list. Then `new.next = node.next` sets `new.next` to `new` itself: the rest of the list is lost (and garbage-collected), and `new` points at itself, so any traversal loops forever. Worked example 1 traces both.' },
         { t: 'h', text: 'Delete the node after a node' },
-        { t: 'code', code: `node.next = node.next.next   # skip over the deleted node` },
+        { t: 'code', run: false, code: `node.next = node.next.next   # skip over the deleted node` },
         { t: 'p', text: 'One assignment: the predecessor now points past the deleted node, which nothing references any more. This needs the **predecessor**. To delete a node in a singly linked list you must stop one node early, which is why deletion loops look at `cur.next.val` rather than `cur.val`.' },
         { t: 'h', text: 'Reverse a list in place' },
         { t: 'p', text: 'Reversal flips every `next` reference. Walking forwards with `cur`, you want `cur.next = prev`, but that overwrites the only way forward, so save it first. Three references are needed: `prev` (the reversed part), `cur` (the node being flipped) and `nxt` (the rest).' },
@@ -125,7 +125,7 @@ node.next = new           # 2. node points at new` },
         { t: 'p', text: 'Without the dummy you need a separate loop that strips matching nodes from the front, then the general loop, and an `if head is None` check in between. Each special case is a place for a bug. The dummy costs one node and removes all of them.' },
         { t: 'h', text: 'Two sentinels for a doubly linked list' },
         { t: 'p', text: 'A doubly linked list with a sentinel at **each** end (`head` before the first real node, `tail` after the last) never has a `None` neighbour for a real node. Inserting between two nodes and removing a node are then the same four or two assignments everywhere:' },
-        { t: 'code', code: `# remove node (not a sentinel) from a doubly linked list: O(1)
+        { t: 'code', run: false, code: `# remove node (not a sentinel) from a doubly linked list: O(1)
 node.prev.next = node.next
 node.next.prev = node.prev` },
         { t: 'p', text: 'This is the operation singly linked lists cannot do in $O(1)$, and it is why doubly linked lists with sentinels appear inside LRU caches ([Designing Data Structures](#data-structure-design)): a hash map finds the node in $O(1)$, and the list unlinks it and moves it to the front in $O(1)$.' },

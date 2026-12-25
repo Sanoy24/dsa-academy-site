@@ -41,7 +41,7 @@ export default {
           '**Progress**: every recursive call is on an input strictly closer to a base case, so the chain of calls must reach one.',
         ] },
         { t: 'p', text: 'The factorial $n! = 1 × 2 × … × n$ (with $0! = 1$) has a recursive description: $0! = 1$, and $n! = n × (n − 1)!$ for $n ≥ 1$. The code says the same thing:' },
-        { t: 'code', code: `def fact(n):
+        { t: 'code', call: 'fact(5)', code: `def fact(n):
     """n! for an integer n >= 0."""
     if n == 0:                  # base case
         return 1
@@ -87,7 +87,7 @@ export default {
           '**Smaller:** `n // 10` drops the last digit (`4071 // 10 = 407`).',
           '**Combine:** if `count_digits(n // 10)` correctly returns the digits of `407`, which is 3, then `4071` has one more: `1 + count_digits(n // 10)`.',
         ] },
-        { t: 'code', code: `def count_digits(n):
+        { t: 'code', call: 'count_digits(4096)', code: `def count_digits(n):
     """Number of decimal digits of an integer n >= 0."""
     if n < 10:
         return 1
@@ -841,7 +841,7 @@ print(is_even(4), is_odd(4), is_even(7))`, answer: 'True False False',
         { text: '$Θ(n log n)$', correct: false, why: 'Each call does $O(1)$ multiplications; the number of calls is $Θ(n)$, not $n log n$.' },
         { text: '$Θ(n²)$', correct: false, why: 'The recursion tree has about $n$ nodes in total, each doing constant work.' },
       ] },
-      { type: 'mcq', id: 'mcq-missing-return', prompt: [{ t: 'p', text: 'What does `find([4, 7, 9], 9)` return?' }, { t: 'code', code: `def find(a, x, i=0):
+      { type: 'mcq', id: 'mcq-missing-return', prompt: [{ t: 'p', text: 'What does `find([4, 7, 9], 9)` return?' }, { t: 'code', run: false, code: `def find(a, x, i=0):
     if i == len(a):
         return -1
     if a[i] == x:
@@ -852,7 +852,7 @@ print(is_even(4), is_odd(4), is_even(7))`, answer: 'True False False',
         { text: '`-1`', correct: false, why: '`-1` is returned only when the search reaches the end without a match, and even then the outer calls discard it.' },
         { text: 'It raises `RecursionError`.', correct: false, why: 'The recursion terminates: `i` increases toward `len(a)`.' },
       ] },
-      { type: 'mcq', id: 'mcq-default-list', prompt: [{ t: 'p', text: 'Why does `collect` misbehave on its second top-level call?' }, { t: 'code', code: `def collect(x, out=[]):
+      { type: 'mcq', id: 'mcq-default-list', prompt: [{ t: 'p', text: 'Why does `collect` misbehave on its second top-level call?' }, { t: 'code', run: false, code: `def collect(x, out=[]):
     if isinstance(x, list):
         for item in x:
             collect(item, out)

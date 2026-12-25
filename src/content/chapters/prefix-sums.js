@@ -104,7 +104,7 @@ export default {
       id: 'difference', title: 'Difference arrays: range updates in O(1)', label: 'essential',
       blocks: [
         { t: 'p', text: 'The reverse problem: start with an array, apply $q$ updates "add $v$ to every item of `a[l..r]`", and read the result once at the end. Doing each update item by item is $O(n)$ per update. A **difference array** stores how each item differs from the one before: $D[0] = a[0]$ and $D[i] = a[i] − a[i − 1]$. Then $a$ is the prefix sum of $D$ ($a[i] = D[0] + … + D[i]$, telescoping), and a range update changes only **two** entries of $D$:' },
-        { t: 'code', lang: 'python', code: `D[l] += v          # from l on, every item is v higher than before
+        { t: 'code', lang: 'python', run: false, code: `D[l] += v          # from l on, every item is v higher than before
 D[r + 1] -= v      # from r + 1 on, cancel it again (D has n + 1 slots)` },
         { t: 'callout', tone: 'proof', title: 'Why two changes are enough', blocks: [
           { t: 'p', text: 'After the update, rebuild by prefix sums: $a′[i] = D′[0] + … + D′[i]$. For $i < l$ neither changed entry is included: $a′[i] = a[i]$. For $l ≤ i ≤ r$ the sum includes $D[l] + v$ but not $D[r + 1] − v$: $a′[i] = a[i] + v$. For $i > r$ it includes both: $a′[i] = a[i] + v − v = a[i]$. That is exactly "add $v$ to `a[l..r]`". Updates add up independently, so any number of them can be recorded before one rebuild. ∎' },

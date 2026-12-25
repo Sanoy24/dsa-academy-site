@@ -65,7 +65,7 @@ export default {
         { t: 'p', text: 'The classic binary search from [Chapter 5](#correctness-and-invariants) answers "is $x$ in the array, and where?". With duplicates it returns **some** occurrence, not a specific one. Most real questions are more precise: the first occurrence, the number of occurrences, where to insert $x$ to keep the array sorted, the largest value not above $x$. One reformulation answers all of them.' },
         { t: 'p', text: 'A **predicate** `pred(i)` (a function returning `True` or `False`) is **monotone** on a range of indices if it is `False` for a (possibly empty) prefix and `True` for the rest: `F F F … F T T … T`. Binary search finds the **boundary**: the first index where it is `True`.' },
         { t: 'figure', diagram: A(['F', 'F', 'F', 'T', 'T', 'T', 'T'], { lo: 0, hi: 7 }, [3]), caption: '`pred(i) = a[i] >= 4` on `a = [1, 2, 3, 4, 4, 6, 9]`. The answer is the first `T`, index 3. `hi = 7 = len(a)` is a valid answer meaning "no `T` at all".' },
-        { t: 'code', lang: 'python', code: `def first_true(lo, hi, pred):
+        { t: 'code', lang: 'python', call: 'first_true(0, 10, lambda i: i * i >= 20)', code: `def first_true(lo, hi, pred):
     """Smallest i in [lo, hi) with pred(i), or hi if there is none."""
     while lo < hi:
         mid = (lo + hi) // 2

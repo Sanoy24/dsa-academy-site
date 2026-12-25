@@ -69,7 +69,7 @@ export default {
       id: 'longest', title: 'The longest valid window', label: 'essential',
       blocks: [
         { t: 'p', text: 'Many window conditions have this property: **if a window is valid, every window inside it is valid too** ("at most $k$ distinct values", "no repeated character", "at most $k$ zeros", "sum ≤ $S$ with non-negative items"). Call such a condition **shrink-safe**. For a shrink-safe condition, the longest valid window is found by this template (listing 3):' },
-        { t: 'code', lang: 'python', code: `l = 0
+        { t: 'code', lang: 'python', run: false, code: `l = 0
 for r in range(len(a)):
     add a[r] to the window
     while the window a[l..r] is invalid:
@@ -91,7 +91,7 @@ for r in range(len(a)):
       id: 'shortest', title: 'The shortest valid window', label: 'essential',
       blocks: [
         { t: 'p', text: 'Other conditions have the opposite property: **if a window is valid, every window containing it is valid too** ("sum ≥ target with positive items", "contains every character of `t`", "at least $k$ distinct"). Call such a condition **grow-safe**. For the shortest valid window, shrink **while the window is valid**, recording each valid length before shrinking (listing 4):' },
-        { t: 'code', lang: 'python', code: `l = 0
+        { t: 'code', lang: 'python', run: false, code: `l = 0
 for r in range(len(a)):
     add a[r] to the window
     while the window a[l..r] is valid:

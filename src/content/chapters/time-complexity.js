@@ -63,7 +63,7 @@ export default {
           '**Call: cost of the body.** Calling a function costs what its body costs on those arguments, plus a constant for the call itself. This includes built-ins: `sum(a)` is a loop over `a`, even though you cannot see it.',
         ] },
         { t: 'p', text: 'Here is a complete count for summing a list of length $n$, one step per simple operation:' },
-        { t: 'code', code: `def total(a):
+        { t: 'code', call: 'total([1, 2, 3])', code: `def total(a):
     s = 0              # 1 step
     for x in a:        # n + 1 steps: n times "get the next x", once "no more items"
         s += x         # n steps (once per iteration)
@@ -101,23 +101,23 @@ export default {
       blocks: [
         { t: 'p', text: 'Almost all time complexity comes from loops (and, later, recursion). With constant-cost loop bodies, the question is always the same: **how many times does the innermost body run?** The answer depends only on how the loop variables move. Here are the shapes you will meet constantly, each with its count.' },
         { t: 'h', text: '1. One pass: linear' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     work()                # runs n times` },
         { t: 'p', text: 'Count: exactly $n$. Order $O(n)$. Any loop whose variable moves by a constant amount through a range of length proportional to $n$ (`range(0, n, 2)` runs $⌈n/2⌉$ times) is linear.' },
         { t: 'h', text: '2. Independent nested loops: multiply' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     for j in range(m):
         work()            # runs n × m times` },
         { t: 'p', text: 'The inner loop runs $m$ times for *each* of the $n$ outer iterations, so the body runs $n · m$ times: $O(nm)$. With $m = n$ that is $O(n²)$: every ordered pair `(i, j)`.' },
         { t: 'h', text: '3. Dependent nested loops: sum the inner counts' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     for j in range(i + 1, n):
         work()            # every pair i < j` },
         { t: 'p', text: 'Now the inner count depends on `i`: it is $n − 1 − i$. So the total is the sum of the inner counts:' },
         { t: 'formula', text: '(n − 1) + (n − 2) + … + 1 + 0  =  n(n − 1)/2', caption: 'The arithmetic series from Chapter 4, summed backwards.' },
         { t: 'p', text: 'That is about $n²/2$: half of the independent version, but the same order, $O(n²)$. Halving does not change growth: doubling $n$ still multiplies the work by about 4. This is the "compare every pair" loop, and its count $n(n − 1)/2$ is the number of pairs you met in [Chapter 4](#math-foundations).' },
         { t: 'h', text: '4. Halving or doubling: logarithmic' },
-        { t: 'code', code: `while n > 1:
+        { t: 'code', run: false, code: `while n > 1:
     n //= 2               # runs floor(log2 n) times
 
 i = 1
@@ -125,18 +125,18 @@ while i < n:
     i *= 2                # runs ceil(log2 n) times` },
         { t: 'p', text: 'Each iteration halves (or doubles) the variable, so the number of iterations is the number of halvings from $n$ down to 1: $⌊log₂ n⌋$, or $⌈log₂ n⌉$ doublings to reach $n$. For $n = 1000$ that is 9 and 10. Order $O(log n)$, and the base does not matter for growth because $log₂ n$ and $log₁₀ n$ differ only by a constant factor ([Chapter 4](#math-foundations)). This is the shape of binary search.' },
         { t: 'h', text: '5. Square-root loops' },
-        { t: 'code', code: `i = 1
+        { t: 'code', run: false, code: `i = 1
 while i * i <= n:
     i += 1                # runs floor(sqrt(n)) times` },
         { t: 'p', text: 'The loop continues while $i² ≤ n$, that is while $i ≤ √n$, and `i` goes up by one each time, so it runs $⌊√n⌋$ times: $O(√n)$. For $n = 10⁶$ it is 1,000 iterations. Checking divisors only up to $√n$ is the classic use.' },
         { t: 'h', text: '6. Linear work inside a logarithmic loop: n log n' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     j = n
     while j > 1:
         j //= 2           # floor(log2 n) times for each i` },
         { t: 'p', text: 'The inner loop is the halving loop, independent of `i`, so the total is $n · ⌊log₂ n⌋$: $O(n log n)$. This is the growth rate of good sorting algorithms, and it is only slightly worse than linear: for $n = 10⁶$, $log₂ n ≈ 20$.' },
         { t: 'h', text: '7. Shrinking ranges: add, do not multiply' },
-        { t: 'code', code: `while n >= 1:
+        { t: 'code', run: false, code: `while n >= 1:
     for _ in range(n):
         work()            # n, then n/2, then n/4, ...
     n //= 2` },
@@ -144,14 +144,14 @@ while i * i <= n:
         { t: 'formula', text: 'n + n/2 + n/4 + … + 1  <  2n', caption: 'Each term is half the previous one, so the sum stays below twice the first term (Chapter 4).' },
         { t: 'p', text: 'So the total is $O(n)$. The lesson generalizes: **multiply only when every inner run has the same length.** When the inner length changes, add up the real lengths.' },
         { t: 'h', text: '8. Sequential loops: add' },
-        { t: 'code', code: `for x in a:               # n iterations
+        { t: 'code', run: false, code: `for x in a:               # n iterations
     work()
 for y in b:               # m iterations
     work()` },
         { t: 'p', text: 'One loop after another costs $n + m$, not $n · m$: $O(n + m)$. If both lists have length $n$, that is $2n$, still $O(n)$. When a function does a linear pass and then a quadratic pass, the total is $O(n + n²) = O(n²)$: the most expensive phase decides.' },
         { t: 'h', text: '9. A nested loop that is secretly linear', label: 'essential' },
         { t: 'p', text: 'The most important exception to "two nested loops means $n²$". Consider finding the length of the longest block of equal neighbours:' },
-        { t: 'code', code: `i = 0
+        { t: 'code', run: false, code: `i = 0
 while i < n:
     j = i
     while j < n and a[j] == a[i]:
@@ -163,7 +163,7 @@ while i < n:
           { t: 'p', text: 'When an inner loop advances a variable that is never reset, bound the **total** number of advances over the whole run. This is the argument behind two pointers and sliding windows, which look quadratic but are linear. It is a first taste of [amortized analysis](#amortized-analysis).' },
         ] },
         { t: 'h', text: 'The harmonic loop', label: 'advanced' },
-        { t: 'code', code: `for i in range(1, n + 1):
+        { t: 'code', run: false, code: `for i in range(1, n + 1):
     for j in range(i, n + 1, i):
         work()            # floor(n / i) times: the multiples of i up to n` },
         { t: 'p', text: 'The inner loop visits the multiples of `i`, so it runs $⌊n/i⌋$ times. The total is $⌊n/1⌋ + ⌊n/2⌋ + … + ⌊n/n⌋ ≤ n(1 + 1/2 + … + 1/n) = n Hₙ$, and the harmonic number $Hₙ$ is about $ln n$ ([Chapter 4](#math-foundations)). So the total is $O(n log n)$, not $O(n²)$. The Sieve of Eratosthenes has this shape.' },
@@ -185,7 +185,7 @@ while i < n:
           ['`x in some_set`, `d[key]`', '$O(1)$ on average', 'hashing ([Python\'s Built-ins](#python-toolkit) and [Inside a Hash Table](#hashing-internals))'],
         ], caption: 'A first price list. Chapter 9 gives the complete one.' },
         { t: 'callout', tone: 'counterexample', title: 'One loop, quadratic time', blocks: [
-          { t: 'code', code: `def unique_slow(a):
+          { t: 'code', call: 'unique_slow([1, 2, 1])', code: `def unique_slow(a):
     out = []
     for x in a:            # n iterations
         if x not in out:   # scans out: up to n steps
@@ -201,7 +201,7 @@ while i < n:
       id: 'input-dependence', title: 'The same n, different amounts of work', label: 'essential',
       blocks: [
         { t: 'p', text: 'Not every input of size $n$ takes the same number of steps. A loop with an early exit stops as soon as it has its answer:' },
-        { t: 'code', code: `def index_of(a, target):
+        { t: 'code', call: 'index_of([3, 9, 2], 9)', code: `def index_of(a, target):
     for i in range(len(a)):
         if a[i] == target:
             return i       # stops early
@@ -238,7 +238,7 @@ while i < n:
       id: 'number-size', title: 'When the input is a number', label: 'advanced',
       blocks: [
         { t: 'p', text: 'Consider testing whether $N$ is prime by trying divisors up to $√N$:' },
-        { t: 'code', code: `def is_prime(N):
+        { t: 'code', call: 'is_prime(29)', code: `def is_prime(N):
     if N < 2:
         return False
     d = 2
@@ -432,7 +432,7 @@ print(unique_fast([3, 1, 3, 2, 1]))    # [3, 1, 2]`,
       title: 'An exact count, and why its constants do not matter', level: 'beginner',
       problem: [
         { t: 'p', text: 'Count the steps of this function exactly for a list of length $n$, then find its order of growth.' },
-        { t: 'code', code: `def count_negatives(a):
+        { t: 'code', call: 'count_negatives([-1, 2, -3])', code: `def count_negatives(a):
     count = 0
     for x in a:
         if x < 0:
@@ -452,7 +452,7 @@ print(unique_fast([3, 1, 3, 2, 1]))    # [3, 1, 2]`,
       title: 'Counting a dependent nested loop', level: 'easy',
       problem: [
         { t: 'p', text: 'How many times does `print` run, as an exact formula in $n$? What is the order of growth?' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     for j in range(i + 1, n):
         print(i, j)` },
       ],
@@ -469,7 +469,7 @@ print(unique_fast([3, 1, 3, 2, 1]))    # [3, 1, 2]`,
       title: 'A loop that looks like n log n but is linear', level: 'medium',
       problem: [
         { t: 'p', text: 'Find the exact count for $n = 16$ and a bound for every $n$. Is this $O(n log n)$?' },
-        { t: 'code', code: `def shrink(n):
+        { t: 'code', call: 'shrink(100)', code: `def shrink(n):
     count = 0
     while n >= 1:
         for _ in range(n):
@@ -490,7 +490,7 @@ print(unique_fast([3, 1, 3, 2, 1]))    # [3, 1, 2]`,
       title: 'Nested loops that are linear: count the total moves', level: 'hard',
       problem: [
         { t: 'p', text: 'Trace this on `[4, 4, 4, 7, 7, 2]` and prove that it is $O(n)$ for every input, although it has a loop inside a loop.' },
-        { t: 'code', code: `def longest_run(a):
+        { t: 'code', call: 'longest_run([1, 1, 2])', code: `def longest_run(a):
     best = 0
     i = 0
     while i < len(a):
@@ -556,7 +556,7 @@ print(unique_fast([3, 1, 3, 2, 1]))    # [3, 1, 2]`,
       id: 'time-complexity/body-count', title: 'How many times does the body run?', level: 'beginner', patterns: [],
       statement: [
         { t: 'p', text: 'Write `body_count(n)` that returns exactly how many times `work()` runs in this loop, **without running the loop**. Then state the order of growth.' },
-        { t: 'code', code: `for i in range(n):
+        { t: 'code', run: false, code: `for i in range(n):
     for j in range(i):
         work()` },
       ],

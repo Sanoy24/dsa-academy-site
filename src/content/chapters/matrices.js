@@ -56,7 +56,7 @@ export default {
       id: 'neighbours', title: 'Neighbours and bounds', label: 'essential',
       blocks: [
         { t: 'p', text: 'The **4-neighbours** of $(r, c)$ are up, down, left and right; the **8-neighbours** add the four diagonal cells. Instead of writing four (or eight) almost identical `if` blocks, list the offsets once and loop over them with a single bounds check (listing 1):' },
-        { t: 'code', lang: 'python', code: `DIRS4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]       # up, down, left, right
+        { t: 'code', lang: 'python', run: false, code: `DIRS4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]       # up, down, left, right
 for dr, dc in DIRS4:
     nr, nc = r + dr, c + dc
     if 0 <= nr < R and 0 <= nc < C:

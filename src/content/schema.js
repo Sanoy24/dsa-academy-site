@@ -19,11 +19,13 @@ export const SCHEMA_VERSION = 1;
 
 /**
  * A content block. `t` is the discriminant.
+ * Python `code` blocks get "Run or change this code" unless `run` is false (fragments, check
+ * questions); `call` pre-fills the "Try your own call" box.
  * @typedef {(
  *   { t: 'p', text: Inline } |
  *   { t: 'h', text: Inline, label?: Label } |
  *   { t: 'list', items: Inline[], ordered?: boolean } |
- *   { t: 'code', code: string, lang?: 'python'|'typescript'|'go'|'text', caption?: Inline, highlight?: number[] } |
+ *   { t: 'code', code: string, lang?: 'python'|'typescript'|'go'|'text', caption?: Inline, highlight?: number[], run?: false, call?: string } |
  *   { t: 'table', head: Inline[], rows: Inline[][], caption?: Inline } |
  *   { t: 'formula', text: string, caption?: Inline } |
  *   { t: 'callout', tone: 'note'|'tip'|'warning'|'proof'|'interview'|'counterexample', title?: Inline, blocks: Block[] } |

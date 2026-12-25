@@ -880,7 +880,7 @@ print(a)`, answer: '[1, 3, 4, 2, 5]',
       id: 'elementary-sorts/bubble-passes', title: 'How many passes will bubble sort make?', level: 'interview', patterns: ['sorting'],
       statement: [
         { t: 'p', text: 'Bubble sort is run on `a` exactly as below. Return the value it would return, **without simulating it**: your solution must run in $O(n log n)$ for $n$ up to $10⁵$, where the simulation would take hours.' },
-        { t: 'code', code: `def bubble_sort_passes(a):
+        { t: 'code', run: false, code: `def bubble_sort_passes(a):
     n, passes = len(a), 0
     for i in range(n - 1):
         passes += 1

@@ -402,7 +402,7 @@ print(f"O(n^2):     {seconds(n * n):.0f} s")              # about 1000 s`,
       title: 'Counting the iterations of a halving loop exactly', level: 'easy',
       problem: [
         { t: 'p', text: 'How many times does the body run for $n = 37$, and for a general $n ≥ 1$? What does the function return?' },
-        { t: 'code', code: `def f(n):
+        { t: 'code', call: 'f(10)', code: `def f(n):
     steps = 0
     while n > 1:
         n = n // 2
@@ -421,7 +421,7 @@ print(f"O(n^2):     {seconds(n * n):.0f} s")              # about 1000 s`,
       title: 'The work of a triangle-shaped loop', level: 'medium',
       problem: [
         { t: 'p', text: 'Exactly how many times does `count += 1` run? What is the complexity?' },
-        { t: 'code', code: `count = 0
+        { t: 'code', run: false, code: `count = 0
 for i in range(n):
     for j in range(i, n):
         count += 1` },
@@ -439,7 +439,7 @@ for i in range(n):
       title: 'A loop that looks like n log n but is linear', level: 'hard',
       problem: [
         { t: 'p', text: 'The outer loop runs about $log₂ n$ times and the inner loop can run up to $n$ times. Is this $O(n log n)$?' },
-        { t: 'code', code: `work = 0
+        { t: 'code', run: false, code: `work = 0
 size = 1
 while size < n:
     for _ in range(size):
@@ -715,7 +715,7 @@ def complete_rows(n):
       whyItWorks: [
         { t: 'p', text: 'Let $m$ be the missing number. `nums` contains every number of $0 … n$ except $m$, each once, so $sum(nums) = (0 + 1 + … + n) − m = n(n + 1)/2 − m$. Rearranging, $m = n(n + 1)/2 − sum(nums)$. The distinctness constraint is essential: with a duplicate, the difference would mix up the missing and repeated values.' },
         { t: 'p', text: '**In the interview,** mention the trade-offs: a `set` of `nums` gives $O(n)$ time but $O(n)$ space; sorting gives $O(n log n)$; the formula gives $O(n)$ time and $O(1)$ space. In Java or C++ the sum of $10⁵$ values up to $10⁵$ fits in 64 bits but can overflow 32 bits, so either use a 64-bit type or the XOR version: XOR every index $0 … n$ with every value, and since $x ⊕ x = 0$, everything present cancels and only $m$ remains.' },
-        { t: 'code', code: `def missing_number_xor(nums):
+        { t: 'code', call: 'missing_number_xor([3, 0, 1])', code: `def missing_number_xor(nums):
     acc = len(nums)                  # covers the index n, which range(len) misses
     for i, x in enumerate(nums):
         acc ^= i ^ x
