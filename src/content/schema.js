@@ -19,8 +19,8 @@ export const SCHEMA_VERSION = 1;
 
 /**
  * A content block. `t` is the discriminant.
- * Python `code` blocks get "Run or change this code" unless `run` is false (fragments, check
- * questions); `call` pre-fills the "Try your own call" box.
+ * Python `code` blocks get Edit and Run unless `run` is false (fragments, check
+ * questions); `call` pre-fills the "Try a call" box.
  * @typedef {(
  *   { t: 'p', text: Inline } |
  *   { t: 'h', text: Inline, label?: Label } |

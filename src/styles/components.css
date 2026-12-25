@@ -44,8 +44,10 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 .code-head { display: flex; align-items: center; gap: var(--space-3); padding: 6px 6px 6px var(--space-4); border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 10%, transparent); font: 500 var(--ui-xs)/1 var(--font-ui); color: var(--code-ink); }
 .code-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .code-lang { color: var(--code-muted); font-size: var(--ui-2xs); letter-spacing: .08em; text-transform: uppercase; }
-.code-panel .copy-btn { color: var(--code-muted); }
-.code-panel .copy-btn:hover { color: var(--code-ink); background: color-mix(in srgb, var(--code-ink) 10%, transparent); }
+.code-actions { display: flex; align-items: center; gap: var(--space-1); }
+.code-actions .pg-run { margin-left: var(--space-1); }
+.code-panel .code-head .btn-quiet { color: color-mix(in srgb, var(--code-ink) 66%, var(--code-bg)); }
+.code-panel .code-head .btn-quiet:hover { color: var(--code-ink); background: color-mix(in srgb, var(--code-ink) 10%, transparent); }
 .code-panel .code { border-radius: 0; }
 .code .ln.mark { background: color-mix(in srgb, var(--code-key) 12%, transparent); }
 .copy-fallback { box-sizing: border-box; width: 100%; margin-top: var(--space-2); padding: var(--space-3); font-size: 12.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--accent); border-radius: var(--radius-1); }
@@ -238,32 +240,56 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 .skeleton span { display: block; height: 14px; border-radius: 4px; background: var(--surface-2); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .5; } }
 
-/* ── Code playground */
-.pg { display: grid; gap: var(--space-3); min-width: 0; }
-.pg-editor { box-sizing: border-box; width: 100%; padding: var(--space-4); font: 400 var(--ui-xs)/1.65 var(--font-mono); color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius-2); resize: vertical; tab-size: 4; white-space: pre; overflow: auto; }
-.pg-editor:focus-visible, .pg-call:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.pg-hint, .pg-status { margin: 0; font: 400 var(--ui-xs)/1.5 var(--font-ui); color: var(--muted); }
-.pg-status { font-size: var(--ui-sm); color: var(--ink-2); }
-.pg-status:empty { display: none; }
-.pg-callrow { display: grid; gap: var(--space-1); }
-.pg-call { box-sizing: border-box; width: 100%; min-height: 38px; padding: 0 var(--space-3); font: 400 16px var(--font-mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-1); }
-.pg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.pg-output { display: grid; gap: var(--space-3); min-width: 0; }
+/* ── Code playground: one dark panel, editor on top, console below. It uses only --code-* colors,
+   because the panel is dark in both themes. */
+.pg-host { min-width: 0; }
+.pg:has(.ed-input:focus-visible) { box-shadow: var(--focus-ring); }
+.ed { max-height: min(70vh, 620px); overflow: auto; }
+.ed-stack { display: grid; width: max-content; min-width: 100%; }
+.ed-stack > .code { grid-area: 1 / 1; z-index: 1; overflow: visible; background: none; pointer-events: none; }
+/* Same font, padding and gutter as .code .ln, so each typed character sits under its drawn one. */
+.ed-input { grid-area: 1 / 1; box-sizing: border-box; display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; resize: none; overflow: hidden;
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-3) + 3ch + var(--space-4)); font: 400 13.5px/1.75 var(--font-mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  letter-spacing: inherit; text-rendering: inherit; white-space: pre; tab-size: 8; background: none; color: transparent; caret-color: var(--code-ink); }
+.ed-input:focus-visible { outline: none; }
+.ed-input::selection { background: color-mix(in srgb, var(--code-key) 32%, transparent); color: transparent; }
+.code .ln.err { background: color-mix(in srgb, var(--code-bad) 16%, transparent); box-shadow: inset 3px 0 0 var(--code-bad); }
+.pg-run svg { width: 12px; height: 12px; }
+.pg-run[aria-disabled="true"] { opacity: .55; cursor: default; }
+.pg-console { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); color: var(--code-ink); background: color-mix(in srgb, var(--code-ink) 5%, var(--code-bg)); border-top: 1px solid color-mix(in srgb, var(--code-ink) 10%, transparent); }
+.pg-bar { position: absolute; inset: -1px 0 auto; height: 2px; }
+.pg-bar span { display: block; width: 0; height: 100%; background: var(--code-key); transition: width var(--dur) var(--ease); }
+.pg-prompt { display: flex; align-items: center; gap: var(--space-3); }
+.pg-prompt label, .pg-label { flex: none; font: 500 var(--ui-xs)/1.4 var(--font-ui); color: color-mix(in srgb, var(--code-ink) 66%, var(--code-bg)); }
+.pg .pg-console .pg-label code { color: inherit; }
+.pg-call { flex: 1; box-sizing: border-box; min-width: 0; min-height: 38px; padding: 0 var(--space-3); font: 400 14px var(--font-mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; color: var(--code-ink); background: var(--code-bg); border: 1px solid color-mix(in srgb, var(--code-ink) 18%, transparent); border-radius: var(--radius-1); }
+.pg-call::placeholder { color: var(--code-muted); }
+.pg-call:focus-visible { outline: none; border-color: var(--code-key); box-shadow: 0 0 0 3px color-mix(in srgb, var(--code-key) 28%, transparent); }
+/* .pg in front: these must win over the page's own paragraph and inline-code styles. */
+.pg .pg-console :is(.pg-hint, .pg-status) { margin: 0; font: 400 var(--ui-xs)/1.5 var(--font-ui); color: color-mix(in srgb, var(--code-ink) 58%, var(--code-bg)); }
+.pg .pg-console .pg-status { color: color-mix(in srgb, var(--code-ink) 80%, var(--code-bg)); }
+.pg .pg-console .pg-status.good { color: var(--code-num); } .pg .pg-console .pg-status.bad { color: var(--code-bad); }
+.pg-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .pg-output:empty { display: none; }
 .pg-block { display: grid; gap: var(--space-1); min-width: 0; }
-.pg-pre { margin: 0; max-height: 320px; overflow: auto; padding: var(--space-3) var(--space-4); font: 400 var(--ui-xs)/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border-radius: var(--radius-2); }
-.pg-pre.bad { background: var(--bad-soft); }
-/* A call is code: Python is case-sensitive, so it is not set in capitals like other labels. */
-.pg-block .label.is-code { font-family: var(--font-mono); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
-.pg-tests { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-2); }
-.pg-tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) var(--space-4); font: 400 var(--ui-sm)/1.6 var(--font-ui); }
-.pg-tests li + li { border-top: 1px solid var(--line); }
-.pg-tests li > div { display: grid; gap: 2px; min-width: 0; }
-.pg-tests code { overflow-wrap: anywhere; white-space: pre-wrap; }
-.pg-mark { font-weight: 700; color: var(--bad); }
-.pg-mark svg { width: 16px; height: 16px; }
-.is-pass .pg-mark { color: var(--good); }
-.pg-got { color: var(--ink-2); }
+.pg-pre { margin: 0; max-height: 320px; overflow: auto; font: 400 13.5px/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--code-ink); }
+.pg-pre.bad { color: var(--code-bad); }
+.pg-tests { list-style: none; margin: 0; padding: 0; }
+.pg-tests li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--space-3); margin: 0; padding: var(--space-2) 0; font: 400 var(--ui-xs)/1.6 var(--font-ui); }
+.pg-tests li > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px var(--space-4); min-width: 0; }
+.pg .pg-console code { padding: 0; border: 0; background: none; color: var(--code-ink); font: 400 13px/1.6 var(--font-mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.pg-mark { font-weight: 700; color: var(--code-bad); }
+.pg-mark svg { width: 14px; height: 14px; }
+.is-pass .pg-mark, .is-pass .pg-got { color: var(--code-num); }
+.is-fail .pg-got { color: var(--code-bad); }
+@media (max-width: 720px) {
+  .code-head.has-title { flex-wrap: wrap; row-gap: 0; padding-top: var(--space-3); }
+  .code-head.has-title .code-title { flex: 1 1 60%; }
+  .code-head.has-title .code-actions { flex: 1 0 100%; justify-content: flex-end; }
+  .code-head:has(.pg-run) .btn { min-height: 44px; }
+  .pg-call { min-height: 44px; font-size: 16px; }
+  .pg .pg-console .pg-hint { display: none; }
+}
 
 /* ── Fields (selectField and search boxes) */
 .field { display: grid; gap: 6px; min-width: 0; }

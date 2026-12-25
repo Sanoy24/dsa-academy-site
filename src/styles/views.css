@@ -261,10 +261,9 @@ a.map-cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .backup-status.good { color: var(--good); }
 .backup-status.bad { color: var(--bad); }
 
-/* A listing with the playground open is taller than the screen, so it can no longer stick. */
-.listing .pg-wrap, .block-code .pg-wrap { margin-top: var(--space-3); }
+/* A listing with its console open is taller than the screen, so it can no longer stick. */
 .listing-code { min-width: 0; }
-.listing-code:has(.pg-wrap[open]) { position: static; }
+.listing-code:has(.pg) { position: static; }
 
 /* ── Study modes: top bar on wide screens, head of the course drawer otherwise */
 .bar-modes { display: none; gap: 2px; }

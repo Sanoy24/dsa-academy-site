@@ -3,8 +3,10 @@
 const VERSION = '0.28.3';
 // The same files from two places. The public CDN is far faster; the copy shipped with the course is
 // used where the CDN is blocked (a strict content policy) or cannot be reached.
+// This file's own address. Started from another origin, it runs inside a blob: (see runner.js).
+const HERE = self.dsaWorkerUrl ?? self.location.href;
 const CDN = `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`;
-const LOCAL = new URL(`../vendor/pyodide/${VERSION}/`, self.location.href).href;
+const LOCAL = new URL(`../vendor/pyodide/${VERSION}/`, HERE).href;
 
 // Runs the reader's code, then each test in the same namespace (as tools/verify/run.py does).
 const HARNESS = `
@@ -35,7 +37,7 @@ def _run(payload):
     req = json.loads(payload)
     sys.setrecursionlimit(3000)
     out, ns = _Out(), {"__name__": "__main__"}
-    res = {"error": None, "tests": [], "call": None}
+    res = {"error": None, "tests": [], "call": None, "callError": False}
     with redirect_stdout(out), redirect_stderr(out):
         try:
             exec(compile(req["code"], "solution.py", "exec"), ns)
@@ -53,7 +55,7 @@ def _run(payload):
                 try:
                     res["call"] = _short(eval(req["call"], ns))
                 except BaseException as e:
-                    res["call"] = _error(e)
+                    res["call"], res["callError"] = _error(e), True
     res["out"] = out.getvalue()
     return json.dumps(res)
 `;
@@ -96,7 +98,7 @@ async function download(base, tries, onProgress, onRetry) {
   }
   const realFetch = self.fetch.bind(self);
   self.fetch = (input, init) => {
-    const blob = held.get(new URL(input.url ?? input, self.location.href).href);
+    const blob = held.get(new URL(input.url ?? input, HERE).href);
     return blob ? Promise.resolve(new Response(blob, { headers: { 'Content-Type': blob.type } })) : realFetch(input, init);
   };
 }
@@ -104,7 +106,7 @@ async function download(base, tries, onProgress, onRetry) {
 let ready = null;
 function load(onProgress, onRetry) {
   ready ??= (async () => {
-    importScripts(new URL('./download.js', self.location.href).href);
+    importScripts(new URL('./download.js', HERE).href);
     let base = CDN;
     try {
       await download(CDN, 3, onProgress, onRetry);

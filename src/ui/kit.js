@@ -116,17 +116,20 @@ export const sectionHead = (labelText, title, extra) => el('div', { class: 'sect
   labelText ? el('span', { class: 'label' }, labelText) : null,
   el('h2', {}, title), extra ?? null);
 
+/** The header of a code panel: title or language, then its buttons. */
+export const codeHead = ({ lang = 'python', title, actions }) => el('div', { class: `code-head${title ? ' has-title' : ''}` },
+  el('span', { class: 'code-title' }, title ? inline(title) : LANG_NAME[lang] ?? lang),
+  title ? el('span', { class: 'code-lang' }, LANG_NAME[lang] ?? lang) : null,
+  el('div', { class: 'code-actions' }, actions));
+
 /**
  * Code panel: a header (title or language, copy button) over a code block.
  * @returns {HTMLElement & { code: ReturnType<typeof codeBlock> }}
  */
-export function codePanel(code, { lang = 'python', title, highlight } = {}) {
+export function codePanel(code, { lang = 'python', title, highlight, actions = [] } = {}) {
   const block = codeBlock(code, { lang, highlight });
   const node = el('div', { class: 'code-panel copy-host' },
-    el('div', { class: 'code-head' },
-      el('span', { class: 'code-title' }, title ? inline(title) : LANG_NAME[lang] ?? lang),
-      title ? el('span', { class: 'code-lang' }, LANG_NAME[lang] ?? lang) : null,
-      copyButton(() => code)),
+    codeHead({ lang, title, actions: [copyButton(() => code), ...actions] }),
     block.node);
   return Object.assign(node, { code: block });
 }

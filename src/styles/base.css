@@ -17,6 +17,8 @@ button { font: inherit; color: inherit; }
 
 .label { font: 600 11px/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Browsers give code elements their own plain font unless told otherwise. */
+code, pre, kbd { font-family: var(--font-mono); }
 /* Code shows the exact characters a student types: no ligatures (<= must not become ≤). */
 code, pre, kbd, .mono, input.mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 
@@ -44,6 +46,7 @@ kbd { font: 500 11px/1 var(--font-mono); padding: 3px 5px; border: 1px solid var
 .code .ln { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: var(--space-4); padding: 0 var(--space-5) 0 var(--space-3); white-space: pre; transition: background var(--dur) var(--ease); }
 .code .ln > span:first-child { color: var(--code-muted); text-align: right; user-select: none; }
 .code .ln.on { background: var(--code-line); box-shadow: inset 3px 0 0 var(--mark); }
+.code .f { color: var(--code-fn); } .code .b { color: var(--code-builtin); }
 .code .k { color: var(--code-key); } .code .s { color: var(--code-str); } .code .n { color: var(--code-num); } .code .c { color: var(--code-muted); font-style: italic; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

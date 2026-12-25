@@ -13,6 +13,15 @@ let queue = Promise.resolve();
 
 export const pythonLoaded = () => loaded;
 
+/** The public site serves these files from a CDN, and a worker must come from the page's own origin:
+ *  there, a tiny local script loads the real one. */
+function startWorker() {
+  const url = new URL('./py-worker.js', import.meta.url);
+  if (url.origin === location.origin) return new Worker(url);
+  const src = `self.dsaWorkerUrl = ${JSON.stringify(url.href)}; importScripts(self.dsaWorkerUrl);`;
+  return new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+}
+
 function stop() {
   worker?.terminate();
   worker = null;
@@ -22,7 +31,7 @@ function stop() {
 /**
  * @param {{ code: string, tests?: {input: string, expected: string}[], call?: string }} job
  * @param {(phase: 'loading'|'retrying'|'running', fraction?: number, bytes?: number) => void} [onPhase]
- * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null }>}
+ * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null, callError: boolean }>}
  *   rejects with an Error whose message can be shown to the reader.
  */
 export function runPython(job, onPhase) {
@@ -36,7 +45,7 @@ function exec(job, onPhase) {
     const id = ++seq;
     let timer;
     const fail = (message) => { clearTimeout(timer); stop(); reject(new Error(message)); };
-    try { worker ??= new Worker(new URL('./py-worker.js', import.meta.url)); } catch (e) { fail(`Python cannot start here (${e.message}). Copy the code and run it on your computer.`); return; }
+    try { worker ??= startWorker(); } catch (e) { fail(`Python cannot start here (${e.message}). Copy the code and run it on your computer.`); return; }
     onPhase?.(loaded ? 'running' : 'loading');
     const tooLong = () => fail('Stopped after 15 seconds. Look for a loop that never ends.');
     const stalled = () => fail('The Python download stopped. Check your connection and run again, or copy the code and run it on your computer.');

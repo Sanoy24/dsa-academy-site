@@ -1,21 +1,26 @@
-// Code playground: an editor, the given tests, a free "try a call" line and the output.
+// Code playground: one panel with the editor on top and a console under it (a call to try, then
+// what came back). `runnable` turns a printed code block into that panel in place; `playground` is
+// the "write your solution" version behind a disclosure.
 // The reader's edits are kept in this browser, per exercise.
 import { el, icon } from '../core/dom.js';
-import { confirmButton, disclosure } from '../ui/kit.js';
+import { codeHead, codePanel, copyButton, disclosure } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
 import { codeStore } from '../core/code-store.js';
+import { codeEditor } from './editor.js';
 import { runPython, pythonLoaded } from './runner.js';
 
 let uid = 0;
+
+const runButton = (label = 'Run') => el('button', { class: 'btn btn-primary btn-sm pg-run', type: 'button' }, icon('play'), el('span', {}, label));
 
 /**
  * A collapsed "write and run" block. The editor is built when first opened.
  * @param {{ key: string, summary: string, starter: string|(() => Promise<string>),
  *           tests?: {input: string, expected: string}[], call?: string,
- *           onRun?: (r: {passed: boolean, edited: boolean}) => void }} opts  `call` pre-fills "Try your own call"
+ *           onRun?: (r: {passed: boolean, edited: boolean}) => void }} opts  `call` pre-fills "Try a call"
  */
 export function playground({ key, summary, starter, tests = [], call, onRun }) {
-  const body = el('div', { class: 'pg' });
+  const body = el('div', { class: 'pg-host' });
   const d = disclosure({ summary, body, className: 'solution pg-wrap' });
   let built = false;
   d.addEventListener('toggle', async () => {
@@ -23,7 +28,7 @@ export function playground({ key, summary, starter, tests = [], call, onRun }) {
     built = true;
     try {
       const code = typeof starter === 'function' ? await starter() : starter;
-      body.append(...build({ key, starter: code, tests, sample: call, onRun }));
+      body.replaceChildren(build({ key, starter: code, title: 'Your solution', tests, call, onRun }).node);
     } catch (e) {
       console.error(e);
       built = false;
@@ -33,96 +38,140 @@ export function playground({ key, summary, starter, tests = [], call, onRun }) {
   return d;
 }
 
-function build({ key, starter, tests, sample = '', onRun }) {
+/**
+ * A printed code block with Edit and Run. Either one swaps in the editor at the same place, showing
+ * the reader's own version if there is one: what runs is always what is on screen.
+ * @param {{ key: string, code: string, title?: string, highlight?: number[], tests?: {input: string, expected: string}[], call?: string }} opts
+ * @returns {HTMLElement & { code: { setRange: (a: number|null, b?: number) => void } }}
+ */
+export function runnable({ key, code, title, highlight, tests = [], call }) {
+  const mine = typeof storage.get(codeStore(key)) === 'string';
+  const edit = el('button', { class: 'btn btn-quiet btn-sm', type: 'button', onclick: () => open().focus() }, mine ? 'Your version' : 'Edit');
+  const run = runButton();
+  run.addEventListener('click', () => open().run());
+  const panel = codePanel(code, { title, highlight, actions: [edit, run] });
+  const host = el('div', { class: 'pg-host' }, panel);
+  let current = panel.code;
+  function open() {
+    const pg = build({ key, starter: code, title, highlight, tests, call });
+    current = pg;
+    host.replaceChildren(pg.node);
+    return pg;
+  }
+  return Object.assign(host, { code: { setRange: (a, b) => current.setRange(a, b) } });
+}
+
+function build({ key, starter, title, highlight, tests = [], call: sample = '', onRun }) {
   const n = ++uid;
   const store = codeStore(key);
   const saved = storage.get(store);
-  const editor = el('textarea', { class: 'pg-editor', 'aria-label': 'Python code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', wrap: 'off' });
-  const fit = () => { editor.rows = Math.min(28, Math.max(6, editor.value.split('\n').length + 1)); };
-  editor.value = typeof saved === 'string' ? saved : starter;
-  fit();
-  editor.addEventListener('input', () => {
-    fit();
-    if (editor.value === starter) storage.remove(store); else storage.set(store, editor.value);
-  });
-  editor.addEventListener('keydown', (e) => indentKeys(e, editor));
 
-  const callId = `pg-call-${n}`;
-  const call = el('input', { id: callId, class: 'pg-call', type: 'text', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', placeholder: tests[0]?.input ?? 'for example: f([1, 2, 3])' });
+  const editor = codeEditor({
+    value: starter, highlight, describedBy: `pg-hint-${n}`,
+    onInput: (v) => {
+      beforeReset = null;
+      if (v === starter) storage.remove(store); else storage.set(store, v);
+      syncReset();
+    },
+    onRun: () => run(),
+  });
+  if (typeof saved === 'string') editor.value = saved;
+
+  // Reset is one click and can be taken back, so it needs no confirmation.
+  let beforeReset = null;
+  const reset = el('button', { class: 'btn btn-quiet btn-sm', type: 'button' });
+  const syncReset = () => {
+    reset.textContent = beforeReset == null ? 'Reset' : 'Undo reset';
+    reset.hidden = beforeReset == null && editor.value === starter;
+  };
+  reset.addEventListener('click', () => {
+    const undo = beforeReset;
+    beforeReset = undo == null ? editor.value : null;
+    editor.value = undo ?? starter;
+    if (undo == null) storage.remove(store); else storage.set(store, undo);
+    syncReset();
+  });
+  syncReset();
+
+  const label = tests.length ? 'Run tests' : 'Run';
+  const runBtn = runButton(label);
+  const call = el('input', { id: `pg-call-${n}`, class: 'pg-call', type: 'text', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', placeholder: tests[0]?.input ?? 'for example: f([1, 2, 3])' });
   call.value = sample;
   const status = el('p', { class: 'pg-status', 'aria-live': 'polite' });
+  const bar = el('div', { class: 'pg-bar', 'aria-hidden': 'true' }, el('span'));
   const output = el('div', { class: 'pg-output' });
-  const runBtn = el('button', { class: 'btn btn-primary', type: 'button' }, tests.length ? 'Run tests' : 'Run');
+  const say = (text, tone = '') => { status.textContent = text; status.className = `pg-status ${tone}`.trim(); };
 
-  const run = async () => {
-    runBtn.disabled = true;
+  let busy = false;
+  async function run() {
+    if (busy) return;
+    busy = true;
+    runBtn.setAttribute('aria-disabled', 'true');
+    editor.clearError();
     output.replaceChildren();
+    const code = editor.value, expr = call.value.trim();
+    say(pythonLoaded() ? 'Running…' : 'Loading Python…');
     try {
-      const code = editor.value;
-      const res = await runPython({ code, tests, call: call.value.trim() }, (phase, fraction, bytes) => {
+      const res = await runPython({ code, tests, call: expr }, (phase, fraction, bytes) => {
         const at = fraction == null ? '' : ` ${Math.round(fraction * 100)}% of ${Math.round(bytes / 1e6)} MB`;
-        status.textContent = phase === 'running' ? 'Running…'
+        bar.firstChild.style.width = phase === 'running' || fraction == null ? '0' : `${fraction * 100}%`;
+        say(phase === 'running' ? 'Running…'
           : phase === 'retrying' ? `The connection stalled. Retrying…${at}`
-          : fraction === 1 ? 'Starting Python…' : `Loading Python…${at}`;
+          : fraction === 1 ? 'Starting Python…' : `Loading Python…${at}`);
       });
       const passed = res.tests.filter((t) => t.ok).length;
-      status.textContent = res.error ? 'Your code raised an error.' : tests.length ? `${passed} of ${tests.length} tests pass.` : res.call == null && !res.out ? `Finished. Nothing was printed: ${/^def /m.test(code) ? 'type a call to your function above, or ' : ''}add a print().`
-        : 'Finished.';
-      output.replaceChildren(...report(res, tests, call.value.trim()));
+      const failed = res.error ?? (res.callError ? res.call : null);
+      if (res.error) say('Your code raised an error.', 'bad');
+      else if (tests.length) say(`${passed} of ${tests.length} tests pass.`, passed === tests.length ? 'good' : 'bad');
+      else if (res.callError) say('The call raised an error.', 'bad');
+      else if (res.call == null && !res.out) say(`Finished. Nothing was printed: ${/^def /m.test(code) ? 'type a call to your function above, or ' : ''}add a print().`);
+      else say('Finished.');
+      if (failed && editor.value === code) editor.setError(errorLine(failed));
+      output.replaceChildren(...report(res, tests, expr));
       if (!res.error) onRun?.({ passed: tests.length > 0 && passed === tests.length, edited: code !== starter });
     } catch (e) {
-      status.textContent = e.message;
+      say(e.message, 'bad');
     }
-    runBtn.disabled = false;
-  };
+    bar.firstChild.style.width = '0';
+    busy = false;
+    runBtn.removeAttribute('aria-disabled');
+  }
   runBtn.addEventListener('click', run);
-  call.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!runBtn.disabled) run(); } });
-  if (!pythonLoaded()) status.textContent = 'Runs in your browser. The first run downloads Python (about 12 MB) and keeps it for next time.';
+  call.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+  if (!pythonLoaded()) say('The first run downloads Python (about 12 MB) and keeps it for next time.');
 
-  return [
-    editor,
-    el('p', { class: 'pg-hint' }, 'Tab indents. Press Esc, then Tab, to leave the editor.'),
-    el('div', { class: 'pg-callrow' }, el('label', { class: 'label', for: callId }, 'Try your own call (optional)'), call),
-    el('div', { class: 'pg-actions' }, runBtn,
-      confirmButton({ label: 'Reset code', confirmLabel: 'Reset', message: 'Replace your code with the starting code?', onConfirm: () => { editor.value = starter; storage.remove(store); fit(); output.replaceChildren(); status.textContent = ''; } })),
-    status, output,
-  ];
+  const node = el('div', { class: 'code-panel copy-host pg' },
+    codeHead({ title, actions: [reset, copyButton(() => editor.value), runBtn] }),
+    editor.node,
+    el('div', { class: 'pg-console' },
+      bar,
+      el('div', { class: 'pg-prompt' }, el('label', { for: call.id }, 'Try a call'), call),
+      status, output,
+      el('p', { class: 'pg-hint', id: `pg-hint-${n}` }, 'Ctrl+Enter runs. Tab indents; press Esc, then Tab, to leave the editor.')));
+  return {
+    node,
+    setRange: editor.setRange,
+    focus: editor.focus,
+    run: () => { runBtn.focus({ preventScroll: true }); return run(); },
+  };
+}
+
+/** The deepest line of the reader's own code named in an error message. */
+function errorLine(text) {
+  const frames = [...text.matchAll(/^line (\d+), in /gm)];
+  return Number(frames.at(-1)?.[1] ?? text.match(/solution\.py", line (\d+)/)?.[1] ?? 0);
 }
 
 function report(res, tests, call) {
-  const block = (title, text, tone = '', code = '') => el('div', { class: 'pg-block' }, el('span', { class: `label ${code}`.trim() }, title), el('pre', { class: `pg-pre ${tone}` }, text));
+  const block = (title, text, tone = '') => el('div', { class: 'pg-block' }, el('span', { class: 'pg-label' }, title), el('pre', { class: `pg-pre ${tone}`.trim() }, text));
   return [
     res.error ? block('Error', res.error, 'bad') : null,
-    res.call != null ? block(call, res.call, '', 'is-code') : null,
-    res.out ? block('Printed output', res.out) : null,
+    res.out ? block('Printed', res.out) : null,
+    res.call != null ? block(el('code', {}, call), res.call, res.callError ? 'bad' : '') : null,
     res.tests.length ? el('ul', { class: 'pg-tests' }, res.tests.map((t, i) => el('li', { class: t.ok ? 'is-pass' : 'is-fail' },
       el('span', { class: 'pg-mark', 'aria-hidden': 'true' }, t.ok ? icon('check') : '×'),
       el('div', {},
         el('code', {}, tests[i].input),
         t.ok ? el('span', { class: 'pg-got' }, 'Passed') : el('span', { class: 'pg-got' }, 'Expected ', el('code', {}, tests[i].expected), ', got ', el('code', {}, t.got)))))) : null,
   ].filter(Boolean);
-}
-
-/** Tab / Shift+Tab indent by four spaces; Enter keeps the indent; Esc releases the Tab key. */
-function indentKeys(e, ta) {
-  if (e.key === 'Escape') { ta.dataset.release = '1'; return; }
-  const { selectionStart: a, selectionEnd: b, value } = ta;
-  const lineStart = value.lastIndexOf('\n', a - 1) + 1;
-  const edit = (text, from, to) => { ta.setRangeText(text, from, to, 'end'); ta.dispatchEvent(new Event('input')); };
-  if (e.key === 'Tab') {
-    if (ta.dataset.release) { delete ta.dataset.release; return; }
-    e.preventDefault();
-    if (!e.shiftKey && a === b) return edit('    ', a, b);
-    const block = value.slice(lineStart, b);
-    const next = e.shiftKey ? block.replace(/^ {1,4}/gm, '') : block.replace(/^/gm, '    ');
-    ta.setRangeText(next, lineStart, b, 'select');
-    ta.dispatchEvent(new Event('input'));
-    return;
-  }
-  if (e.key !== 'Shift') delete ta.dataset.release;
-  if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
-    e.preventDefault();
-    const line = value.slice(lineStart, a);
-    edit('\n' + line.match(/^ */)[0] + (line.trimEnd().endsWith(':') ? '    ' : ''), a, b);
-  }
 }

@@ -4,7 +4,7 @@ import { inline } from './inline.js';
 import { renderDiagram } from './diagrams.js';
 import { mountViz } from '../visualizers/registry.js';
 import { codePanel, labelBadge } from '../ui/kit.js';
-import { playground } from '../playground/playground.js';
+import { runnable } from '../playground/playground.js';
 
 const CALLOUT_LABEL = { note: 'Note', tip: 'Tip', warning: 'Careful', proof: 'Why it works', interview: 'In interviews', counterexample: 'Counterexample' };
 
@@ -40,12 +40,10 @@ function renderBlock(b, h) {
 
 function snippet(b) {
   const lang = b.lang ?? 'python';
+  const { code, highlight, call } = b;
   return el('figure', { class: 'block-code' },
-    codePanel(b.code, { lang, highlight: b.highlight }),
-    b.caption ? el('figcaption', {}, ...inline(b.caption)) : null,
-    lang === 'python' && b.run !== false
-      ? playground({ key: `snippet/${hash(b.code)}`, summary: 'Run or change this code', starter: b.code, call: b.call })
-      : null);
+    lang === 'python' && b.run !== false ? runnable({ key: `snippet/${hash(code)}`, code, highlight, call }) : codePanel(code, { lang, highlight }),
+    b.caption ? el('figcaption', {}, ...inline(b.caption)) : null);
 }
 
 /** A short, stable name for a snippet's saved edits (FNV-1a); changing the snippet starts afresh. */
