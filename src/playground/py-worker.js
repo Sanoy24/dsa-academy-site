@@ -1,7 +1,10 @@
-// Classic worker that runs Python with the self-hosted Pyodide runtime. Off the main thread, so
+// Classic worker that runs Python with the Pyodide runtime. Off the main thread, so
 // the page stays responsive and an infinite loop can be stopped by terminating the worker.
 const VERSION = '0.28.3';
-const BASE = new URL(`../vendor/pyodide/${VERSION}/`, self.location.href).href;
+// The same files from two places. The public CDN is far faster; the copy shipped with the course is
+// used where the CDN is blocked (a strict content policy) or cannot be reached.
+const CDN = `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`;
+const LOCAL = new URL(`../vendor/pyodide/${VERSION}/`, self.location.href).href;
 
 // Runs the reader's code, then each test in the same namespace (as tools/verify/run.py does).
 const HARNESS = `
@@ -74,19 +77,19 @@ async function openCache() {
   }
 }
 
-async function download(onProgress, onRetry) {
-  importScripts(new URL('./download.js', self.location.href).href);
+async function download(base, tries, onProgress, onRetry) {
   const cache = await openCache();
   let got = 0;
   const held = new Map();
   for (const [name, size, type] of FILES) {
     try {
-      const pieces = await self.resumableDownload(BASE + name, size, {
+      const pieces = await self.resumableDownload(base + name, size, {
         cache,
+        tries,
         onBytes: (n) => { got += n; onProgress(got / TOTAL, TOTAL); },
         onRetry,
       });
-      held.set(BASE + name, new Blob(pieces, { type }));
+      held.set(base + name, new Blob(pieces, { type }));
     } catch (e) {
       throw Object.assign(e, { download: true, kept: cache != null });
     }
@@ -101,10 +104,19 @@ async function download(onProgress, onRetry) {
 let ready = null;
 function load(onProgress, onRetry) {
   ready ??= (async () => {
-    await download(onProgress, onRetry);
+    importScripts(new URL('./download.js', self.location.href).href);
+    let base = CDN;
     try {
-      importScripts(`${BASE}pyodide.js`);
-      const py = await self.loadPyodide({ indexURL: BASE });
+      await download(CDN, 3, onProgress, onRetry);
+    } catch (e) {
+      console.warn(`CDN download failed, using the course's own copy (${e.message})`);
+      base = LOCAL;
+      await download(LOCAL, undefined, onProgress, onRetry);
+    }
+    // Outside the try below: failing to fetch this script says nothing about the saved pieces.
+    importScripts(`${base}pyodide.js`);
+    try {
+      const py = await self.loadPyodide({ indexURL: base });
       py.runPython(HARNESS);
       return py;
     } catch (e) {
