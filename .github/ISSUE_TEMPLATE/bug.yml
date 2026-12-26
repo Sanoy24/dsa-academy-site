@@ -1,0 +1,25 @@
+name: Bug in the site
+description: Something doesn't work, such as a visualizer, the editor or saved progress.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://sanoy24.github.io/dsa-academy-site/heaps/
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Android
+    validations:
+      required: true

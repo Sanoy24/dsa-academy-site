@@ -1,36 +1,84 @@
 # DSA Mastery Academy
 
-[![Live site](https://img.shields.io/badge/live-sanoy24.github.io%2Fdsa--academy--site-2f6feb)](https://sanoy24.github.io/dsa-academy-site/)
-[![Deploy](https://img.shields.io/github/last-commit/Sanoy24/dsa-academy-site/main?label=last%20deploy)](https://github.com/Sanoy24/dsa-academy-site/commits/main)
+A data structures and algorithms course that runs in your browser. 100 chapters in Python, from how memory works to full mock interviews.
 
-An interactive course in data structures and algorithms that takes a developer with basic programming skills to coding-interview readiness. It reads like a textbook and works like a practice platform.
+**[Open the course](https://sanoy24.github.io/dsa-academy-site/)** · [Roadmap](https://sanoy24.github.io/dsa-academy-site/roadmap/) · [Practice problems](https://sanoy24.github.io/dsa-academy-site/practice/)
 
-**→ Open the course: https://sanoy24.github.io/dsa-academy-site/**
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visualizer-dark.png">
+  <img src="docs/visualizer-light.png" alt="Stepping through Container With Most Water: the bars, every pair ruled out so far, the reason for this move, and the current line of code">
+</picture></p>
 
-## Start here
+Above: one step of Container With Most Water. The dashed cells are the pairs this move rules out, and the caption says why none of them can win.
 
-- [DSA roadmap](https://sanoy24.github.io/dsa-academy-site/roadmap/): 100 lessons in the order to learn them
-- [Practice problems](https://sanoy24.github.io/dsa-academy-site/practice/) by topic and level, with solutions in Python
-- Popular lessons: [Big O](https://sanoy24.github.io/dsa-academy-site/asymptotic-notation/), [two pointers](https://sanoy24.github.io/dsa-academy-site/two-pointers/), [sliding window](https://sanoy24.github.io/dsa-academy-site/sliding-window/), [binary search](https://sanoy24.github.io/dsa-academy-site/binary-search/), [dynamic programming](https://sanoy24.github.io/dsa-academy-site/dp-foundations/)
+Each chapter starts from first principles, justifies every complexity it claims, and uses counterexamples to show why the tempting wrong answer fails.
 
-## What's inside
+## What's in it
 
-- **Chapters taught from first principles**, each with learning objectives, a deep explanation, diagrams, line-by-line Python, complexity tables with justifications, worked examples, common mistakes and interview pitfalls.
-- **Practice problems at five levels** (beginner to interview), each with progressive hints, a brute force, an optimized solution and a correctness argument.
-- **Assessments**: knowledge checks, multiple choice with an explanation for every option, tracing and complexity questions, and a mastery challenge per chapter.
-- **Progress tracking** stored in your browser, with JSON export and import as a backup.
-- Light and dark themes; works on phones.
+| Part | Chapters | Covers |
+| --- | ---: | --- |
+| [Foundations](https://sanoy24.github.io/dsa-academy-site/roadmap/#foundations) | 11 | Memory, Big O, invariants, recursion |
+| [Data structures](https://sanoy24.github.io/dsa-academy-site/roadmap/#data-structures) | 16 | Arrays, hash tables, trees, heaps, tries |
+| [Core algorithms and patterns](https://sanoy24.github.io/dsa-academy-site/roadmap/#algorithms) | 22 | Sorting, binary search, two pointers, sliding window |
+| [Graphs](https://sanoy24.github.io/dsa-academy-site/roadmap/#graphs) | 14 | BFS, DFS, shortest paths, spanning trees |
+| [Dynamic programming](https://sanoy24.github.io/dsa-academy-site/roadmap/#dynamic-programming) | 17 | States, knapsack, string DP, optimizations |
+| [Advanced topics](https://sanoy24.github.io/dsa-academy-site/roadmap/#advanced) | 11 | Number theory, segment trees, string algorithms |
+| [Interview mastery](https://sanoy24.github.io/dsa-academy-site/roadmap/#interview) | 9 | Clarifying, optimizing, communicating, mock rounds |
 
-## Using it
+After the lessons there is a pattern drill, mixed and timed problem sets, a final exam and a readiness report.
 
-Open the link above. No account and no install. Progress is saved in your browser's local storage, so it stays on that device and browser. Use **Progress → Backup** to copy it to another device.
+- **650 problems.** Each has hints that open one at a time, a brute force, an optimized solution and an argument for why it works.
+- **15 interactive figures.** Step forwards and backwards, and on most of them type your own input.
+- **Runnable code.** Edit and run the Python in a lesson without installing anything.
+- **Review.** Flashcards come back on a spaced schedule, and weak topics are picked out from your own answers.
 
-## About this repository
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/editor-dark.png">
+  <img src="docs/editor-light.png" width="640" alt="A lesson's code block being run: find_max on all negative numbers wrongly returns 0">
+</picture></p>
 
-This repository contains **only the built site** and is updated automatically by a deploy script. Every commit here is a deploy, so please don't open pull requests against it. Report problems through [Issues](https://github.com/Sanoy24/dsa-academy-site/issues).
+There is no account. Progress is saved in your browser, and **Progress → Backup** moves it to another device.
 
-The site is plain HTML, CSS and JavaScript ES modules with no build step and no framework. It is served by GitHub Pages from the `main` branch.
+## Run it locally
+
+There is nothing to install or build. You need any static file server, for example Python's:
+
+```sh
+git clone --depth 1 https://github.com/Sanoy24/dsa-academy-site.git
+cd dsa-academy-site
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+## How it works
+
+Plain JavaScript modules, CSS and HTML, with no framework and no bundler. The only things loaded from elsewhere are Pyodide and the web fonts.
+
+```
+src/
+  content/       chapters as data: text, code, diagrams, problems, questions
+  data/          the curriculum: order, prerequisites, patterns
+  render/        turns that data into the page
+  visualizers/   interactive figures
+  playground/    the editor and the Python worker
+  practice/ quiz/ revision/ mastery/
+                 problems, questions, flashcards, exams
+  core/          routing, progress, storage
+  layout/ ui/ views/ home/ styles/
+```
+
+- **Chapters are data, not markup.** A chapter never contains HTML, so all 100 share one design and one set of checks.
+- **Visualizers are generators.** Most algorithms yield their steps to one shared player, which keeps them all, so you can step backwards as easily as forwards.
+- **Python runs in a Web Worker** through [Pyodide](https://pyodide.org). An endless loop is stopped after 15 seconds and never freezes the page.
+- **Every page is readable before any script loads.** The published HTML already holds the full lesson, and the app takes over in place.
+
+`main` holds the source. The published site is generated from it and lives on the [`gh-pages`](https://github.com/Sanoy24/dsa-academy-site/tree/gh-pages) branch.
+
+## Contributing
+
+Found a mistake, an unclear explanation or a bug? [Open an issue](https://github.com/Sanoy24/dsa-academy-site/issues/new/choose). Corrections to the lessons are especially welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what helps.
 
 ## License
 
-© Sanoy24. All rights reserved. You're welcome to use the course for your own learning. Please don't republish the content without permission.
+You can use the course and read the code for your own learning. Republishing or selling it needs permission. See [LICENSE](LICENSE).

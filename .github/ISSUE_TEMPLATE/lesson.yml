@@ -1,0 +1,24 @@
+name: Mistake in a lesson
+description: Something is wrong, unclear or missing in the course content.
+labels: [content]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address, and the section or problem title.
+      placeholder: https://sanoy24.github.io/dsa-academy-site/two-pointers/, "Opposite ends"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: Quote the sentence or code. If code fails, give the input, what it returns and what it should return.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional.

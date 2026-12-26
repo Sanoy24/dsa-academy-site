@@ -1,4 +1,7 @@
-# Built output: store and check out with LF everywhere.
 * text=auto eol=lf
 *.png binary
 *.wasm binary
+*.zip binary
+src/vendor/** linguist-vendored
+src/data/problem-index.js linguist-generated
+src/playground/starters.js linguist-generated
