@@ -37,7 +37,7 @@ After the lessons there is a pattern drill, mixed and timed problem sets, a fina
   <img src="docs/editor-light.png" width="640" alt="A lesson's code block being run: find_max on all negative numbers wrongly returns 0">
 </picture></p>
 
-There is no account. Progress is saved in your browser, and **Progress → Backup** moves it to another device.
+There is no account. Progress is saved in your browser, and **Progress → Backup** moves it to another device. The site counts visits anonymously with [GoatCounter](https://www.goatcounter.com), without cookies, and the Progress page has a switch to turn that off.
 
 ## Run it locally
 

@@ -7,6 +7,7 @@ import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
 import { clearPositions, continueOnClick, getPosition } from '../core/position.js';
 import { syncStatus, onSyncStatus } from '../core/sync.js';
 import { replaceCode } from '../core/code-store.js';
+import { setStats, statsHere, statsOn } from '../core/stats.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const lessons = CHAPTERS.filter((c) => c.kind === 'lesson');
@@ -17,7 +18,8 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export function renderDashboard() {
   const node = el('article', { class: 'article dashboard' });
   const saveArea = backup();   // built once, so an import's message and choices survive the redraw
-  const draw = () => node.replaceChildren(...build(), saveArea);
+  const visits = statsHere() ? privacy() : null;
+  const draw = () => node.replaceChildren(...[...build(), saveArea, visits].filter(Boolean));
   draw();
   const unsub = progress.subscribe(() => {
     // Keep a focused field (import box) intact; redraw only the figures when typing.
@@ -156,6 +158,20 @@ function problemStats(d) {
       el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Level'), el('th', { scope: 'col' }, 'Solved'), el('th', { scope: 'col' }, 'Attempted'), el('th', { scope: 'col' }, 'Review later'))),
       el('tbody', {}, LEVELS.map((l) => el('tr', {}, el('th', { scope: 'row' }, levelBadge(l)), ...['solved', 'attempted', 'review'].map((s) => el('td', { class: 'mono' }, String(by(l, s))))))),
       el('tfoot', {}, el('tr', {}, el('th', { scope: 'row' }, 'All levels'), ...['solved', 'attempted', 'review'].map((s) => el('td', { class: 'mono' }, String(total(s)))))))));
+}
+
+/** What the public site counts, and the switch to stop it. */
+function privacy() {
+  const text = () => (statsOn() ? 'Do not count my visits' : 'Count my visits again');
+  const button = el('button', { class: 'btn', type: 'button', onclick: () => {
+    if (!setStats(!statsOn())) return toast('This browser is not saving settings for this site.', { tone: 'bad' });
+    button.textContent = text();
+    toast(statsOn() ? 'Visits from this browser are counted.' : 'Visits from this browser are no longer counted.');
+  } }, text());
+  return el('section', { class: 'dash-section' },
+    sectionHead('Privacy', 'What this site counts'),
+    el('p', { class: 'section-note' }, 'To learn which chapters help, the site counts page visits, the site you came from, and whether someone ran code, used a figure, reached a summary or clicked the support button. The counting service, GoatCounter, also notes the browser, system, country and screen width. It sets no cookies and does not store your IP address. Your code, answers and progress are never sent to it.'),
+    el('div', { class: 'backup-row' }, button));
 }
 
 /* ── Backup: export (download when the viewer allows it, copy always), import (file or paste), reset */

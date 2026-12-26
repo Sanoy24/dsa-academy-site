@@ -6,6 +6,7 @@ import { el, icon } from '../core/dom.js';
 import { codeHead, codePanel, copyButton, disclosure } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
 import { codeStore } from '../core/code-store.js';
+import { countOnce } from '../core/stats.js';
 import { codeEditor } from './editor.js';
 import { runPython, pythonLoaded } from './runner.js';
 
@@ -106,6 +107,7 @@ function build({ key, starter, title, highlight, tests = [], call: sample = '', 
   async function run() {
     if (busy) return;
     busy = true;
+    countOnce('ran-code');
     runBtn.setAttribute('aria-disabled', 'true');
     editor.clearError();
     output.replaceChildren();
