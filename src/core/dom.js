@@ -1,4 +1,5 @@
 // DOM helpers. Text always enters as text nodes; nothing here parses HTML.
+import { toHref } from './links.js';
 
 /** el('div', { class: 'x', onclick: fn, 'aria-label': '…' }, child, 'text', [more]) */
 export function el(tag, props = {}, ...kids) {
@@ -20,6 +21,7 @@ function setProps(n, props) {
   for (const [k, v] of Object.entries(props ?? {})) {
     if (v == null || v === false) continue;
     if (k === 'class') n.setAttribute('class', v);
+    else if (k === 'href') n.setAttribute(k, toHref(String(v)));
     else if (k === 'text') n.textContent = v;
     else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v === true ? '' : String(v));

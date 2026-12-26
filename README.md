@@ -7,6 +7,12 @@ An interactive course in data structures and algorithms that takes a developer w
 
 **→ Open the course: https://sanoy24.github.io/dsa-academy-site/**
 
+## Start here
+
+- [DSA roadmap](https://sanoy24.github.io/dsa-academy-site/roadmap/): 100 lessons in the order to learn them
+- [Practice problems](https://sanoy24.github.io/dsa-academy-site/practice/) by topic and level, with solutions in Python
+- Popular lessons: [Big O](https://sanoy24.github.io/dsa-academy-site/asymptotic-notation/), [two pointers](https://sanoy24.github.io/dsa-academy-site/two-pointers/), [sliding window](https://sanoy24.github.io/dsa-academy-site/sliding-window/), [binary search](https://sanoy24.github.io/dsa-academy-site/binary-search/), [dynamic programming](https://sanoy24.github.io/dsa-academy-site/dp-foundations/)
+
 ## What's inside
 
 - **Chapters taught from first principles**, each with learning objectives, a deep explanation, diagrams, line-by-line Python, complexity tables with justifications, worked examples, common mistakes and interview pitfalls.

@@ -3,6 +3,8 @@ import { el } from './core/dom.js';
 import { initTheme } from './layout/theme.js';
 import { createShell } from './layout/shell.js';
 import { onRoute } from './core/router.js';
+import { pageHref, site } from './core/links.js';
+import { hasStatic, mount } from './core/takeover.js';
 import { loadChapter } from './core/loader.js';
 import { renderStub, renderLoading, renderLoadError } from './views/reader.js';
 import { renderChapter } from './views/chapter.js';
@@ -20,7 +22,6 @@ import { chapterById } from './data/curriculum.js';
 window.__dsaBooted = true;
 
 const shell = createShell({ themeButton: initTheme() });
-document.getElementById('app').replaceChildren(shell.node);
 
 const PAGE_VIEWS = {
   home: ['', () => renderHome({ openCourse: shell.open })],
@@ -36,9 +37,18 @@ let token = 0;   // ignores a slow chapter load that finishes after the reader m
 function show(node, { id, crumbText, contents }, destroy) {
   teardown?.();
   teardown = destroy ?? null;
+  const settle = mount(shell.node);
   shell.main.replaceChildren(node);
   shell.setPage({ id, crumbText, contents });
   window.scrollTo(0, 0);
+  if (settle) settle(); else if (site()) nameTab(id, crumbText);
+}
+
+/** On the public site the first page's own title and address tags are already right; later ones follow the reader. */
+function nameTab(id, title) {
+  document.title = title ? `${title} | DSA Mastery Academy` : 'DSA Mastery Academy';
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = new URL(pageHref(id), location.origin).href;
 }
 
 async function openChapter(id, { resume = false } = {}) {
@@ -49,7 +59,7 @@ async function openChapter(id, { resume = false } = {}) {
     const page = MASTERY_VIEWS[id]();
     return show(page.node, { id, crumbText: meta.title }, page.destroy);
   }
-  show(renderLoading(id), { id, crumbText: meta.title });
+  if (!hasStatic(id)) show(renderLoading(id), { id, crumbText: meta.title });
   try {
     const { chapter, problems } = await loadChapter(id);
     if (mine !== token) return;
@@ -59,7 +69,7 @@ async function openChapter(id, { resume = false } = {}) {
     if (resume) view.resume();
   } catch (e) {
     console.error(e);
-    if (mine === token) show(renderLoadError(id, e, () => openChapter(id, { resume })), { id, crumbText: meta.title });
+    if (mine === token && !hasStatic(id)) show(renderLoadError(id, e, () => openChapter(id, { resume })), { id, crumbText: meta.title });
   }
 }
 

@@ -369,3 +369,20 @@ a.btn { text-decoration: none; }
 .iv-step input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--accent); }
 .iv-notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 var(--ui-xs)/1.6 var(--font-mono); padding: var(--space-4); background: var(--surface); border-radius: var(--radius-2); }
 .iv-abandon { display: flex; justify-content: center; }
+
+/* ── Public site: a page's ready-made text, before the app takes over (tools/site/build.mjs) */
+:is([data-static]) .brand-name { display: inline; }
+.static-nav { display: flex; gap: var(--space-4); margin-left: auto; font: 500 var(--ui-sm)/1 var(--font-ui); }
+.static-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; }
+.static-nav a:hover { color: var(--accent); }
+.code .plain { display: block; width: max-content; min-width: 100%; box-sizing: border-box; padding: 0 var(--space-5); white-space: pre; }
+[data-static] .toc-list a { color: inherit; text-decoration: none; font: 400 var(--ui-sm)/1.9 var(--font-ui); }
+[data-static] .toc-list a:hover { color: var(--accent); }
+[data-static] details > summary { cursor: pointer; font: 500 var(--ui-sm)/1.6 var(--font-ui); }
+[data-static] .static-problem { scroll-margin-top: 72px; padding-block: var(--space-4); border-top: 1px solid var(--line); }
+[data-static] .static-problem > * + * { margin-top: var(--space-3); }
+.static-viz { padding-left: var(--space-4); border-left: 3px solid var(--line); }
+.static-part { scroll-margin-top: 72px; margin-top: var(--space-6); }
+.static-builds { color: var(--muted); font-size: .88em; }
+.prose .static-topic { font-size: var(--h3); }
+.static-home .article { box-sizing: border-box; padding: var(--space-8) 16px var(--space-9); max-width: calc(var(--column) + 32px); }

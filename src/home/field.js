@@ -1,6 +1,7 @@
 // The home page scene: N points on one canvas. Each scene only says where every point should be;
 // the points then ease there, so any scroll position (and any jump) gives a smooth change of shape.
 import { N, random, buildTree, recordMergeSort, recordSearch } from './algorithms.js';
+import { navigate } from '../core/router.js';
 import { CHAPTERS } from '../data/curriculum.js';
 
 const TARGET = 706;          // a leaf, so finding it takes all 10 looks
@@ -284,7 +285,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     if (scene !== 'map') return;
     const hovering = mouse.on;
     point(e); pickChapter(); mouse.on = hovering;
-    if (hovered >= 0) location.hash = CHAPTERS[hovered].id;
+    if (hovered >= 0) navigate(CHAPTERS[hovered].id);
   };
   addEventListener('pointermove', onMove, { passive: true });
   document.documentElement.addEventListener('pointerleave', onLeave);

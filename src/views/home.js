@@ -2,6 +2,7 @@
 // search → the map of the course. The drawing is in home/field.js; this file is the words around it.
 import { el, icon } from '../core/dom.js';
 import { progress } from '../core/progress.js';
+import { pageHref } from '../core/links.js';
 import { continueOnClick } from '../core/position.js';
 import { CHAPTERS, chapterById } from '../data/curriculum.js';
 import { createField } from '../home/field.js';
@@ -74,7 +75,7 @@ export function renderHome({ openCourse }) {
       if (at.index !== shown) {
         shown = at.index;
         const c = chapterById.get(CHAPTERS[at.index].id);
-        spot.href = `#${c.id}`;
+        spot.href = pageHref(c.id);
         spot.replaceChildren(el('span', {}, c.kind === 'assessment' ? 'Assessment' : `Chapter ${c.num}`), c.title);
       }
       const half = spot.offsetWidth / 2 + 8;
