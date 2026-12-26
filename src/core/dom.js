@@ -56,9 +56,10 @@ const ICONS = {
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   upload: 'M12 20V9M7 14l5-5 5 5M5 4h14',
   retry: 'M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5',
+  heart: 'M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z',
   flip: 'M7 4 3 8l4 4M3 8h13a5 5 0 0 1 0 10h-3',
 };
-const FILLED = new Set(['play', 'pause', 'next', 'prev']);
+const FILLED = new Set(['play', 'pause', 'next', 'prev', 'heart']);
 
 export function icon(name) {
   const filled = FILLED.has(name);

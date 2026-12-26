@@ -6,6 +6,15 @@
 .btn-danger { background: var(--bad); border-color: var(--bad); color: var(--bg); }
 .btn-danger:hover { background: color-mix(in srgb, var(--bad) 85%, var(--ink)); }
 .btn[hidden] { display: none; }
+.btn-love { min-height: 46px; padding-inline: 22px; border-color: color-mix(in srgb, var(--love) 26%, transparent); border-radius: var(--radius-pill); background: var(--love-soft); color: var(--love); font-weight: 600; text-decoration: none; }
+.btn-love:hover { border-color: var(--love); background: color-mix(in srgb, var(--love) 9%, var(--love-soft)); }
+.btn-love svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: no-preference) { .btn-love:hover svg { animation: beat 640ms var(--ease); } }
+@keyframes beat { 0%, 45%, 100% { transform: scale(1); } 22% { transform: scale(1.28); } 68% { transform: scale(1.16); } }
+.support { display: grid; justify-items: center; gap: var(--space-4); margin-top: var(--space-7); text-align: center; }
+.support[hidden] { display: none; }
+.support p { margin: 0; font: 400 var(--ui-sm)/1.6 var(--font-ui); color: var(--muted); text-wrap: balance; }
+.dl .support { justify-items: stretch; margin: var(--space-5) var(--space-3) var(--space-4); }
 label.btn { user-select: none; }
 
 /* ── Chips, levels, status marks */
