@@ -6,7 +6,6 @@ import { statusIcon, supportNote } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
 import { progress } from '../core/progress.js';
 import { PARTS, CHAPTERS } from '../data/curriculum.js';
-import { site } from '../core/links.js';
 
 const OPEN_KEY = 'dsa.parts.open';
 const numbered = CHAPTERS.map((c, i) => ({ ...c, num: i + 1 }));
@@ -61,9 +60,7 @@ export function courseMap(currentId) {
 
   return el('nav', { class: 'dl', 'aria-label': 'Course chapters' },
     el('ol', { class: 'dl-top' },
-      el('li', { 'data-q': 'your progress dashboard' }, el('a', { href: '#dashboard', class: 'dl-link is-view', 'aria-current': currentId === 'dashboard' ? 'page' : null }, el('span', { class: 'dl-num' }, icon('chart')), el('span', { class: 'dl-title' }, 'Your progress'))),
-      // A page of the public site only (tools/site/build.mjs).
-      site() ? el('li', { 'data-q': 'roadmap syllabus' }, el('a', { href: `${site().base}roadmap/`, class: 'dl-link is-view' }, el('span', { class: 'dl-num' }, icon('toc')), el('span', { class: 'dl-title' }, 'Roadmap'))) : null),
+      el('li', { 'data-q': 'your progress dashboard' }, el('a', { href: '#dashboard', class: 'dl-link is-view', 'aria-current': currentId === 'dashboard' ? 'page' : null }, el('span', { class: 'dl-num' }, icon('chart')), el('span', { class: 'dl-title' }, 'Your progress')))),
     parts,
     supportNote());
 }

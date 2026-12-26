@@ -1,12 +1,13 @@
-// The roadmap page of the public site: pick a goal, and a breadth-first search walks back through
+// The roadmap: pick a goal, and a breadth-first search walks back through
 // everything it builds on, then the chapters it found are numbered in the order to learn them.
-// The page works without this file: its chapter list is plain HTML (tools/site/build.mjs).
+// On the public site the same article is also the ready-made page (tools/site/build.mjs), so its folded
+// chapter list can be read without scripts.
 import { el, svg, icon, prefersReducedMotion } from '../core/dom.js';
 import { site } from '../core/links.js';
 import { progress } from '../core/progress.js';
-import { countOnce, countPage } from '../core/stats.js';
-import { PARTS } from '../data/curriculum.js';
-import { ACROSS, CORE, LESSONS, LEVEL, LEVELS, byId, pathTo } from './path.js';
+import { countOnce } from '../core/stats.js';
+import { CHAPTERS, PARTS, chapterById } from '../data/curriculum.js';
+import { ACROSS, CORE, LESSONS, LEVEL, LEVELS, byId, pathTo } from '../roadmap/path.js';
 
 const WAVE = 420, STEP = 45;
 const PICKS = [['core', 'Interview essentials'], ['sliding-window', 'Sliding window'], ['dijkstra', 'Dijkstra'], ['knapsack', 'Knapsack'], ['mock-interviews', 'Mock interviews']];
@@ -15,6 +16,31 @@ const nameOf = (goal) => (goal === 'core' ? 'the interview essentials' : byId.ge
 const chapters = (n) => `${n} chapter${n === 1 ? '' : 's'}`;
 const mastered = (id) => progress.status(id) === 'mastered';
 
+/** The page without its map, which needs a running app. */
+export function roadmapArticle() {
+  return el('article', { class: 'article road-page' },
+    el('header', { class: 'page-head' }, el('span', { class: 'label kicker' }, 'Roadmap'), el('h1', { class: 'page-title' }, 'The DSA roadmap'), el('p', { class: 'dek' }, 'Pick a goal. See exactly what to learn first.')),
+    el('div', { id: 'road' }, el('div', { class: 'road-stage' })),
+    el('div', { class: 'road-list prose' }, PARTS.map((p) => {
+      const inPart = CHAPTERS.filter((c) => c.part === p.id), lessons = inPart.filter((c) => c.kind === 'lesson').length;
+      return el('details', { id: p.id },
+        el('summary', {}, el('h2', {}, p.title), el('span', {}, lessons ? chapters(lessons) : 'tests and exam')),
+        el('p', {}, p.blurb),
+        el('ol', { start: chapterById.get(inPart[0].id).num }, inPart.map((c) => el('li', {}, el('a', { href: `#${c.id}` }, c.title), ` – ${c.blurb}`))));
+    })));
+}
+
+/** @returns {{ node: HTMLElement, destroy: () => void }} */
+export function renderRoadmap() {
+  const node = roadmapArticle(), stop = start(node.querySelector('#road'));
+  // A link to a part ("roadmap/#graphs") opens that part of the list.
+  const reveal = () => { const part = site() && location.hash.length > 1 && [...node.querySelectorAll('details')].find((d) => d.id === location.hash.slice(1)); if (part) { part.open = true; part.scrollIntoView(); } };
+  addEventListener('hashchange', reveal);
+  requestAnimationFrame(reveal);
+  return { node, destroy() { stop(); removeEventListener('hashchange', reveal); } };
+}
+
+/** Draws the map and its controls into `host`. @returns {() => void} stops it */
 function start(host) {
   const small = matchMedia('(max-width: 760px)');
   let goal = null, timers = [], nodes, lines, points, size;
@@ -62,7 +88,7 @@ function start(host) {
     const goals = goalsOf(goal), { waves, order } = pathTo(goals), fast = quick || prefersReducedMotion();
     picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.goal === goal)));
     any.value = goal === 'core' || PICKS.some(([id]) => id === goal) ? '' : goal;
-    history.replaceState(null, '', `?to=${goal}`);
+    if (site()) history.replaceState(null, '', `?to=${goal}`);   // a link to this path
     stage.classList.add('is-searching');
     stage.classList.remove('is-path');
     nodes.forEach((n) => { n.classList.remove('is-found', 'is-goal', 'is-step'); n.num.textContent = ''; });
@@ -132,22 +158,15 @@ function start(host) {
   stage.addEventListener('click', (e) => { const id = nearest(e); if (id) choose(id); });
   host.addEventListener('click', (e) => { if (e.target.closest('.road-picks button, .road-stage')) countOnce('used-figure'); });
   any.addEventListener('change', () => countOnce('used-figure'));
-  small.addEventListener('change', () => { stop(); draw(); if (goal) choose(goal, { quick: true }); });
+  const onSize = () => { stop(); draw(); if (goal) choose(goal, { quick: true }); };
+  small.addEventListener('change', onSize);
 
   draw();
-  const asked = new URLSearchParams(location.search).get('to');
+  const asked = site() && new URLSearchParams(location.search).get('to');
   if (asked === 'core' || byId.has(asked)) choose(asked);
   else {
     say.textContent = `Every dot is a chapter, joined to what it builds on. ${small.matches ? 'Tap' : 'Pick'} one, or choose a goal above.`;
     stage.classList.add('is-arriving');
   }
-}
-
-countPage('roadmap', 'Roadmap');
-if (site()) {
-  start(document.getElementById('road'));
-  // A link to a part ("roadmap/#graphs") opens that part of the list.
-  const reveal = () => { const part = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (part?.tagName === 'DETAILS') { part.open = true; part.scrollIntoView(); } };
-  addEventListener('hashchange', reveal);
-  reveal();
+  return () => { stop(); small.removeEventListener('change', onSize); };
 }

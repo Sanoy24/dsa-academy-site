@@ -9,6 +9,7 @@ import { loadChapter } from './core/loader.js';
 import { renderStub, renderLoading, renderLoadError } from './views/reader.js';
 import { renderChapter } from './views/chapter.js';
 import { renderHome } from './views/home.js';
+import { renderRoadmap } from './views/roadmap.js';
 import { renderDashboard } from './views/dashboard.js';
 import { renderPractice } from './views/practice.js';
 import { renderRevision } from './views/revision.js';
@@ -26,6 +27,7 @@ const shell = createShell({ themeButton: initTheme() });
 
 const PAGE_VIEWS = {
   home: ['', () => renderHome({ openCourse: shell.open })],
+  roadmap: ['Roadmap', renderRoadmap],
   dashboard: ['Your progress', renderDashboard],
   practice: ['Practice', renderPractice],
   revision: ['Revision', renderRevision],
