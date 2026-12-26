@@ -1,0 +1,1205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Binary Search Tree in Python: Insert and Delete</title><meta name="description" content="The BST ordering invariant, search, insert and the three delete cases, plus ordered queries a hash table cannot answer. 6 problems with solutions."><link rel="canonical" href="https://sanoy24.github.io/dsa-academy-site/binary-search-trees/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="article"><meta property="og:site_name" content="DSA Mastery Academy"><meta property="og:title" content="Binary Search Tree in Python: Insert and Delete"><meta property="og:description" content="The BST ordering invariant, search, insert and the three delete cases, plus ordered queries a hash table cannot answer. 6 problems with solutions."><meta property="og:url" content="https://sanoy24.github.io/dsa-academy-site/binary-search-trees/"><meta property="og:image" content="https://sanoy24.github.io/dsa-academy-site/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn algorithms by watching them think, beside a glowing search tree."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/tokens.css" onerror="this.onerror=null;this.href='../src/styles/tokens.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/base.css" onerror="this.onerror=null;this.href='../src/styles/base.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/reader.css" onerror="this.onerror=null;this.href='../src/styles/reader.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/components.css" onerror="this.onerror=null;this.href='../src/styles/components.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/views.css" onerror="this.onerror=null;this.href='../src/styles/views.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/home.css" onerror="this.onerror=null;this.href='../src/styles/home.css'"><script>window.dsaSite={base:new URL('../',location.href).pathname,page:'binary-search-trees'};try{var t=JSON.parse(localStorage.getItem('dsa.theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/main.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/dom.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/links.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/theme.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/storage.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/shell.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/sidebar.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/ui/kit.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/code.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/inline.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/progress.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/merge.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/code-store.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/data/curriculum.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/drawer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/router.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/takeover.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/loader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/content/schema.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/reader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/chapter.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/blocks.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/diagrams.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/registry.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/find-game.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/halving-scale.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/bs-stepper.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/binary-search.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/growth-plot.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/sliding-window.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/player.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/sorting.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/graph-search.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/linked-list.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/dp-table.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/heap.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/dijkstra.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/bst.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/hash-table.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/stack-queue.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/array-pointers.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/playground.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/editor.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/runner.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/quiz/assessment.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/quiz/quiz.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/practice/problem.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/position.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/chapter-sections.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/home.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/home/field.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/home/algorithms.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/dashboard.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/sync.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/practice.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/data/problem-index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/revision.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/revision/srs.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/interview.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/page.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/drill.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/analysis.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/challenges.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/exam.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/content/exam/index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/exam-score.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/report.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/readiness.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/plan-view.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/plan.js"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DSA course","item":"https://sanoy24.github.io/dsa-academy-site/"},{"@type":"ListItem","position":2,"name":"Data Structures","item":"https://sanoy24.github.io/dsa-academy-site/roadmap/#data-structures"},{"@type":"ListItem","position":3,"name":"Binary Search Trees","item":"https://sanoy24.github.io/dsa-academy-site/binary-search-trees/"}]},{"@type":["LearningResource","Article"],"headline":"Binary Search Tree in Python: Insert and Delete","name":"Binary Search Trees","description":"The BST ordering invariant, search, insert and the three delete cases, plus ordered queries a hash table cannot answer. 6 problems with solutions.","url":"https://sanoy24.github.io/dsa-academy-site/binary-search-trees/","mainEntityOfPage":"https://sanoy24.github.io/dsa-academy-site/binary-search-trees/","image":"https://sanoy24.github.io/dsa-academy-site/preview.png","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner to intermediate","teaches":["State the binary-search-tree invariant precisely (every key in the left subtree is smaller, every key in the right subtree is larger) and prove that it holds exactly when the inorder traversal is strictly increasing.","Implement search, insert and delete, including the two-children case of deletion, and prove that each operation preserves the invariant.","Answer ordered queries that a hash table cannot: minimum and maximum, floor and ceiling, successor, range queries and the k-th smallest key.","Explain why every operation costs O(h), why h is O(log n) on average for random insertion orders but n − 1 for sorted ones, and what that means for choosing a structure.","Validate a BST correctly with value bounds (and show why comparing each node only with its children fails), and build a balanced BST from sorted data in O(n).","Compare a BST with a sorted array and a hash table, and know what Python offers instead of a built-in tree map."],"about":["BST property","Tree DFS/BFS","Binary search","Data-structure design","Divide and conquer"],"dateModified":"2026-12-24","position":23,"isPartOf":{"@type":"Course","@id":"https://sanoy24.github.io/dsa-academy-site/#course","name":"Data Structures and Algorithms in Python","url":"https://sanoy24.github.io/dsa-academy-site/"},"author":{"@type":"Organization","name":"DSA Mastery Academy","url":"https://sanoy24.github.io/dsa-academy-site/"},"publisher":{"@type":"Organization","@id":"https://sanoy24.github.io/dsa-academy-site/#org","name":"DSA Mastery Academy","url":"https://sanoy24.github.io/dsa-academy-site/","logo":"https://sanoy24.github.io/dsa-academy-site/apple-touch-icon.png"}}]}</script></head><body><div id="app"><div class="app" data-static="binary-search-trees"><header class="bar"><div class="bar-row"><a class="brand" href="../"><span class="brand-name">DSA Mastery</span></a><nav class="static-nav" aria-label="Site"><a href="../roadmap/">Roadmap</a><a href="../practice/">Practice</a><a href="../interview/">Interview</a></nav></div></header><main class="page"><article class="article chapter"><header class="page-head"><nav class="label kicker" aria-label="Breadcrumb"><a href="../">DSA Mastery Academy</a> / <a href="../roadmap/#data-structures">Data Structures</a> / Chapter 23</nav><h1 class="page-title">Binary Search Trees</h1><p class="dek">The ordering invariant and search, insert and delete.</p><div class="byline"><span class="badge essential">Essential</span><span>6 practice problems</span></div></header><details class="toc-inline" open><summary>Contents</summary><ol class="toc-list"><li><a href="#s-start">What you will learn</a></li><li><a href="#s-intro">Introduction</a></li><li><a href="#s-d-invariant">The ordering invariant</a></li><li><a href="#s-d-search">Search: one path from the root</a></li><li><a href="#s-d-insert">Insert: search, then attach</a></li><li><a href="#s-d-delete">Delete: three cases</a></li><li><a href="#s-d-ordered">Ordered queries: what a hash table cannot do</a></li><li><a href="#s-d-height">Everything is O(h): how tall does a BST get?</a></li><li><a href="#s-d-compare">BST, sorted array or hash table?</a></li><li><a href="#s-d-augment">Augmenting nodes: rank and select in O(h)</a></li><li><a href="#s-visuals">See it</a></li><li><a href="#s-code">The code</a></li><li><a href="#s-complexity">What it costs</a></li><li><a href="#s-examples">Worked examples</a></li><li><a href="#s-pitfalls">Mistakes and edge cases</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-practice">Practice problems</a></li></ol></details><section id="s-start" class="ch-section"><h2 class="ch-h">What you will learn</h2><div class="ch-body prose"><ul><li>State the binary-search-tree invariant precisely (every key in the left subtree is smaller, every key in the right subtree is larger) and prove that it holds exactly when the inorder traversal is strictly increasing.</li><li>Implement search, insert and delete, including the two-children case of deletion, and prove that each operation preserves the invariant.</li><li>Answer ordered queries that a hash table cannot: minimum and maximum, floor and ceiling, successor, range queries and the k-th smallest key.</li><li>Explain why every operation costs <span class="math">O(h)</span>, why <span class="math">h</span> is <span class="math">O(log n)</span> on average for random insertion orders but <span class="math">n − 1</span> for sorted ones, and what that means for choosing a structure.</li><li>Validate a BST correctly with value bounds (and show why comparing each node only with its children fails), and build a balanced BST from sorted data in <span class="math">O(n)</span>.</li><li>Compare a BST with a sorted array and a hash table, and know what Python offers instead of a built-in tree map.</li></ul><p>Builds on: <a href="../tree-traversals/">Tree Traversals</a>.</p></div></section><section id="s-intro" class="ch-section"><h2 class="ch-h">Introduction</h2><div class="ch-body prose"><p>A sorted array answers "is 42 here?" in <span class="math">O(log n)</span> by binary search, but inserting 42 costs <span class="math">O(n)</span>, because everything after it shifts. A hash table inserts in <span class="math">O(1)</span> on average, but cannot say what the smallest key is, or which keys lie between 40 and 50, without looking at all of them. Many programs need both: a leaderboard, a calendar of bookings, an order book of prices, a database index.</p><p>A <strong>binary search tree</strong> (BST) keeps keys in order the way a sorted array does, but stores them in linked nodes so that inserting and deleting do not shift anything. Each node splits the remaining keys into "smaller" (to the left) and "larger" (to the right), so a search follows one path from the root, discarding a whole subtree at every step, exactly like binary search discards half of an array.</p><p>The catch is the shape. A BST is only as fast as it is short, and the shape depends on the order the keys arrived in. This chapter builds the operations, proves them correct, and measures exactly how the shape can go wrong, which motivates <a href="../avl-trees/" class="xref">Balanced Trees and AVL Rotations</a>.</p><details><summary>Insert 1, 2, 3, 4, 5 in that order into an empty BST (each new key goes left if smaller, right if larger, starting from the root). What is the height of the result, in edges?</summary><p><strong>4. </strong><strong>4.</strong> Every new key is larger than everything before it, so it always goes right: the tree is a chain 1 → 2 → 3 → 4 → 5 with height <span class="math">n − 1 = 4</span>. Searching it is a linear scan. Inserting the same keys in the order 3, 1, 4, 2, 5 gives height 2.</p></details></div></section><section id="s-d-invariant" class="ch-section"><h2 class="ch-h">The ordering invariant</h2><div class="ch-body prose"><p>A <strong>binary search tree</strong> is a binary tree whose nodes hold keys from an ordered set (numbers, strings, anything that supports <code>&lt;</code>) such that, <strong>for every node</strong> <span class="math">x</span>:</p><ul><li>every key in <span class="math">x</span>'s <strong>left subtree</strong> is <strong>less than</strong> <span class="math">x</span>'s key, and</li><li>every key in <span class="math">x</span>'s <strong>right subtree</strong> is <strong>greater than</strong> <span class="math">x</span>'s key.</li></ul><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="96" y2="225" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="96" cy="225" r="18" data-id="n4" class="dg-vertex"></circle><text x="96" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n3" class="dg-vertex"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>The running example. Every key left of 8 (1, 3, 4, 6, 7) is smaller than 8; every key to its right (10, 13, 14) is larger. The same holds at every node: left of 6 is 4, right of 6 is 7.</figcaption></figure><aside class="callout tone-warning"><span class="callout-label">The whole subtree, not just the child</span><p>The rule is about <strong>all</strong> descendants on each side. The tree 5(4, 6(3, 7)) satisfies "left child &lt; node &lt; right child" at every node, yet it is not a BST: 3 is in 5's right subtree but smaller than 5. A search for 3 compares it with 5, goes left to 4, and reports 3 missing although it is in the tree. Worked example 3 shows the correct validator.</p></aside><p><strong>Duplicates.</strong> This chapter keeps keys <strong>distinct</strong>: inserting an existing key does nothing (a set), or updates its value (a map). If duplicates must be kept, either store a count in the node, or fix a convention such as "equal keys go right" (left <span class="math">&lt;</span>, right <span class="math">≥</span>) and apply it everywhere, including in search and validation.</p><aside class="callout tone-proof"><span class="callout-label">A binary tree is a BST exactly when its inorder is strictly increasing</span><p><strong>BST ⟹ sorted inorder</strong>, by structural induction. The inorder of a tree with root <span class="math">x</span> is (inorder of the left subtree) <span class="math">x</span> (inorder of the right subtree). By the hypothesis both parts are increasing; every key in the first part is less than <span class="math">x</span>, and every key in the last part is greater than <span class="math">x</span>, so the whole sequence is increasing.</p><p><strong>Sorted inorder ⟹ BST.</strong> The keys of <span class="math">x</span>'s left subtree appear in the inorder exactly in the block right before <span class="math">x</span>, and the keys of its right subtree in the block right after it. If the whole sequence is increasing, everything before <span class="math">x</span> is less than <span class="math">x</span> and everything after is greater, so the invariant holds at <span class="math">x</span>, and <span class="math">x</span> was arbitrary. ∎</p><p>Two consequences: an inorder traversal of a BST lists its keys <strong>in sorted order</strong> in <span class="math">O(n)</span>, and checking that the inorder is increasing is a correct way to validate a BST.</p></aside><p><strong>How many BSTs hold the keys 1 … n?</strong> The root can be any key <span class="math">k</span>; then the left subtree is a BST on <span class="math">1 … k − 1</span> and the right one on <span class="math">k + 1 … n</span>, chosen independently. That is the same recurrence as the number of binary-tree shapes: the Catalan numbers 1, 1, 2, 5, 14, 42 (<a href="../trees/" class="xref">Trees and Binary Trees</a>). In fact each shape can be labelled with <span class="math">1 … n</span> as a BST in exactly one way: by inorder.</p></div></section><section id="s-d-search" class="ch-section"><h2 class="ch-h">Search: one path from the root</h2><div class="ch-body prose"><p>To find key <span class="math">k</span>: start at the root. If the node's key equals <span class="math">k</span>, done. If <span class="math">k</span> is smaller, the invariant says <span class="math">k</span> can only be in the left subtree, so go left; if larger, go right. If you step onto <code>None</code>, <span class="math">k</span> is not in the tree.</p><aside class="callout tone-proof"><span class="callout-label">Search is correct</span><p><strong>Invariant:</strong> if <span class="math">k</span> is anywhere in the tree, it is in the subtree rooted at the current node. It holds at the root. If <span class="math">k</span> is less than the current key, every key in the right subtree is greater than the current key, hence greater than <span class="math">k</span>, so <span class="math">k</span> is not there (nor at the current node); if <span class="math">k</span> is in the tree, it is in the left subtree. The other direction is symmetric. Each step moves one level down, so the loop ends after at most <span class="math">h + 1</span> steps, either at <span class="math">k</span> or at an empty subtree, which by the invariant means <span class="math">k</span> is absent. ∎</p></aside><p>The search visits one node per level: <span class="math">O(h)</span> time. The iterative version needs <span class="math">O(1)</span> extra space; the recursive version needs <span class="math">O(h)</span> stack, for no benefit, so search is usually written as a loop.</p><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="96" y2="225" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="96" cy="225" r="18" data-id="n4" class="dg-vertex is-hl"></circle><text x="96" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex is-hl"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n3" class="dg-vertex is-hl"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex is-hl"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>Searching for 4: 4 &lt; 8 go left; 4 &gt; 3 go right; 4 &lt; 6 go left; found. Four comparisons, and the subtrees at 10, 1 and 7 were never touched.</figcaption></figure></div></section><section id="s-d-insert" class="ch-section"><h2 class="ch-h">Insert: search, then attach</h2><div class="ch-body prose"><p>To insert <span class="math">k</span>, search for it. If it is found, the key is already present (do nothing, or update the stored value). Otherwise the search ends at an empty child slot, and that is exactly where <span class="math">k</span> belongs: attach a new leaf there.</p><aside class="callout tone-proof"><span class="callout-label">Insert preserves the invariant</span><p>The new leaf is placed under the path the search followed. At every node <span class="math">a</span> on that path, the search went left if <span class="math">k &lt; a</span> and right if <span class="math">k &gt; a</span>, so <span class="math">k</span> ends up in <span class="math">a</span>'s left subtree exactly when it is smaller than <span class="math">a</span>: the invariant holds at every ancestor. Nodes off the path have unchanged subtrees, and a leaf has no subtrees to check. ∎</p></aside><p>Insertion never moves existing nodes, so the <strong>shape depends on the insertion order</strong>. The first key becomes the root forever. Inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 gives the running example (height 3). Inserting the same nine keys in sorted order gives a chain of height 8.</p><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 304 322" style="max-width:304px" role="img" aria-label="tree with root 1"><line x1="92.5" y1="33" x2="145" y2="97" class="dg-edge"></line><line x1="145" y1="97" x2="194" y2="161" class="dg-edge"></line><line x1="194" y1="161" x2="236" y2="225" class="dg-edge"></line><line x1="236" y1="225" x2="264" y2="289" class="dg-edge"></line><circle cx="264" cy="289" r="18" data-id="e" class="dg-vertex"></circle><text x="264" y="289" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="236" cy="225" r="18" data-id="d" class="dg-vertex"></circle><text x="236" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="194" cy="161" r="18" data-id="c" class="dg-vertex"></circle><text x="194" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="145" cy="97" r="18" data-id="b" class="dg-vertex"></circle><text x="145" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="92.5" cy="33" r="18" data-id="a" class="dg-vertex"></circle><text x="92.5" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text></svg></div></div><figcaption>Inserting 1, 3, 4, 6, 7 in increasing order: every key goes right of every earlier key. A valid BST, and a linked list in disguise.</figcaption></figure></div></section><section id="s-d-delete" class="ch-section"><h2 class="ch-h">Delete: three cases</h2><div class="ch-body prose"><p>Deletion is the subtle operation. Find the node <span class="math">z</span> holding the key, then:</p><ol><li><strong><span class="math">z</span> is a leaf:</strong> remove it (its parent's pointer becomes <code>None</code>).</li><li><strong><span class="math">z</span> has one child:</strong> splice it out: its parent points directly at <span class="math">z</span>'s only child.</li><li><strong><span class="math">z</span> has two children:</strong> find its <strong>inorder successor</strong> <span class="math">s</span>, the smallest key in <span class="math">z</span>'s right subtree (go right once, then left as far as possible). Copy <span class="math">s</span>'s key into <span class="math">z</span>, then delete <span class="math">s</span> from the right subtree. <span class="math">s</span> has no left child (otherwise that child would be smaller and still in the right subtree), so deleting it is case 1 or case 2.</li></ol><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n4" class="dg-vertex is-hl"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>Deleting 3 from the running example: it has two children, so its successor 4 (the smallest key right of 3) replaces it, and the old node 4, a leaf, is removed.</figcaption></figure><aside class="callout tone-proof"><span class="callout-label">Deletion preserves the invariant</span><p><strong>Cases 1 and 2.</strong> Removing a leaf removes a key from some subtrees and changes no comparisons. Splicing out <span class="math">z</span> moves <span class="math">z</span>'s child subtree <span class="math">C</span> up one level, into the position <span class="math">z</span> held. For any ancestor <span class="math">a</span>, <span class="math">C</span> was inside <span class="math">a</span>'s left (or right) subtree before and still is, so all its keys are still on the correct side of <span class="math">a</span>. Inside <span class="math">C</span> nothing changes.</p><p><strong>Case 3.</strong> Let <span class="math">s</span> be the minimum of <span class="math">z</span>'s right subtree <span class="math">R</span>. After the copy, <span class="math">z</span> holds <span class="math">s</span>'s key. <strong>Left side:</strong> every key in <span class="math">z</span>'s left subtree is less than <span class="math">z</span>'s old key, which is less than <span class="math">s</span> (since <span class="math">s</span> is in <span class="math">R</span>): so it is less than the new key. <strong>Right side:</strong> every remaining key in <span class="math">R</span> is greater than <span class="math">s</span>, because <span class="math">s</span> was the minimum of <span class="math">R</span> and keys are distinct. <strong>Ancestors:</strong> <span class="math">s</span> was in the same subtree of every ancestor of <span class="math">z</span> as <span class="math">z</span> was (<span class="math">R</span> lies inside <span class="math">z</span>'s subtree), so moving its key to <span class="math">z</span>'s position keeps it on the correct side of each ancestor. Finally removing <span class="math">s</span> from <span class="math">R</span> is case 1 or 2, already shown safe. ∎</p></aside><aside class="callout tone-note"><span class="callout-label">Copying keys versus moving nodes</span><p>Copying the successor's key (and value) into <span class="math">z</span> is the simplest implementation and is what interview solutions do. If other code holds references to particular nodes, or nodes carry large satellite data, it is better to relink the successor <strong>node</strong> into <span class="math">z</span>'s place instead, so that no surviving node changes its contents. Using the inorder <strong>predecessor</strong> (the maximum of the left subtree) is equally correct.</p></aside><p>Every case walks one path (to <span class="math">z</span>, then to <span class="math">s</span>) and changes <span class="math">O(1)</span> pointers: <span class="math">O(h)</span> time.</p></div></section><section id="s-d-ordered" class="ch-section"><h2 class="ch-h">Ordered queries: what a hash table cannot do</h2><div class="ch-body prose"><p>Because the keys are ordered along the tree, questions about order also cost <span class="math">O(h)</span> instead of <span class="math">O(n)</span>:</p><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Query</th><th scope="col">How</th><th scope="col">Cost</th></tr></thead><tbody><tr><td data-label="Query">minimum / maximum</td><td class="is-mid" data-label="How">go left (right) until there is no further child</td><td data-label="Cost"><span class="math">O(h)</span></td></tr><tr><td class="is-mid" data-label="Query"><strong>floor</strong>(x): largest key ≤ x</td><td class="is-long" data-label="How">walk down; whenever a key ≤ x, remember it and go right (a larger candidate may exist); otherwise go left</td><td data-label="Cost"><span class="math">O(h)</span></td></tr><tr><td class="is-mid" data-label="Query"><strong>ceiling</strong>(x): smallest key ≥ x</td><td class="is-mid" data-label="How">the mirror image of floor</td><td data-label="Cost"><span class="math">O(h)</span></td></tr><tr><td class="is-mid" data-label="Query"><strong>successor</strong> of a key in the tree</td><td class="is-long" data-label="How">if it has a right subtree: that subtree's minimum; otherwise the nearest ancestor of which it is in the <strong>left</strong> subtree (the last place the search went left)</td><td data-label="Cost"><span class="math">O(h)</span></td></tr><tr><td data-label="Query">all keys in <span class="math">[lo, hi]</span></td><td class="is-long" data-label="How">inorder traversal that skips a left subtree when the key is <span class="math">&lt; lo</span> and a right subtree when the key is <span class="math">&gt; hi</span></td><td data-label="Cost"><span class="math">O(h + k)</span> for <span class="math">k</span> results</td></tr><tr><td data-label="Query"><span class="math">k</span>-th smallest</td><td class="is-long" data-label="How">iterative inorder, stopping after <span class="math">k</span> visits; or store subtree sizes in the nodes ([Advanced] section below)</td><td class="is-mid" data-label="Cost"><span class="math">O(h + k)</span>, or <span class="math">O(h)</span> with sizes</td></tr></tbody></table></div><aside class="callout tone-proof"><span class="callout-label">Why floor walks right after a hit</span><p><strong>Invariant:</strong> the answer is either the best candidate remembered so far or a key in the current subtree. If the current key <span class="math">c ≤ x</span>, then <span class="math">c</span> is a candidate, and everything in the left subtree is smaller than <span class="math">c</span>, so it cannot beat <span class="math">c</span>: only the right subtree can hold a better (larger, still ≤ x) key. If <span class="math">c &gt; x</span>, then <span class="math">c</span> and its entire right subtree exceed <span class="math">x</span>: only the left subtree can hold candidates. When the walk reaches <code>None</code>, the remembered candidate is the answer (or there is none). ∎</p></aside><p>This is the reason to choose a BST over a hash table: "the nearest booking after 14:00", "all prices between 100 and 120", "the 10th-best score" are all <span class="math">O(log n)</span>-ish in a balanced BST and <span class="math">O(n)</span> in a hash table.</p></div></section><section id="s-d-height" class="ch-section"><h2 class="ch-h">Everything is O(h): how tall does a BST get?</h2><div class="ch-body prose"><p>Search, insert, delete, min, max, floor, ceiling and successor all walk one root-to-leaf path, so they all cost <span class="math">Θ(h)</span> in the worst case for that tree. Everything therefore depends on the height, and the height depends on the insertion order:</p><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Insertion order (<span class="math">n</span> keys)</th><th scope="col">Height</th><th scope="col">Search cost</th></tr></thead><tbody><tr><td class="is-mid" data-label="Insertion order (n keys)">sorted (or reverse sorted)</td><td data-label="Height"><span class="math">n − 1</span>: a chain</td><td data-label="Search cost"><span class="math">Θ(n)</span></td></tr><tr><td class="is-mid" data-label="Insertion order (n keys)">"middle first", recursively (listing 5)</td><td data-label="Height"><span class="math">⌊log₂ n⌋</span>: the minimum</td><td data-label="Search cost"><span class="math">Θ(log n)</span></td></tr><tr><td data-label="Insertion order (n keys)">uniformly random order</td><td class="is-long" data-label="Height"><span class="math">O(log n)</span> expected; average node depth ≈ <span class="math" data-long>2 ln n ≈ 1.39 log₂ n</span></td><td data-label="Search cost"><span class="math">O(log n)</span> expected</td></tr></tbody></table></div><p><strong>Why random order gives logarithmic depth (sketch).</strong> The root is equally likely to be any of the <span class="math">n</span> keys, so on average it splits them into two parts of comparable size, just as a random pivot splits an array in quicksort. In fact a BST built by random insertions makes exactly the comparisons quicksort makes with the same keys as pivots, so the total depth of all nodes equals quicksort's comparison count: about <span class="math">2n ln n</span>, giving an average depth of about <span class="math">2 ln n</span>. The expected <strong>height</strong> is also <span class="math">O(log n)</span> (asymptotically about <span class="math">4.31 ln n</span>), a deeper result.</p><p><strong>Measured</strong> on CPython 3.13 with distinct random keys: average depth 10.6, 15.8, 20.3 and 24.5 for <span class="math" data-long>n = 10³, 10⁴, 10⁵, 10⁶</span> (theory: <span class="math" data-long>2 ln n − 2.85</span> gives 11.0, 15.6, 20.2, 24.8), and height 21, 29, 41 and 51 (the minimum possible for <span class="math">10⁶</span> keys is 19). Inserting 5,000 keys in sorted order took <strong>1.54 s</strong> and produced height 4,999; the same keys shuffled took <strong>0.012 s</strong>, height 26.</p><aside class="callout tone-warning"><span class="callout-label">Real input is rarely random</span><p>Timestamps, auto-increment IDs and sorted files all arrive in order, which is exactly the worst case. A plain BST is therefore not used in production. <strong>Self-balancing</strong> BSTs (AVL trees, red-black trees) do a little extra work on each insert and delete to keep the height <span class="math">O(log n)</span> in the <strong>worst</strong> case (<a href="../avl-trees/" class="xref">Balanced Trees and AVL Rotations</a>, <a href="../red-black-trees/" class="xref">Red-Black Trees</a>). Everything in this chapter still applies to them: they are BSTs with an extra rule about shape.</p></aside></div></section><section id="s-d-compare" class="ch-section"><h2 class="ch-h">BST, sorted array or hash table?</h2><div class="ch-body prose"><div class="table-wrap roomy"><table class="stack"><caption>Pick a hash table when you only need lookup by exact key; a sorted array when the data rarely changes; a balanced BST when keys change often <strong>and</strong> you need order.</caption><thead><tr><th scope="col">Operation</th><th scope="col">Sorted array</th><th scope="col">Hash table</th><th scope="col">Balanced BST</th><th scope="col">Plain BST (worst)</th></tr></thead><tbody><tr><td data-label="Operation">search</td><td data-label="Sorted array"><span class="math">O(log n)</span></td><td data-label="Hash table"><span class="math">O(1)</span> average</td><td data-label="Balanced BST"><span class="math">O(log n)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td data-label="Operation">insert / delete</td><td data-label="Sorted array"><span class="math">O(n)</span> (shifting)</td><td data-label="Hash table"><span class="math">O(1)</span> average</td><td data-label="Balanced BST"><span class="math">O(log n)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td data-label="Operation">min / max</td><td data-label="Sorted array"><span class="math">O(1)</span></td><td data-label="Hash table"><span class="math">O(n)</span></td><td data-label="Balanced BST"><span class="math">O(log n)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td class="is-mid" data-label="Operation">floor, ceiling, successor</td><td data-label="Sorted array"><span class="math">O(log n)</span></td><td data-label="Hash table"><span class="math">O(n)</span></td><td data-label="Balanced BST"><span class="math">O(log n)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td data-label="Operation">all keys in sorted order</td><td data-label="Sorted array"><span class="math">O(n)</span></td><td data-label="Hash table"><span class="math">O(n log n)</span> (sort first)</td><td data-label="Balanced BST"><span class="math">O(n)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td data-label="Operation">keys in <span class="math">[lo, hi]</span></td><td data-label="Sorted array"><span class="math">O(log n + k)</span></td><td data-label="Hash table"><span class="math">O(n)</span></td><td data-label="Balanced BST"><span class="math">O(log n + k)</span></td><td data-label="Plain BST (worst)"><span class="math">O(n)</span></td></tr><tr><td data-label="Operation">memory per key</td><td data-label="Sorted array">one slot</td><td class="is-mid" data-label="Hash table">a slot plus spare capacity</td><td class="is-mid" data-label="Balanced BST">a node (≈ 56 bytes in Python)</td><td data-label="Plain BST (worst)">a node</td></tr></tbody></table></div><p><strong>Python has no built-in tree map.</strong> <code>dict</code> and <code>set</code> are hash tables. For ordered data, the usual tools are <code>bisect</code> on a sorted list (fast lookups, <span class="math">O(n)</span> inserts, but the shifting is a fast memory move, so it is practical up to around <span class="math">10⁵</span>–<span class="math">10⁶</span> keys) and the third-party <code data-long>sortedcontainers.SortedList</code> (a list of sorted lists, <span class="math">O(log n)</span>-ish in practice). Interview code usually writes its own <code>TreeNode</code>. For scale, <span class="math">10⁵</span> lookups among <span class="math">10⁶</span> random keys took 1.47 s in a Python BST, 0.40 s with <code>bisect</code> on a sorted list, and 0.056 s in a <code>set</code>: pointer chasing through Python objects is slow, and that is a constant factor the <span class="math">O(log n)</span> hides.</p></div></section><section id="s-d-augment" class="ch-section"><h2 class="ch-h">Augmenting nodes: rank and select in O(h)</h2><div class="ch-body prose"><p>Store in every node the <strong>size</strong> of its subtree. Insert and delete already walk the path to the changed node; updating the size of each node on that path keeps the field correct at <span class="math">O(1)</span> extra cost per step. Then:</p><ul><li><strong>select(k)</strong>, the <span class="math">k</span>-th smallest key (1-based): let <span class="math">L</span> be the size of the left subtree. If <span class="math">k ≤ L</span>, recurse left; if <span class="math">k = L + 1</span>, it is this node; otherwise look for the <span class="math">(k − L − 1)</span>-th smallest on the right.</li><li><strong>rank(x)</strong>, the number of keys less than <span class="math">x</span>: walk down as in search, adding <span class="math">L + 1</span> every time you go right.</li></ul><p>Both are <span class="math">O(h)</span>, so <span class="math">O(log n)</span> in a balanced tree. This <strong>augmentation</strong> idea (store a summary of the subtree, maintain it along the modified path) also gives interval trees and the order-statistic trees behind "count of smaller numbers after self". Listing 6 implements size-augmented insert and select.</p></div></section><section id="s-visuals" class="ch-section"><h2 class="ch-h">See it</h2><div class="ch-body prose"><p class="static-viz"><strong>Interactive: </strong>Search, insert, delete and inorder on a tree you build yourself. Before each step, predict which way the walk goes. In <em>Delete</em>, try the root (two children), and enter keys in sorted order to see the tree turn into a chain.</p><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="96" y2="225" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="96" cy="225" r="18" data-id="n4" class="dg-vertex"></circle><text x="96" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n3" class="dg-vertex"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>The running example, built by inserting 8, 3, 10, 1, 6, 14, 4, 7, 13. Its inorder 1 3 4 6 7 8 10 13 14 is sorted.</figcaption></figure><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="96" y2="225" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="96" cy="225" r="18" data-id="n4" class="dg-vertex"></circle><text x="96" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n3" class="dg-vertex"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex is-hl"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex is-hl"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex is-hl"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex is-hl"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>Searching for 13 (or inserting 12, which would become the left child of 13): every step discards one subtree. The path is the whole cost: <span class="math">O(h)</span>.</figcaption></figure><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 360 258" style="max-width:360px" role="img" aria-label="tree with root 8"><line x1="166" y1="33" x2="82" y2="97" class="dg-edge"></line><line x1="166" y1="33" x2="250" y2="97" class="dg-edge"></line><line x1="82" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="82" y1="97" x2="124" y2="161" class="dg-edge"></line><line x1="124" y1="161" x2="152" y2="225" class="dg-edge"></line><line x1="250" y1="97" x2="292" y2="161" class="dg-edge"></line><line x1="292" y1="161" x2="264" y2="225" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="n1" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="152" cy="225" r="18" data-id="n7" class="dg-vertex"></circle><text x="152" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="124" cy="161" r="18" data-id="n6" class="dg-vertex is-hl"></circle><text x="124" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="82" cy="97" r="18" data-id="n3" class="dg-vertex"></circle><text x="82" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="264" cy="225" r="18" data-id="n13" class="dg-vertex"></circle><text x="264" y="225" class="dg-label" text-anchor="middle" dominant-baseline="central">13</text><circle cx="292" cy="161" r="18" data-id="n14" class="dg-vertex"></circle><text x="292" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">14</text><circle cx="250" cy="97" r="18" data-id="n10" class="dg-vertex"></circle><text x="250" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">10</text><circle cx="166" cy="33" r="18" data-id="n8" class="dg-vertex"></circle><text x="166" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">8</text></svg></div></div><figcaption>After deleting 4 (a leaf), 6 has only a right child, 7. Deleting 6 next would splice 7 into 6's place as 3's right child.</figcaption></figure><figure class="block-figure"><div class="figure-surface"><div class="dg-scroll"><svg class="dg dg-svg" viewBox="0 0 248 194" style="max-width:248px" role="img" aria-label="tree with root 4"><line x1="124" y1="33" x2="68" y2="97" class="dg-edge"></line><line x1="124" y1="33" x2="180" y2="97" class="dg-edge"></line><line x1="68" y1="97" x2="40" y2="161" class="dg-edge"></line><line x1="68" y1="97" x2="96" y2="161" class="dg-edge"></line><line x1="180" y1="97" x2="152" y2="161" class="dg-edge"></line><line x1="180" y1="97" x2="208" y2="161" class="dg-edge"></line><circle cx="40" cy="161" r="18" data-id="d" class="dg-vertex"></circle><text x="40" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">1</text><circle cx="96" cy="161" r="18" data-id="e" class="dg-vertex"></circle><text x="96" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">3</text><circle cx="68" cy="97" r="18" data-id="b" class="dg-vertex"></circle><text x="68" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">2</text><circle cx="152" cy="161" r="18" data-id="f" class="dg-vertex"></circle><text x="152" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">5</text><circle cx="208" cy="161" r="18" data-id="g" class="dg-vertex"></circle><text x="208" y="161" class="dg-label" text-anchor="middle" dominant-baseline="central">7</text><circle cx="180" cy="97" r="18" data-id="c" class="dg-vertex"></circle><text x="180" y="97" class="dg-label" text-anchor="middle" dominant-baseline="central">6</text><circle cx="124" cy="33" r="18" data-id="a" class="dg-vertex"></circle><text x="124" y="33" class="dg-label" text-anchor="middle" dominant-baseline="central">4</text></svg></div></div><figcaption>The keys 1 to 7 built "middle first" from a sorted array (listing 5): height 2, the minimum. The same keys inserted in sorted order give height 6.</figcaption></figure></div></section><section id="s-code" class="ch-section"><h2 class="ch-h">The code</h2><div class="ch-body prose"><h3>Search and insert</h3><figure class="block-code"><pre class="code"><code class="plain">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def search(root, key):
+    """The node holding key, or None. Iterative: O(h) time, O(1) space."""
+    node = root
+    while node is not None and node.val != key:
+        node = node.left if key &lt; node.val else node.right
+    return node
+
+def insert(root, key):
+    """Insert key (ignored if present). Returns the root, which is new if the tree was empty."""
+    if root is None:
+        return TreeNode(key)
+    if key &lt; root.val:
+        root.left = insert(root.left, key)
+    elif key &gt; root.val:
+        root.right = insert(root.right, key)
+    return root                          # equal: already present, nothing to do
+
+def insert_iter(root, key):
+    new = TreeNode(key)
+    if root is None:
+        return new
+    node = root
+    while True:
+        if key == node.val:
+            return root
+        if key &lt; node.val:
+            if node.left is None:
+                node.left = new
+                return root
+            node = node.left
+        else:
+            if node.right is None:
+                node.right = new
+                return root
+            node = node.right
+
+root = None
+for k in [8, 3, 10, 1, 6, 14, 4, 7, 13]:
+    root = insert(root, k)
+print(search(root, 6).val, search(root, 5))                  # 6 None
+print(search(root, 13) is search(insert_iter(root, 13), 13))  # True: no duplicate</code></pre></figure><ul><li><strong>Lines 5–10: </strong><strong>Search.</strong> The loop stops at the key or at <code>None</code>. At each node the invariant says the key can only be on one side, so one comparison decides the direction. No recursion is needed, so the extra space is <span class="math">O(1)</span>.</li><li><strong>Lines 12–15: </strong><strong>Recursive insert</strong> returns the root of the subtree after insertion. An empty subtree becomes a new leaf: that is how the new node gets attached, through the assignment in the caller.</li><li><strong>Lines 16–20: </strong>Smaller keys go into the left subtree and larger into the right; the assignment <code data-long>root.left = insert(root.left, key)</code> reconnects the (possibly new) subtree. An equal key falls through: the tree is a set, so nothing changes.</li><li><strong>Lines 22–38: </strong><strong>Iterative insert</strong> walks down with the same comparisons and attaches the new node at the first empty slot on the side it needs. It avoids recursion depth limits on tall trees. The caller must still use the returned root, because an empty tree gets a new one.</li><li><strong>Lines 41–45: </strong>Inserting 8, 3, 10, 1, 6, 14, 4, 7, 13 builds the running example. <code data-long>search(root, 5)</code> walks 8 → 3 → 6 → 4 and steps off the tree to the right of 4: <code>None</code>.</li></ul><h3>Delete, with the two-children case</h3><figure class="block-code"><pre class="code"><code class="plain">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def insert(root, key):
+    if root is None:
+        return TreeNode(key)
+    if key &lt; root.val:
+        root.left = insert(root.left, key)
+    elif key &gt; root.val:
+        root.right = insert(root.right, key)
+    return root
+
+def inorder(root):
+    return inorder(root.left) + [root.val] + inorder(root.right) if root else []
+
+def delete(root, key):
+    """Remove key if present. Returns the new root of this subtree."""
+    if root is None:
+        return None                          # key not in the tree
+    if key &lt; root.val:
+        root.left = delete(root.left, key)
+    elif key &gt; root.val:
+        root.right = delete(root.right, key)
+    else:                                    # root holds the key
+        if root.left is None:
+            return root.right                # leaf or right child only
+        if root.right is None:
+            return root.left                 # left child only
+        succ = root.right                    # two children: find the successor,
+        while succ.left is not None:         # the smallest key on the right
+            succ = succ.left
+        root.val = succ.val                  # copy it up
+        root.right = delete(root.right, succ.val)   # and remove it below
+    return root
+
+root = None
+for k in [8, 3, 10, 1, 6, 14, 4, 7, 13]:
+    root = insert(root, k)
+for k in [13, 14, 3, 8, 99]:
+    root = delete(root, k)
+    print(k, inorder(root), "root", root.val)</code></pre></figure><ul><li><strong>Lines 14–15: </strong>A compact inorder for printing small trees. (Its list concatenation is fine for a demo; <a href="../tree-traversals/" class="xref">Tree Traversals</a> explains why it is quadratic on chains.)</li><li><strong>Lines 17–24: </strong>First search for the key, recursively, so that each call can return the new root of its subtree and the parent reconnects it with <code data-long>root.left = …</code> or <code data-long>root.right = …</code>. A missing key reaches <code>None</code> and changes nothing.</li><li><strong>Lines 25–29: </strong><strong>Cases 1 and 2.</strong> With no left child, the right child (possibly <code>None</code>, for a leaf) takes this node's place; with no right child, the left child does. Returning it makes the parent point past the deleted node.</li><li><strong>Lines 30–32: </strong><strong>Case 3: two children.</strong> The successor is the leftmost node of the right subtree. It exists (the right subtree is non-empty) and has no left child.</li><li><strong>Lines 33–34: </strong>Copy the successor's key into this node, then delete that key from the right subtree. That recursive call finds the successor and removes it through case 1 or 2, so the recursion goes only one path deeper.</li><li><strong>Lines 37–42: </strong>Deleting 13 (a leaf), 14 (one child left after 13 is gone, so a leaf too), 3 (two children: successor 4), 8 (the root, two children: successor 10), and 99 (absent). The inorder stays sorted after every step: <code data-long>[1, 4, 6, 7, 10]</code> at the end, with root 10.</li></ul><h3>Validating a BST: bounds, and inorder</h3><figure class="block-code"><pre class="code"><code class="plain">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def is_bst_wrong(node):
+    """Checks only parent-child pairs. WRONG: see the test below."""
+    if node is None:
+        return True
+    if node.left and node.left.val &gt;= node.val:
+        return False
+    if node.right and node.right.val &lt;= node.val:
+        return False
+    return is_bst_wrong(node.left) and is_bst_wrong(node.right)
+
+def is_bst(node, lo=float("-inf"), hi=float("inf")):
+    """Every key must lie strictly between lo and hi."""
+    if node is None:
+        return True
+    if not (lo &lt; node.val &lt; hi):
+        return False
+    return (is_bst(node.left, lo, node.val)       # left: also below node.val
+            and is_bst(node.right, node.val, hi)) # right: also above node.val
+
+def is_bst_inorder(root):
+    prev, stack, node = None, [], root
+    while node or stack:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        if prev is not None and node.val &lt;= prev:
+            return False                 # inorder must be strictly increasing
+        prev = node.val
+        node = node.right
+    return True
+
+t = TreeNode(5, TreeNode(4), TreeNode(6, TreeNode(3), TreeNode(7)))
+print(is_bst_wrong(t), is_bst(t), is_bst_inorder(t))    # True False False</code></pre></figure><ul><li><strong>Lines 5–13: </strong>The tempting check compares each node with its own children only. It accepts the tree on line 37, where 3 sits in 5's right subtree.</li><li><strong>Lines 15–18: </strong><strong>Bounds.</strong> Each node is passed the open interval its key must lie in. The root may be anything (<span class="math">−∞</span> to <span class="math">+∞</span>).</li><li><strong>Lines 19–22: </strong>Going left, the upper bound tightens to the current key (everything there must be smaller); going right, the lower bound rises to it. A node therefore inherits the constraints of <strong>all</strong> its ancestors, not just its parent: in the test, 3 gets the interval <span class="math">(5, 6)</span> and fails.</li><li><strong>Lines 24–35: </strong><strong>Inorder.</strong> By the theorem in section D, a binary tree is a BST exactly when its inorder is strictly increasing, so walk it iteratively and compare each key with the previous one. <code data-long>prev is not None</code> (not <code>if prev</code>) matters: a previous key of 0 is falsy.</li><li><strong>Lines 37–38: </strong>Prints <code data-long>True False False</code>. Both correct versions are <span class="math">O(n)</span> time; bounds uses <span class="math">O(h)</span> stack, and the inorder version can stop at the first violation.</li></ul><h3>Minimum, floor, ceiling, successor and range queries</h3><figure class="block-code"><pre class="code"><code class="plain">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def insert(root, key):
+    if root is None:
+        return TreeNode(key)
+    if key &lt; root.val:
+        root.left = insert(root.left, key)
+    elif key &gt; root.val:
+        root.right = insert(root.right, key)
+    return root
+
+def minimum(root):
+    while root.left:
+        root = root.left
+    return root.val
+
+def floor(root, x):
+    """Largest key &lt;= x, or None."""
+    best = None
+    while root:
+        if root.val == x:
+            return x
+        if root.val &lt; x:
+            best = root.val              # a candidate; a larger one may be on the right
+            root = root.right
+        else:
+            root = root.left             # too big: only the left side can help
+    return best
+
+def ceiling(root, x):
+    """Smallest key &gt;= x, or None."""
+    best = None
+    while root:
+        if root.val == x:
+            return x
+        if root.val &gt; x:
+            best = root.val
+            root = root.left
+        else:
+            root = root.right
+    return best
+
+def successor(root, key):
+    """Smallest key strictly greater than key (key need not be in the tree)."""
+    best = None
+    while root:
+        if root.val &gt; key:
+            best = root.val              # last place we turned left
+            root = root.left
+        else:
+            root = root.right
+    return best
+
+def keys_between(root, lo, hi, out):
+    """Append the keys in [lo, hi] to out, in sorted order. O(h + k)."""
+    if root is None:
+        return out
+    if lo &lt; root.val:
+        keys_between(root.left, lo, hi, out)   # left side may hold keys &gt;= lo
+    if lo &lt;= root.val &lt;= hi:
+        out.append(root.val)
+    if root.val &lt; hi:
+        keys_between(root.right, lo, hi, out)  # right side may hold keys &lt;= hi
+    return out
+
+root = None
+for k in [8, 3, 10, 1, 6, 14, 4, 7, 13]:
+    root = insert(root, k)
+print(minimum(root), floor(root, 5), ceiling(root, 11), successor(root, 8))   # 1 4 13 10
+print(keys_between(root, 4, 10, []))                                          # [4, 6, 7, 8, 10]</code></pre></figure><ul><li><strong>Lines 14–17: </strong>The minimum is the leftmost node: every step left goes to smaller keys, and a node with no left child has nothing smaller below it. (The maximum is the mirror image.)</li><li><strong>Lines 19–30: </strong><strong>Floor.</strong> A key <span class="math">≤ x</span> is remembered and the walk continues <strong>right</strong>, where larger keys that might still be <span class="math">≤ x</span> live; a key <span class="math">&gt; x</span> sends the walk left. The proof is in section D. <code data-long>floor(root, 5)</code> sees 8 (go left), 3 (candidate, go right), 6 (go left), 4 (candidate, go right), <code>None</code>: answer 4.</li><li><strong>Lines 32–43: </strong><strong>Ceiling</strong> swaps the roles of left and right.</li><li><strong>Lines 45–54: </strong><strong>Successor</strong> without parent pointers: it is the ceiling of <code>key + ε</code>, so remember every node where the walk turned left. If the key has a right subtree, the walk ends at that subtree's minimum, the last left turn; otherwise the answer is the nearest ancestor where the walk went left.</li><li><strong>Lines 56–66: </strong><strong>Range query.</strong> An inorder traversal that skips subtrees that cannot contain keys in range: the left subtree only if <code data-long>lo &lt; root.val</code>, the right only if <code data-long>root.val &lt; hi</code>. It visits the <span class="math">k</span> answers plus at most two root-to-leaf boundary paths: <span class="math">O(h + k)</span>.</li><li><strong>Lines 68–72: </strong>On the running example: minimum 1; floor(5) = 4; ceiling(11) = 13; successor(8) = 10; keys in <span class="math">[4, 10]</span> are 4, 6, 7, 8, 10.</li></ul><h3>A balanced BST from a sorted list in O(n)</h3><figure class="block-code"><pre class="code"><code class="plain">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def from_sorted(keys):
+    """keys must be sorted and distinct. Height is floor(log2 n)."""
+    def make(lo, hi):                    # build from keys[lo:hi]
+        if lo &gt;= hi:
+            return None
+        mid = (lo + hi) // 2             # the middle key becomes the root
+        return TreeNode(keys[mid], make(lo, mid), make(mid + 1, hi))
+    return make(0, len(keys))
+
+def height(node):
+    return -1 if node is None else 1 + max(height(node.left), height(node.right))
+
+def inorder(node):
+    return inorder(node.left) + [node.val] + inorder(node.right) if node else []
+
+t = from_sorted(list(range(1, 8)))
+print(t.val, t.left.val, t.right.val, height(t))    # 4 2 6 2
+big = from_sorted(list(range(1000)))
+print(height(big), inorder(big) == list(range(1000)))   # 9 True</code></pre></figure><ul><li><strong>Lines 5–12: </strong>The middle key splits the rest into two halves of sizes differing by at most one, which become the left and right subtrees. Indices instead of slices keep it <span class="math">O(n)</span>: each key becomes one node with <span class="math">O(1)</span> work.</li><li><strong>Lines 7–11: </strong>It is a BST: everything in <code>keys[lo:mid]</code> is smaller than <code>keys[mid]</code> and everything in <code data-long>keys[mid+1:hi]</code> larger, because the list is sorted. Its height is <span class="math">⌊log₂ n⌋</span> because a range of size <span class="math">m</span> splits into parts of size at most <span class="math">⌊m/2⌋</span>, so after <span class="math">d</span> levels the ranges have size at most <span class="math">⌊n/2ᵈ⌋</span>.</li><li><strong>Lines 20–23: </strong>Seven keys give the perfect tree 4(2(1, 3), 6(5, 7)); 1,000 keys give height 9, the minimum <span class="math">⌊log₂ 1000⌋</span>. Use this to rebuild a degenerate BST: inorder to a sorted list (<span class="math">O(n)</span>), then <code>from_sorted</code> (<span class="math">O(n)</span>).</li></ul><h3>Size-augmented BST: select and rank in O(h) [Advanced]</h3><figure class="block-code"><pre class="code"><code class="plain">class Node:
+    __slots__ = ("val", "left", "right", "size")
+
+    def __init__(self, val):
+        self.val, self.left, self.right, self.size = val, None, None, 1
+
+def size(node):
+    return node.size if node else 0
+
+def insert(node, key):
+    if node is None:
+        return Node(key)
+    if key &lt; node.val:
+        node.left = insert(node.left, key)
+    elif key &gt; node.val:
+        node.right = insert(node.right, key)
+    else:
+        return node                      # present: sizes unchanged
+    node.size = 1 + size(node.left) + size(node.right)
+    return node
+
+def select(node, k):
+    """The k-th smallest key, 1-based."""
+    while node:
+        left = size(node.left)
+        if k &lt;= left:
+            node = node.left
+        elif k == left + 1:
+            return node.val
+        else:
+            k -= left + 1                # skip the left subtree and this node
+            node = node.right
+    raise IndexError("k out of range")
+
+def rank(node, x):
+    """How many keys are less than x."""
+    r = 0
+    while node:
+        if x &lt;= node.val:
+            node = node.left
+        else:
+            r += size(node.left) + 1     # node and its left subtree are all &lt; x
+            node = node.right
+    return r
+
+root = None
+for k in [8, 3, 10, 1, 6, 14, 4, 7, 13, 6]:
+    root = insert(root, k)
+print(root.size, select(root, 1), select(root, 5), select(root, 9), rank(root, 7))   # 9 1 7 14 4</code></pre></figure><ul><li><strong>Lines 1–8: </strong>Each node stores the number of nodes in its subtree. <code>size(None)</code> is 0, which keeps the formulas free of special cases.</li><li><strong>Lines 10–20: </strong>Insert recomputes <code>size</code> on the way back up the path, after the child has been updated. A duplicate returns early so the sizes are not changed. Delete would do the same along its path.</li><li><strong>Lines 22–33: </strong><strong>Select.</strong> With <span class="math">L</span> keys in the left subtree, this node is the <span class="math">(L + 1)</span>-th smallest in its subtree. Go left for smaller <span class="math">k</span>; go right for larger <span class="math">k</span>, subtracting the <span class="math">L + 1</span> keys skipped. One path: <span class="math">O(h)</span>.</li><li><strong>Lines 35–44: </strong><strong>Rank</strong> walks like a search for <span class="math">x</span>; each right turn passes the node and its whole left subtree, all of which are less than <span class="math">x</span>.</li><li><strong>Lines 46–49: </strong>Nine distinct keys (the second 6 is ignored). Sorted they are 1 3 4 6 7 8 10 13 14: the 1st is 1, the 5th is 7, the 9th is 14, and four keys (1, 3, 4, 6) are below 7.</li></ul></div></section><section id="s-complexity" class="ch-section"><h2 class="ch-h">What it costs</h2><div class="ch-body prose"><div class="table-wrap"><table class="cx-table stack"><thead><tr><th scope="col">Operation</th><th scope="col">Best</th><th scope="col">Average</th><th scope="col">Worst</th><th scope="col">Extra space</th></tr></thead><tbody><tr class="cx-top"><th scope="row">search, insert, delete</th><td class="mono cx is-wrap" data-label="Best"><span class="math">O(1)</span> (key at the root)</td><td class="mono cx is-wrap" data-label="Average"><span class="math">O(log n)</span> for random insertion orders</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">Θ(n)</span> (a chain)</td><td class="mono cx is-wrap" data-label="Extra space"><span class="math">O(1)</span> iterative, <span class="math">O(h)</span> recursive</td></tr><tr><td class="cx-why" colspan="5">Each walks one root-to-leaf path, one comparison per level. Delete adds a second walk to the successor, still on one path. Average depth for random orders is about <span class="math">2 ln n</span>.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">min, max, floor, ceiling, successor</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(h)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">One downward walk; each step discards a subtree that cannot hold the answer.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">inorder (sorted output)</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">Θ(n)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(h)</span></td></tr><tr><td class="cx-why" colspan="5">A full traversal; the BST invariant makes its order sorted.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">keys in <span class="math">[lo, hi]</span></th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(h + k)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(h)</span></td></tr><tr><td class="cx-why" colspan="5">Visits the <span class="math">k</span> answers plus at most two boundary paths of length <span class="math">h</span>.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row"><span class="math">k</span>-th smallest</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">O(h + k)</span>; <span class="math">O(h)</span> with subtree sizes</td><td class="mono cx" data-label="Extra space"><span class="math">O(h)</span></td></tr><tr><td class="cx-why" colspan="5">Stop the iterative inorder after <span class="math">k</span> pops; with sizes, one path decides.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">validate</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">Θ(n)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(h)</span></td></tr><tr><td class="cx-why" colspan="5">Every node must be checked against its bounds (or its inorder neighbour).</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">build by <span class="math">n</span> insertions</th><td class="mono cx" data-label="Best"><span class="math">Θ(n log n)</span></td><td class="mono cx is-wrap" data-label="Average"><span class="math">Θ(n log n)</span> for random orders</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">Θ(n²)</span> for sorted input</td><td class="mono cx" data-label="Extra space"><span class="math">O(n)</span></td></tr><tr><td class="cx-why" colspan="5">The <span class="math">i</span>-th insert costs the depth it lands at. Sorted input: <span class="math" data-long>0 + 1 + … + (n − 1)</span>. Measured: 5,000 sorted keys 1.54 s, shuffled 0.012 s.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">build from a sorted list (middle first)</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">Θ(n)</span></td><td class="mono cx is-wrap" data-label="Extra space"><span class="math">O(log n)</span> recursion</td></tr><tr><td class="cx-why" colspan="5">One node per key with <span class="math">O(1)</span> work; height <span class="math">⌊log₂ n⌋</span>.</td></tr></tbody></table></div><p><span class="math">n</span> is the number of keys, <span class="math">h</span> the height, <span class="math">k</span> the number of keys reported. <span class="math">h</span> ranges from <span class="math">⌊log₂ n⌋</span> to <span class="math">n − 1</span>; only a self-balancing tree guarantees the low end. <strong>Theory against practice:</strong> even at equal height, a Python BST is several times slower than <code>bisect</code> on a sorted list (1.47 s against 0.40 s for <span class="math">10⁵</span> lookups in <span class="math">10⁶</span> keys), because each step follows a pointer to a separate object.</p></div></section><section id="s-examples" class="ch-section"><h2 class="ch-h">Worked examples</h2><div class="ch-body prose"><h3>Searching: a hit and a miss</h3><p>In the running example 8(3(1, 6(4, 7)), 10(·, 14(13, ·))), trace the search for 7 and for 11. How many comparisons does each make, and where would 11 be inserted?</p><ol><li><strong>Search 7.</strong> At 8: 7 &lt; 8, go left. At 3: 7 &gt; 3, go right. At 6: 7 &gt; 6, go right. At 7: found. Four nodes visited.</li><li><strong>Why the right subtree of 8 was safe to skip:</strong> every key there is greater than 8, so none can be 7. Each comparison removes a whole subtree from consideration.</li><li><strong>Search 11.</strong> At 8: go right. At 10: 11 &gt; 10, go right. At 14: 11 &lt; 14, go left. At 13: 11 &lt; 13, go left: <code>None</code>. 11 is not in the tree. Four nodes visited.</li><li><strong>Insert 11.</strong> The search ended at the empty left slot of 13, so 11 becomes 13's left child. Check the invariant along the path: 11 is right of 8 (11 &gt; 8), right of 10 (11 &gt; 10), left of 14 (11 &lt; 14) and left of 13 (11 &lt; 13). All correct.</li><li><strong>Cost.</strong> Both searches visit at most <span class="math">h + 1 = 4</span> nodes (the height is 3). In a chain of the same 9 keys, a search for 14 would visit all 9.</li></ol><p><strong>Takeaway: </strong>A BST search is a walk down one path, choosing a side by one comparison per node. A miss ends at the exact empty slot where an insert would attach the key.</p><h3>Same keys, different orders, different trees</h3><p>Insert 1 … 7 in the orders (a) 4, 2, 6, 1, 3, 5, 7 and (b) 1, 2, 3, 4, 5, 6, 7 and (c) 4, 1, 2, 3, 6, 5, 7. Give each height and the total number of comparisons needed to build it.</p><ol><li><strong>(a) 4, 2, 6, 1, 3, 5, 7.</strong> 4 is the root; 2 and 6 its children; the rest fill the third level. A perfect tree: height 2. Comparisons: each key costs its depth: <span class="math" data-long>0 + 1 + 1 + 2 + 2 + 2 + 2 = 10</span>.</li><li><strong>(b) sorted.</strong> Each key goes right of all earlier keys: a chain, height 6. Comparisons <span class="math" data-long>0 + 1 + … + 6 = 21</span>. In general sorted input costs <span class="math">n(n − 1)/2</span>: quadratic.</li><li><strong>(c) 4, 1, 2, 3, 6, 5, 7.</strong> Root 4. 1 goes left; 2 right of 1; 3 right of 2: a zigzag of length 3 on the left. 6, 5, 7 make a balanced right side. Height 3; comparisons <span class="math" data-long>0 + 1 + 2 + 3 + 1 + 2 + 2 = 11</span>.</li><li><strong>All three are valid BSTs</strong> with the same inorder 1 2 3 4 5 6 7. The invariant fixes the order of keys, not the shape. Which shape you get is decided entirely by the first key (the root), then the first key on each side, and so on.</li></ol><p><strong>Takeaway: </strong>The insertion order decides the shape, and the shape decides the cost. Sorted input is the worst case: <span class="math">Θ(n²)</span> to build, <span class="math">Θ(n)</span> per search.</p><h3>Validating with bounds</h3><p>Is 5(4, 6(3, 7)) a BST? Show why checking each node against its children says yes, and trace the bounds check from listing 3 to show it is not.</p><ol><li><strong>Parent-child pairs.</strong> 4 &lt; 5 &lt; 6 at the root; 3 &lt; 6 &lt; 7 at node 6. Every pair is in order, so the local check returns <code>True</code>.</li><li><strong>But</strong> 3 is in 5's right subtree, and the invariant requires every key there to exceed 5. The inorder is 4 5 3 6 7, which is not increasing. A search for 3 compares with 5 and goes <strong>left</strong>, finds 4, goes left again, and reports "not found", even though 3 is in the tree.</li><li><strong>Bounds trace.</strong> <code data-long>is_bst(5, −∞, ∞)</code>: 5 is in range. Left: <code data-long>is_bst(4, −∞, 5)</code>: fine, and its children are <code>None</code>.</li><li><strong>Right:</strong> <code data-long>is_bst(6, 5, ∞)</code>: fine. Its left child: <code data-long>is_bst(3, 5, 6)</code>: 3 is not in <span class="math">(5, 6)</span>, so return <code>False</code>, and <code>False</code> propagates to the root.</li><li><strong>Why bounds work.</strong> Claim: <code data-long>is_bst(v, lo, hi)</code> returns <code>True</code> exactly when the subtree at <span class="math">v</span> is a BST with all keys in <span class="math">(lo, hi)</span>. By induction: a node passes when its key is in range, its left subtree is a BST within <span class="math">(lo, v)</span> and its right within <span class="math">(v, hi)</span>, which is precisely "BST at <span class="math">v</span> with keys in <span class="math">(lo, hi)</span>". Called with <span class="math">(−∞, ∞)</span> at the root, it decides the whole question. Each node is checked once: <span class="math">O(n)</span>.</li></ol><p><strong>Takeaway: </strong>A node is constrained by <strong>all</strong> of its ancestors. Pass the allowed interval down (or check that the inorder is increasing); never compare only with the children.</p><h3>Deleting a leaf, a one-child node and a two-children node</h3><p>From the running example, delete 13, then 14, then 3, then the root 8. Show the tree after each deletion, name the case, and check the invariant at the nodes that changed.</p><ol><li><strong>Delete 13: a leaf (case 1).</strong> The search goes 8 → 10 → 14 → 13. 13 has no children, so 14's left pointer becomes <code>None</code>. No comparisons change.</li><li><strong>Delete 14: now also a leaf.</strong> 10's right pointer becomes <code>None</code>. (Had 13 still been there, 14 would have had one child and case 2 would splice 13 up to be 10's right child: 13 &gt; 10, still valid.)</li><li><strong>Delete 3: two children (case 3).</strong> Its successor is the minimum of its right subtree 6(4, 7): go to 6, then left to 4, which has no left child. Copy 4 into the node that held 3, then delete the old 4 (a leaf) from the right subtree.</li><li><strong>Check at the changed node (now 4).</strong> Left subtree {1}: all smaller than 4, because they were smaller than 3. Right subtree {6, 7}: all larger than 4, because 4 was the smallest key there and is now gone. Ancestor 8: 4 is still in its left subtree and 4 &lt; 8. Valid.</li><li><strong>Delete 8, the root: two children.</strong> Successor: right once to 10, which has no left child, so 10 is the successor. Copy 10 into the root and delete the old 10 from the right subtree; it is a leaf, so the root's right pointer becomes <code>None</code>. The tree is 10(4(1, 6(·, 7)), ·), inorder 1 4 6 7 10.</li><li><strong>Cost and a caution.</strong> Each deletion walked at most two paths (to the node, then to its successor): <span class="math">O(h)</span>. Notice that always using the successor removes keys from right subtrees and makes the tree lean left over many deletions; alternating between successor and predecessor, or using a balanced tree, avoids the drift.</li></ol><p><strong>Takeaway: </strong>Leaf: remove. One child: splice the child up. Two children: replace the key with its successor (the minimum on the right), then delete the successor, which has at most one child.</p></div></section><section id="s-pitfalls" class="ch-section"><h2 class="ch-h">Mistakes and edge cases</h2><div class="ch-body prose"><h3>Validating with parent-child comparisons only</h3><p>5(4, 6(3, 7)) passes a local check but is not a BST. Pass bounds down, or check that the inorder is strictly increasing.</p><h3>Using <code>int</code> sentinels for the bounds</h3><p>Starting the bounds at <code>-2**31</code> and <code>2**31 - 1</code> fails when a key equals one of them (a node holding <span class="math">2³¹ − 1</span> is rejected by <code data-long>lo &lt; val &lt; hi</code>). Use <code data-long>float("-inf")</code> and <code>float("inf")</code>, or <code>None</code> for "no bound".</p><h3>Forgetting to reconnect the returned subtree</h3><p>Recursive insert and delete return the new root of the subtree. Calling <code data-long>insert(root.left, key)</code> without assigning the result to <code>root.left</code> loses the new node; calling <code data-long>delete(root, key)</code> without <code>root = …</code> keeps a deleted root when the root itself was removed.</p><h3>Deleting a two-children node by promoting one child</h3><p>Replacing the node with its left child leaves the left child with <strong>three</strong> subtrees to hold (its own two plus the deleted node's right subtree). Use the successor (or predecessor), which has at most one child.</p><h3>"BST operations are O(log n)"</h3><p>They are <span class="math">O(h)</span>. <span class="math">h = O(log n)</span> on average for random insertion orders and always for self-balancing trees, but a plain BST built from sorted data has <span class="math">h = n − 1</span>. Say "<span class="math">O(h)</span>: <span class="math">O(log n)</span> if balanced".</p><h3>Duplicates</h3><p>Decide the policy before coding: ignore, count, or "equal goes right". The validator must use the same rule: with "equal goes right", the condition becomes <code data-long>lo &lt;= val &lt; hi</code>. Inconsistent rules make searches miss keys that are present.</p><h3>Deleting the root, and the empty tree</h3><p>The root can be deleted (the tree may become empty, so <code>delete</code> returns <code>None</code>), and every operation must accept <code>None</code>. Test: empty tree, single node, delete root with 0, 1 and 2 children.</p><h3>Ignoring the BST property</h3><p>A generic binary-tree solution is correct on a BST but usually slower. The lowest common ancestor in a BST needs no recursion over both sides: walk down until <span class="math">p</span> and <span class="math">q</span> fall on different sides (<span class="math">O(h)</span>, exercise 2). Range sums can skip whole subtrees. Always ask: "where does the ordering let me skip work?"</p></div></section><section id="s-summary" class="ch-section"><h2 class="ch-h">Summary</h2><div class="ch-body prose"><ul><li><strong>Invariant:</strong> for every node, all keys in the left subtree are smaller and all keys in the right subtree are larger. It is about whole subtrees, not just children.</li><li>A binary tree is a BST <strong>if and only if</strong> its inorder is strictly increasing. Inorder lists a BST's keys in sorted order.</li><li><strong>Search:</strong> compare, go left or right, stop at the key or at <code>None</code>. <strong>Insert:</strong> search, attach a leaf at the empty slot where the search ended.</li><li><strong>Delete:</strong> leaf → remove; one child → splice it up; two children → copy in the successor (minimum of the right subtree, which has no left child) and delete it below.</li><li><strong>Ordered queries</strong> in <span class="math">O(h)</span>: min/max, floor/ceiling (remember the candidate, keep walking), successor (last left turn), range in <span class="math">O(h + k)</span>, <span class="math">k</span>-th smallest in <span class="math">O(h + k)</span> or <span class="math">O(h)</span> with subtree sizes.</li><li><strong>Everything is <span class="math">O(h)</span>.</strong> <span class="math">h</span> is about <span class="math">2 ln n</span> on average for random orders, but <span class="math">n − 1</span> for sorted input (<span class="math">Θ(n²)</span> to build). Real data is often sorted, hence self-balancing trees.</li><li><strong>Validate</strong> with bounds passed down from all ancestors (<span class="math">±∞</span> at the root), or by checking that the inorder increases. Never compare only with the children.</li><li>Build a balanced BST from sorted keys "middle first" in <span class="math">O(n)</span>, height <span class="math">⌊log₂ n⌋</span>.</li><li><strong>Choose:</strong> hash table for exact-key lookups only; sorted array for static ordered data; balanced BST for changing ordered data. Python: <code>bisect</code> on a list or <code data-long>sortedcontainers</code>.</li><li>Augment nodes with subtree sizes for rank and select in <span class="math">O(h)</span>. [Advanced]</li></ul></div></section><section id="s-practice" class="ch-section"><h2 class="ch-h">Practice problems</h2><div class="ch-body prose"><article id="pr-binary-search-trees-search" class="static-problem"><h3>Search in a BST <span class="level level-beginner"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Beginner</span></h3><p>Given the root of a BST and a value, return the node holding that value (so the subtree rooted there), or <code>None</code> if it is absent. Use the ordering: do not visit the whole tree.</p><p>Example: <code>root = [4, 2, 7, 1, 3], val = 2</code> → <code>[2, 1, 3]</code></p><details><summary>Brute force solution</summary><p>Ignore the ordering: search the whole tree recursively, left and right.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def search_bst(root, val):
+    if root is None or root.val == val:
+        return root
+    return search_bst(root.left, val) or search_bst(root.right, val)</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(h)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Walk down one path, choosing the side by one comparison per node.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def search_bst(root, val):
+    node = root
+    while node is not None and node.val != val:
+        node = node.left if val &lt; node.val else node.right
+    return node</code></pre></figure><p>Time: <span class="math">O(h)</span>. Space: <span class="math">O(1)</span>.</p></details><details><summary>Why it works</summary><p>Loop invariant: if <code>val</code> is in the tree, it is in the subtree rooted at <code>node</code>. When <code data-long>val &lt; node.val</code>, every key in the right subtree is larger than <code>node.val</code> and so larger than <code>val</code>; only the left subtree can contain it (and symmetrically). The loop ends at the value or at <code>None</code>, and in the second case the invariant shows the value is absent. One node per level: <span class="math">O(h)</span>.</p></details></article><article id="pr-binary-search-trees-range-sum" class="static-problem"><h3>Range sum of a BST <span class="level level-easy"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Easy</span></h3><p>Return the sum of all keys in the BST that lie in the inclusive range <span class="math">[low, high]</span>. Skip subtrees that cannot contain keys in the range.</p><p>Example: <code>root = [10, 5, 15, 3, 7, None, 18], low = 7, high = 15</code> → <code>32</code></p><details><summary>Brute force solution</summary><p>Visit every node and add the keys that fall in the range.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def range_sum_bst(root, low, high):
+    if root is None:
+        return 0
+    here = root.val if low &lt;= root.val &lt;= high else 0
+    return here + range_sum_bst(root.left, low, high) + range_sum_bst(root.right, low, high)</code></pre></figure><p>Time: <span class="math">Θ(n)</span>. Space: <span class="math">O(h)</span>.</p></details><details><summary>Optimized Python solution</summary><p>The same traversal, pruned: skip the left subtree when the key is ≤ low and the right subtree when the key is ≥ high.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def range_sum_bst(root, low, high):
+    total, stack = 0, [root]
+    while stack:
+        node = stack.pop()
+        if node is None:
+            continue
+        if low &lt;= node.val &lt;= high:
+            total += node.val
+        if node.val &gt; low:                 # smaller keys may still be &gt;= low
+            stack.append(node.left)
+        if node.val &lt; high:                # larger keys may still be &lt;= high
+            stack.append(node.right)
+    return total</code></pre></figure><p>Time: <span class="math">O(h + k)</span> for <span class="math">k</span> keys in range. Space: <span class="math">O(h)</span>.</p></details><details><summary>Why it works</summary><p>If <code data-long>node.val ≤ low</code>, every key in the left subtree is less than <code>node.val</code>, hence less than <code>low</code>: none of them is in range, so skipping them loses nothing. Symmetrically for the right subtree when <code data-long>node.val ≥ high</code>. Every other subtree is explored, so every key in range is added exactly once. The nodes visited are the <span class="math">k</span> keys in range plus nodes on the two boundary paths (towards <code>low</code> and towards <code>high</code>), <span class="math">O(h + k)</span>; the brute force always visits all <span class="math">n</span>.</p></details></article><article id="pr-binary-search-trees-validate" class="static-problem"><h3>Validate a binary search tree <span class="level level-medium"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Medium</span></h3><p>Return <code>True</code> if the binary tree is a valid BST: for every node, all keys in its left subtree are <strong>strictly</strong> less than its key and all keys in its right subtree are <strong>strictly</strong> greater.</p><p>Example: <code>root = [2, 1, 3]</code> → <code>True</code></p><details><summary>Brute force solution</summary><p>Apply the definition literally: at every node, compare its key with the max of the left subtree and the min of the right subtree, computed from scratch.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def is_valid_bst(root):
+    def all_keys(node):
+        return [] if node is None else all_keys(node.left) + [node.val] + all_keys(node.right)
+
+    if root is None:
+        return True
+    left, right = all_keys(root.left), all_keys(root.right)
+    if left and max(left) &gt;= root.val:
+        return False
+    if right and min(right) &lt;= root.val:
+        return False
+    return is_valid_bst(root.left) and is_valid_bst(root.right)</code></pre></figure><p>Time: <span class="math">O(n²)</span> worst. Space: <span class="math">O(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Pass the open interval (lo, hi) that each key must lie in, tightening it at every step down.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def is_valid_bst(root):
+    stack = [(root, float("-inf"), float("inf"))]
+    while stack:
+        node, lo, hi = stack.pop()
+        if node is None:
+            continue
+        if not (lo &lt; node.val &lt; hi):
+            return False
+        stack.append((node.left, lo, node.val))
+        stack.append((node.right, node.val, hi))
+    return True</code></pre></figure><p>Time: <span class="math">Θ(n)</span>. Space: <span class="math">O(h)</span>.</p></details><details><summary>Why it works</summary><p>The interval attached to a node is the intersection of the constraints from all its ancestors: going left from <span class="math">a</span> adds "less than <span class="math">a</span>", going right adds "greater than <span class="math">a</span>". So a tree is a BST exactly when every node lies in its interval (worked example 3 gives the induction). The bounds start at <span class="math">±∞</span> rather than at the extreme 32-bit values, so keys equal to <span class="math">−2³¹</span> or <span class="math">2³¹ − 1</span> are handled. Each node is checked once: <span class="math">Θ(n)</span>. The brute force is the definition itself, but it rebuilds the key lists of every subtree: <span class="math">O(n²)</span> on a chain.</p></details></article><article id="pr-binary-search-trees-kth-smallest" class="static-problem"><h3>K-th smallest key in a BST <span class="level level-medium"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Medium</span></h3><p>Return the <span class="math">k</span>-th smallest key (1-based) in a BST. Do it in <span class="math">O(h + k)</span> time, stopping as soon as the answer is known.</p><p>Example: <code>root = [3, 1, 4, None, 2], k = 1</code> → <code>1</code></p><details><summary>Brute force solution</summary><p>Collect the full inorder list, then index it.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def kth_smallest(root, k):
+    keys = []
+    def go(node):
+        if node:
+            go(node.left)
+            keys.append(node.val)
+            go(node.right)
+    go(root)
+    return keys[k - 1]</code></pre></figure><p>Time: <span class="math">Θ(n)</span>. Space: <span class="math">O(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Iterative inorder that stops at the k-th visited node.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def kth_smallest(root, k):
+    stack, node = [], root
+    while node or stack:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val                # the k-th key in sorted order
+        node = node.right</code></pre></figure><p>Time: <span class="math">O(h + k)</span>. Space: <span class="math">O(h)</span>.</p></details><details><summary>Why it works</summary><p>The inorder of a BST is its keys in increasing order (section D), and the iterative inorder pops nodes in exactly that order, so the <span class="math">k</span>-th pop is the <span class="math">k</span>-th smallest key. Before the first pop the walk descends one path (<span class="math">O(h)</span>); after that, each further pop costs amortized <span class="math">O(1)</span>, because every node is pushed once and popped once, and only nodes on the path to the answer or before it are touched: <span class="math">O(h + k)</span>. <strong>Follow-up</strong> (asked often): if the tree changes and <span class="math">k</span>-th queries are frequent, store subtree sizes in the nodes and answer in <span class="math">O(h)</span> (listing 6).</p></details></article><article id="pr-binary-search-trees-delete-node" class="static-problem"><h3>Delete a node from a BST <span class="level level-hard"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hard</span></h3><p>Delete the node with key <code>key</code> from the BST, if it exists, and return the (possibly new) root. The result must be a valid BST containing every other key. Aim for <span class="math">O(h)</span>.</p><p>Example: <code>root = [5, 3, 6, 2, 4, None, 7], key = 3</code> → <code>[5, 4, 6, 2, None, None, 7]</code></p><details><summary>Brute force solution</summary><p>Collect the inorder (sorted) keys, remove the key from the list, and rebuild a balanced BST from what remains.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def delete_node(root, key):
+    keys = []
+    def go(node):
+        if node:
+            go(node.left)
+            keys.append(node.val)
+            go(node.right)
+    go(root)
+    keys = [k for k in keys if k != key]
+
+    def make(lo, hi):
+        if lo &gt;= hi:
+            return None
+        mid = (lo + hi) // 2
+        return TreeNode(keys[mid], make(lo, mid), make(mid + 1, hi))
+    return make(0, len(keys))</code></pre></figure><p>Time: <span class="math">Θ(n)</span>. Space: <span class="math">O(n)</span> (every node is replaced).</p></details><details><summary>Optimized Python solution</summary><p>Search recursively; splice out a node with at most one child; for two children, copy in the successor and delete the successor from the right subtree.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+def delete_node(root, key):
+    if root is None:
+        return None
+    if key &lt; root.val:
+        root.left = delete_node(root.left, key)
+    elif key &gt; root.val:
+        root.right = delete_node(root.right, key)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+        succ = root.right
+        while succ.left:
+            succ = succ.left
+        root.val = succ.val
+        root.right = delete_node(root.right, succ.val)
+    return root</code></pre></figure><p>Time: <span class="math">O(h)</span>. Space: <span class="math">O(h)</span> recursion.</p></details><details><summary>Why it works</summary><p><strong>Finding the node</strong> is a BST search, so the recursion follows one path, and each call returns its subtree's new root, which the caller stores in the right pointer.</p><p><strong>At most one child.</strong> Returning the other child (or <code>None</code>) moves that whole subtree up one level into the deleted node's position. It stays inside the same subtree of every ancestor, so every ancestor's invariant still holds, and the moved subtree itself is untouched.</p><p><strong>Two children.</strong> The successor <span class="math">s</span> (minimum of the right subtree) exists and has no left child. After copying, the node holds <span class="math">s</span>: all left keys were smaller than the old key, which is smaller than <span class="math">s</span>; all remaining right keys are larger than <span class="math">s</span> (it was their minimum); and <span class="math">s</span> was already in the same subtree of every ancestor. Deleting <span class="math">s</span> from the right subtree is then a zero-or-one-child deletion. ∎</p><p><strong>Cost.</strong> At most two walks down one path: <span class="math">O(h)</span>. The brute force is correct (and even rebalances), but it rebuilds the whole tree for a single deletion and changes the identity of every node.</p></details></article><article id="pr-binary-search-trees-bst-iterator" class="static-problem"><h3>BST iterator with O(h) memory <span class="level level-interview"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Interview</span></h3><p>Design a class <code data-long>BSTIterator(root)</code> that returns the keys of a BST in increasing order, one at a time: <code>next()</code> returns the next key and <code>has_next()</code> says whether one remains. Both should run in <strong>amortized</strong> <span class="math">O(1)</span> time, and the iterator may use only <span class="math">O(h)</span> memory, so it cannot copy all keys into a list.</p><p>Example: <code>root = [7, 3, 15, None, None, 9, 20]; next, next, has_next, next, has_next, next, next, has_next</code> → <code>3, 7, True, 9, True, 15, 20, False</code></p><details><summary>Brute force solution</summary><p>Flatten the tree into a sorted list up front and walk an index through it.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+class BSTIterator:
+    def __init__(self, root):
+        self.keys = []
+        def go(node):
+            if node:
+                go(node.left)
+                self.keys.append(node.val)
+                go(node.right)
+        go(root)
+        self.i = 0
+
+    def next(self):
+        self.i += 1
+        return self.keys[self.i - 1]
+
+    def has_next(self):
+        return self.i &lt; len(self.keys)</code></pre></figure><p>Time: <span class="math">Θ(n)</span> to construct, <span class="math">O(1)</span> per call. Space: <span class="math">Θ(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>The iterative inorder's stack is the iterator state: it holds the ancestors still to be visited, deepest (smallest) on top.</p><figure class="block-code"><pre class="code"><code class="plain">from collections import deque
+
+# ---- TreeNode and test helpers (the same in every tree problem) ----
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build(vals):
+    """Level-order list -&gt; tree; None marks a missing child."""
+    if not vals or vals[0] is None:
+        return None
+    root = TreeNode(vals[0])
+    queue = deque([root])
+    i = 1
+    while queue and i &lt; len(vals):
+        node = queue.popleft()
+        if vals[i] is not None:
+            node.left = TreeNode(vals[i])
+            queue.append(node.left)
+        i += 1
+        if i &lt; len(vals) and vals[i] is not None:
+            node.right = TreeNode(vals[i])
+            queue.append(node.right)
+        i += 1
+    return root
+
+def to_list(root):
+    """Tree -&gt; level-order list with None for gaps (the inverse of build)."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            out.append(None)
+        else:
+            out.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+def find(root, val):
+    """The first node holding val (root first, then left, then right), or None."""
+    if root is None or root.val == val:
+        return root
+    return find(root.left, val) or find(root.right, val)
+
+def keys_inorder(root):
+    """All keys in inorder: strictly increasing exactly when the tree is a BST."""
+    out = []
+    def go(node):
+        if node:
+            go(node.left)
+            out.append(node.val)
+            go(node.right)
+    go(root)
+    return out
+
+def tree_height(root):
+    """Height in edges: a leaf is 0, the empty tree -1."""
+    if root is None:
+        return -1
+    return 1 + max(tree_height(root.left), tree_height(root.right))
+# ---- end of helpers ----
+
+class BSTIterator:
+    def __init__(self, root):
+        self.stack = []
+        self._push_left(root)
+
+    def _push_left(self, node):
+        while node:                        # the left spine: smallest keys on top
+            self.stack.append(node)
+            node = node.left
+
+    def next(self):
+        node = self.stack.pop()            # the smallest key not yet returned
+        self._push_left(node.right)        # its successors come from the right subtree
+        return node.val
+
+    def has_next(self):
+        return bool(self.stack)</code></pre></figure><p>Time: <span class="math">O(1)</span> amortized per call, <span class="math">O(h)</span> worst for one call. Space: <span class="math">O(h)</span>.</p></details><details><summary>Why it works</summary><p><strong>Order.</strong> This is listing 2 of <a href="../tree-traversals/" class="xref">Tree Traversals</a>'s iterative inorder, cut into pieces: the constructor does the first walk left, and each <code>next</code> does one pop, one visit and one walk left from the right child. Its pops come in inorder, which for a BST is increasing order.</p><p><strong>Invariant:</strong> the stack holds, from top to bottom, the unvisited nodes whose left subtrees have been fully returned, in increasing key order; the top is the smallest key not yet returned. The constructor establishes it (the left spine of the root, smallest at the top). <code>next</code> returns the top <span class="math">x</span>; the next smallest key is either in <span class="math">x</span>'s right subtree (its minimum, found by the left walk now pushed above everything) or, if that subtree is empty, the node below <span class="math">x</span> on the stack. Either way the invariant holds again.</p><p><strong>Amortized cost.</strong> Over a complete iteration every node is pushed exactly once and popped exactly once, so <span class="math">n</span> calls to <code>next</code> do <span class="math">O(n)</span> total work: <span class="math">O(1)</span> amortized, although one call can push up to <span class="math">h</span> nodes. <strong>Memory:</strong> the stack holds at most one node per level, <span class="math">O(h)</span>, against <span class="math">Θ(n)</span> for the flattened list.</p></details></article></div></section><footer class="page-foot"><nav class="chapter-nav" aria-label="Chapter navigation"><a class="nav-card is-prev" href="../tree-traversals/" rel="prev"><span class="label">Previous · Chapter 22</span><span class="nav-title">Tree Traversals</span><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span></a><a class="nav-card is-next" href="../avl-trees/" rel="next"><span class="label">Next · Chapter 24</span><span class="nav-title">Balanced Trees and AVL Rotations</span><span class="nav-blurb">Why height matters and how rotations restore balance.</span><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></nav></footer></article></main></div></div><script>
+  // Classic inline script. A slow start says it is loading; only a real failure says it failed.
+  (function () {
+    var failed = false;
+    function say(text) { var e = document.getElementById('boot'); if (e && !window.__dsaBooted) e.textContent = text; }
+    function wait(ms, text) { setTimeout(function () { if (!failed) say(text); }, ms); }
+    wait(800, 'Loading the course…');
+    wait(12000, 'Still loading. The connection is slow, but nothing is wrong.');
+    window.dsaBootFailed = function () { failed = true; say('The course did not load. Check your connection, then reload the page.'); };
+    window.addEventListener('error', function (e) { if (e.message && !window.__dsaBooted) window.dsaBootFailed(); });
+  })();
+</script><script type="module">import('https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/main.js').catch(function (e) { if (window.__dsaBooted) throw e; console.warn('CDN unavailable, using this site', e); return import('../src/main.js'); }).catch(function (e) { console.error(e); dsaBootFailed(); });</script></body></html>

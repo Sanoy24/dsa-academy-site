@@ -1,0 +1,539 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Linked List in Python: Singly and Doubly Linked</title><meta name="description" content="Linked lists step by step: insert, delete, reverse and merge, sentinel nodes, and what each operation costs. With a visualizer. 5 problems with solutions."><link rel="canonical" href="https://sanoy24.github.io/dsa-academy-site/linked-lists/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="article"><meta property="og:site_name" content="DSA Mastery Academy"><meta property="og:title" content="Linked List in Python: Singly and Doubly Linked"><meta property="og:description" content="Linked lists step by step: insert, delete, reverse and merge, sentinel nodes, and what each operation costs. With a visualizer. 5 problems with solutions."><meta property="og:url" content="https://sanoy24.github.io/dsa-academy-site/linked-lists/"><meta property="og:image" content="https://sanoy24.github.io/dsa-academy-site/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn algorithms by watching them think, beside a glowing search tree."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/tokens.css" onerror="this.onerror=null;this.href='../src/styles/tokens.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/base.css" onerror="this.onerror=null;this.href='../src/styles/base.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/reader.css" onerror="this.onerror=null;this.href='../src/styles/reader.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/components.css" onerror="this.onerror=null;this.href='../src/styles/components.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/views.css" onerror="this.onerror=null;this.href='../src/styles/views.css'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/styles/home.css" onerror="this.onerror=null;this.href='../src/styles/home.css'"><script>window.dsaSite={base:new URL('../',location.href).pathname,page:'linked-lists'};try{var t=JSON.parse(localStorage.getItem('dsa.theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/main.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/dom.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/links.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/theme.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/storage.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/shell.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/sidebar.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/ui/kit.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/code.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/inline.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/progress.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/merge.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/code-store.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/data/curriculum.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/layout/drawer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/router.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/takeover.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/loader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/content/schema.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/reader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/chapter.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/blocks.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/render/diagrams.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/registry.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/find-game.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/halving-scale.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/bs-stepper.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/binary-search.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/growth-plot.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/sliding-window.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/player.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/sorting.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/graph-search.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/linked-list.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/dp-table.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/heap.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/dijkstra.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/bst.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/hash-table.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/stack-queue.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/visualizers/array-pointers.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/playground.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/editor.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/playground/runner.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/quiz/assessment.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/quiz/quiz.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/practice/problem.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/position.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/chapter-sections.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/home.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/home/field.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/home/algorithms.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/dashboard.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/core/sync.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/practice.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/data/problem-index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/revision.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/revision/srs.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/views/interview.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/page.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/drill.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/analysis.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/challenges.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/exam.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/content/exam/index.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/exam-score.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/report.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/readiness.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/plan-view.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/mastery/plan.js"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DSA course","item":"https://sanoy24.github.io/dsa-academy-site/"},{"@type":"ListItem","position":2,"name":"Data Structures","item":"https://sanoy24.github.io/dsa-academy-site/roadmap/#data-structures"},{"@type":"ListItem","position":3,"name":"Linked Lists: Singly and Doubly","item":"https://sanoy24.github.io/dsa-academy-site/linked-lists/"}]},{"@type":["LearningResource","Article"],"headline":"Linked List in Python: Singly and Doubly Linked","name":"Linked Lists: Singly and Doubly","description":"Linked lists step by step: insert, delete, reverse and merge, sentinel nodes, and what each operation costs. With a visualizer. 5 problems with solutions.","url":"https://sanoy24.github.io/dsa-academy-site/linked-lists/","mainEntityOfPage":"https://sanoy24.github.io/dsa-academy-site/linked-lists/","image":"https://sanoy24.github.io/dsa-academy-site/preview.png","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner to intermediate","teaches":["Build a singly linked list from nodes and references in Python, and traverse it safely to the end.","State and justify the cost of every list operation: O(1) at the head and after a known node, O(i) to reach position i, and why deleting the tail of a singly linked list is O(n).","Perform pointer surgery in the right order (insert, delete, reverse, merge) and prove it correct with an invariant.","Use a dummy (sentinel) node to remove every special case for the head, and a pair of sentinels to make a doubly linked list with O(1) removal of any node.","Solve the classic interview problems: reverse, merge, remove the n-th node from the end in one pass, add numbers digit by digit, and reorder in place.","Explain why, on real hardware and in Python, arrays usually beat linked lists even where the Big-O is equal, and name the situations where linked lists still win. [Advanced]"],"about":["Linked-list surgery","Fast & slow pointers","Two pointers","K-way merge","Data-structure design"],"dateModified":"2026-12-25","position":16,"isPartOf":{"@type":"Course","@id":"https://sanoy24.github.io/dsa-academy-site/#course","name":"Data Structures and Algorithms in Python","url":"https://sanoy24.github.io/dsa-academy-site/"},"author":{"@type":"Organization","name":"DSA Mastery Academy","url":"https://sanoy24.github.io/dsa-academy-site/"},"publisher":{"@type":"Organization","@id":"https://sanoy24.github.io/dsa-academy-site/#org","name":"DSA Mastery Academy","url":"https://sanoy24.github.io/dsa-academy-site/","logo":"https://sanoy24.github.io/dsa-academy-site/apple-touch-icon.png"}}]}</script></head><body><div id="app"><div class="app" data-static="linked-lists"><header class="bar"><div class="bar-row"><a class="brand" href="../"><span class="brand-name">DSA Mastery</span></a><nav class="static-nav" aria-label="Site"><a href="../roadmap/">Roadmap</a><a href="../practice/">Practice</a><a href="../interview/">Interview</a></nav></div></header><main class="page"><article class="article chapter"><header class="page-head"><nav class="label kicker" aria-label="Breadcrumb"><a href="../">DSA Mastery Academy</a> / <a href="../roadmap/#data-structures">Data Structures</a> / Chapter 16</nav><h1 class="page-title">Linked Lists: Singly and Doubly</h1><p class="dek">Nodes, pointers, sentinels and pointer surgery.</p><div class="byline"><span class="badge essential">Essential</span><span>5 practice problems</span></div></header><details class="toc-inline" open><summary>Contents</summary><ol class="toc-list"><li><a href="#s-start">What you will learn</a></li><li><a href="#s-intro">Introduction</a></li><li><a href="#s-d-what">Nodes and references</a></li><li><a href="#s-d-costs">What each operation costs, and why</a></li><li><a href="#s-d-surgery">Pointer surgery: save before you overwrite</a></li><li><a href="#s-d-sentinels">Dummy and sentinel nodes</a></li><li><a href="#s-d-techniques">Interview techniques: two pointers, merging and recursion</a></li><li><a href="#s-d-python">Linked lists in Python</a></li><li><a href="#s-d-when">Strengths, weaknesses, alternatives and real uses</a></li><li><a href="#s-d-practice">Theory versus practice: why arrays usually win anyway</a></li><li><a href="#s-visuals">See it</a></li><li><a href="#s-code">The code</a></li><li><a href="#s-complexity">What it costs</a></li><li><a href="#s-examples">Worked examples</a></li><li><a href="#s-pitfalls">Mistakes and edge cases</a></li><li><a href="#s-summary">Summary</a></li><li><a href="#s-practice">Practice problems</a></li></ol></details><section id="s-start" class="ch-section"><h2 class="ch-h">What you will learn</h2><div class="ch-body prose"><ul><li>Build a singly linked list from nodes and references in Python, and traverse it safely to the end.</li><li>State and justify the cost of every list operation: <span class="math">O(1)</span> at the head and after a known node, <span class="math">O(i)</span> to reach position <span class="math">i</span>, and why deleting the tail of a singly linked list is <span class="math">O(n)</span>.</li><li>Perform pointer surgery in the right order (insert, delete, reverse, merge) and prove it correct with an invariant.</li><li>Use a dummy (sentinel) node to remove every special case for the head, and a pair of sentinels to make a doubly linked list with <span class="math">O(1)</span> removal of any node.</li><li>Solve the classic interview problems: reverse, merge, remove the <span class="math">n</span>-th node from the end in one pass, add numbers digit by digit, and reorder in place.</li><li>Explain why, on real hardware and in Python, arrays usually beat linked lists even where the Big-O is equal, and name the situations where linked lists still win. [Advanced]</li></ul><p>Builds on: <a href="../memory-and-references/">Memory, References and Mutability in Python</a>, <a href="../arrays/">Arrays</a>.</p></div></section><section id="s-intro" class="ch-section"><h2 class="ch-h">Introduction</h2><div class="ch-body prose"><p>A treasure hunt does not hand you a map of every location. It hands you one clue, and each clue tells you where the next one is hidden. To reach the fifth clue you must visit the first four. But adding a new stop in the middle is easy: change one clue to point to the new location, and leave a clue there that points to where the old one used to lead. Nothing else moves.</p><p>A <strong>linked list</strong> is that treasure hunt in memory. Each element lives in its own small object, a <strong>node</strong>, which holds a value and a reference to the next node. The nodes can be anywhere in memory. This is the opposite trade to an <a href="../arrays/" class="xref">array</a>: an array finds position <span class="math">i</span> in one step but must shift elements to make room; a linked list makes room in one step but must walk to position <span class="math">i</span>.</p><p>Linked lists are rarely the fastest choice in Python programs, yet they are a staple of interviews, for a good reason: they test whether you can manipulate references precisely, in the right order, without losing anything. The same skill builds trees, graphs and LRU caches later in the course.</p><details><summary>A singly linked list has 1,000 nodes, and you hold a reference only to the first node (the head). How many nodes must you visit to read the value of the last node?</summary><p><strong>1000. </strong><strong>All 1,000.</strong> The only way to find a node is to follow <code>next</code> references from the head, one at a time. Reaching position <span class="math">i</span> costs <span class="math">i + 1</span> visits, so the last node costs <span class="math">n</span>. (If the list also keeps a <strong>tail</strong> reference, reading the last node is one step; reaching the node <em>before</em> it is still <span class="math">n − 1</span> steps.)</p></details></div></section><section id="s-d-what" class="ch-section"><h2 class="ch-h">Nodes and references</h2><div class="ch-body prose"><p>A <strong>node</strong> is a small object with two fields: <code>val</code>, the element, and <code>next</code>, a reference to the following node, or <code>None</code> if it is the last. The list as a whole is identified by a reference to its first node, the <strong>head</strong>. An empty list is <code>head = None</code>.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+# build 3 -&gt; 7 -&gt; 1 -&gt; None, from the back
+head = ListNode(3, ListNode(7, ListNode(1)))
+print(head.val, head.next.val, head.next.next.val)   # 3 7 1
+print(head.next.next.next)                           # None</code></pre></figure><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: 3, 7, 1"><div class="dg-node-wrap"><div class="dg-node"><span class="v">3</span></div><div class="dg-ptr">head</div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">7</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">1</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><span class="dg-null mono">None</span></div></div><figcaption>Three nodes. Each arrow is a <code>next</code> reference; the last node's <code>next</code> is <code>None</code>. The nodes need not be adjacent in memory: the references are what make them a sequence.</figcaption></figure><p><code>next</code> stores a <strong>reference</strong>, not a copy (<a href="../memory-and-references/" class="xref">Memory and References</a>). <code data-long>a = head.next</code> makes <code>a</code> a second name for the node holding 7; changing <code>a.val</code> changes what <code data-long>head.next.val</code> reads. This aliasing is what makes linked lists work, and it is also where the bugs come from.</p><h3 class="block-h">Traversal</h3><p>Almost every linked-list function contains the same loop: start a cursor at the head and follow <code>next</code> until it becomes <code>None</code>.</p><figure class="block-code"><pre class="code"><code class="plain">def to_list(head):
+    out = []
+    cur = head                  # a second name for the head; head itself is not changed
+    while cur is not None:      # stop after the last node
+        out.append(cur.val)
+        cur = cur.next          # step forward
+    return out
+
+print(to_list(ListNode(3, ListNode(7, ListNode(1)))))   # [3, 7, 1]
+print(to_list(None))                                    # []</code></pre></figure><p>Two details matter. The loop tests <code data-long>cur is not None</code> <strong>before</strong> touching <code>cur.val</code>, so it is safe on an empty list. And it moves a separate cursor, so the caller's <code>head</code> still refers to the first node afterwards. Reading <code>cur.next</code> when <code>cur</code> is <code>None</code> raises <code data-long>AttributeError: 'NoneType' object has no attribute 'next'</code>, the most common linked-list crash.</p><h3 class="block-h">Singly and doubly linked</h3><p>In a <strong>singly</strong> linked list each node knows only its successor, so you can only walk forwards. In a <strong>doubly</strong> linked list each node also has a <code>prev</code> reference to its predecessor. That costs one more reference per node and one more update per insertion, and buys the ability to walk backwards and to remove a node knowing only the node itself.</p><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: A, B, C"><div class="dg-node-wrap"><div class="dg-node"><span class="v">A</span></div><div class="dg-ptr">head</div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">B</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">C</span></div><div class="dg-ptr">tail</div></div><span class="dg-link" aria-hidden="true">⇄</span><span class="dg-null mono">None</span></div></div><figcaption>A doubly linked list: each link goes both ways. <code>head.prev</code> and <code>tail.next</code> are <code>None</code> (or sentinels, as shown later).</figcaption></figure></div></section><section id="s-d-costs" class="ch-section"><h2 class="ch-h">What each operation costs, and why</h2><div class="ch-body prose"><p>The costs follow from one fact: <strong>the only way to reach a node is to follow references from one you already hold.</strong> Holding the head gives <span class="math">O(1)</span> access to the front. Holding a <strong>tail</strong> reference as well gives <span class="math">O(1)</span> access to the back. Everything else requires a walk.</p><div class="table-wrap roomy"><table class="stack"><caption><span class="math">n</span> is the number of nodes. "A node you hold" means you already have a reference to it, for example from a dict or from an earlier step of the same loop.</caption><thead><tr><th scope="col">Operation</th><th scope="col">Singly</th><th scope="col">Doubly</th><th scope="col">Array (for contrast)</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-label="Operation">Read position <span class="math">i</span></td><td data-label="Singly"><span class="math">O(i)</span></td><td data-label="Doubly"><span class="math" data-long>O(min(i, n − i))</span></td><td data-label="Array (for contrast)"><span class="math">O(1)</span></td><td class="is-long" data-label="Why">walk <span class="math">i</span> links from the head (a doubly list with a tail can walk from whichever end is nearer)</td></tr><tr><td data-label="Operation">Search by value</td><td data-label="Singly"><span class="math">O(n)</span></td><td data-label="Doubly"><span class="math">O(n)</span></td><td data-label="Array (for contrast)"><span class="math">O(n)</span></td><td class="is-long" data-label="Why">scan until found; even a sorted list cannot binary search, because the middle is <span class="math">n/2</span> links away</td></tr><tr><td class="is-mid" data-label="Operation">Insert or delete at the head</td><td data-label="Singly"><span class="math">O(1)</span></td><td data-label="Doubly"><span class="math">O(1)</span></td><td data-label="Array (for contrast)"><span class="math">O(n)</span></td><td class="is-mid" data-label="Why">redirect the head reference; nothing shifts</td></tr><tr><td class="is-mid" data-label="Operation">Insert at the tail (with a tail reference)</td><td data-label="Singly"><span class="math">O(1)</span></td><td data-label="Doubly"><span class="math">O(1)</span></td><td data-label="Array (for contrast)"><span class="math">O(1)</span> amortized</td><td class="is-mid" data-label="Why">link the old tail to the new node</td></tr><tr><td data-label="Operation">Delete the tail</td><td data-label="Singly"><span class="math">O(n)</span></td><td data-label="Doubly"><span class="math">O(1)</span></td><td data-label="Array (for contrast)"><span class="math">O(1)</span></td><td class="is-long" data-label="Why">singly: the new tail is the node <em>before</em> the old one, which only a walk can find</td></tr><tr><td class="is-mid" data-label="Operation">Insert after a node you hold</td><td data-label="Singly"><span class="math">O(1)</span></td><td data-label="Doubly"><span class="math">O(1)</span></td><td data-label="Array (for contrast)"><span class="math">O(n)</span></td><td class="is-mid" data-label="Why">two reference assignments</td></tr><tr><td data-label="Operation">Delete a node you hold</td><td class="is-mid" data-label="Singly"><span class="math">O(n)</span> (need its predecessor)</td><td data-label="Doubly"><span class="math">O(1)</span></td><td data-label="Array (for contrast)"><span class="math">O(n)</span></td><td class="is-long" data-label="Why">singly: the predecessor's <code>next</code> must change, and finding it is a walk</td></tr><tr><td data-label="Operation">Length</td><td class="is-mid" data-label="Singly"><span class="math">O(1)</span> if stored, else <span class="math">O(n)</span></td><td data-label="Doubly">same</td><td data-label="Array (for contrast)"><span class="math">O(1)</span></td><td class="is-mid" data-label="Why">keep a <code>size</code> counter updated on every insert and delete</td></tr></tbody></table></div><aside class="callout tone-warning"><span class="callout-label">"Linked lists have O(1) insertion" needs a qualifier</span><p>Insertion is <span class="math">O(1)</span> <strong>once you hold the node to insert after</strong>. Inserting "at position <span class="math">i</span>" means walking there first, <span class="math">O(i)</span>, which is <span class="math">O(n)</span> in the worst and average case: no better than an array's shift. Linked lists win when the positions come for free: the front, the back, or a node you already reached during a traversal or looked up in a hash map.</p></aside></div></section><section id="s-d-surgery" class="ch-section"><h2 class="ch-h">Pointer surgery: save before you overwrite</h2><div class="ch-body prose"><p>Every change to a linked list is a small number of reference assignments. The one rule: <strong>a reference you overwrite is gone, so save anything you still need first.</strong> Draw the boxes and arrows before you write the code, and number the assignments.</p><h3 class="block-h">Insert after a node</h3><p>To insert <code>new</code> after <code>node</code>, <code>new</code> must point to what <code>node</code> pointed to, and then <code>node</code> must point to <code>new</code>. The order is forced:</p><figure class="block-code"><pre class="code"><code class="plain">new = ListNode(x)
+new.next = node.next      # 1. new points at the rest of the list
+node.next = new           # 2. node points at new</code></pre></figure><p><strong>Counterexample: the wrong order.</strong> <code data-long>node.next = new</code> first overwrites the only reference to the rest of the list. Then <code data-long>new.next = node.next</code> sets <code>new.next</code> to <code>new</code> itself: the rest of the list is lost (and garbage-collected), and <code>new</code> points at itself, so any traversal loops forever. Worked example 1 traces both.</p><h3 class="block-h">Delete the node after a node</h3><figure class="block-code"><pre class="code"><code class="plain">node.next = node.next.next   # skip over the deleted node</code></pre></figure><p>One assignment: the predecessor now points past the deleted node, which nothing references any more. This needs the <strong>predecessor</strong>. To delete a node in a singly linked list you must stop one node early, which is why deletion loops look at <code>cur.next.val</code> rather than <code>cur.val</code>.</p><h3 class="block-h">Reverse a list in place</h3><p>Reversal flips every <code>next</code> reference. Walking forwards with <code>cur</code>, you want <code data-long>cur.next = prev</code>, but that overwrites the only way forward, so save it first. Three references are needed: <code>prev</code> (the reversed part), <code>cur</code> (the node being flipped) and <code>nxt</code> (the rest).</p><figure class="block-code"><pre class="code"><code class="plain">def reverse(head):
+    prev = None
+    cur = head
+    while cur is not None:
+        nxt = cur.next        # 1. save the rest
+        cur.next = prev       # 2. flip this link
+        prev = cur            # 3. the reversed part grows by one
+        cur = nxt             # 4. move to the rest
+    return prev               # the old tail is the new head</code></pre></figure><p><strong>Invariant:</strong> at the top of the loop, <code>prev</code> is the head of the already-reversed prefix of the original list (the nodes before <code>cur</code>, in reverse order, ending in <code>None</code>), and <code>cur</code> is the head of the untouched suffix. Initially the prefix is empty (<code>prev = None</code>) and the suffix is the whole list. One iteration moves the node <code>cur</code> from the front of the suffix to the front of the reversed prefix, which preserves the invariant. When <code>cur</code> is <code>None</code>, the suffix is empty, so <code>prev</code> heads the whole list reversed. ∎ Each node is visited once: <span class="math">O(n)</span> time, <span class="math">O(1)</span> extra space.</p></div></section><section id="s-d-sentinels" class="ch-section"><h2 class="ch-h">Dummy and sentinel nodes</h2><div class="ch-body prose"><p>Deleting "the node after <code>prev</code>" works for every node except the first, which has no predecessor; then the <strong>head</strong> itself must change. Code that builds a list has the same problem: the first node is attached differently from the rest. The standard fix is a <strong>dummy node</strong> (also called a <strong>sentinel</strong>): an extra node placed before the real head, holding no real value. Now every real node has a predecessor, and the head is simply <code>dummy.next</code> at the end.</p><figure class="block-code"><pre class="code"><code class="plain">def remove_all(head, val):
+    dummy = ListNode(0, head)       # dummy.next is the real head
+    prev = dummy
+    while prev.next is not None:
+        if prev.next.val == val:
+            prev.next = prev.next.next      # delete; prev stays, to test the new next
+        else:
+            prev = prev.next                # keep; advance
+    return dummy.next                       # may differ from the old head</code></pre></figure><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: dummy, 6, 1, 6, 2"><div class="dg-node-wrap"><div class="dg-node"><span class="v">dummy</span></div><div class="dg-ptr">prev</div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">6</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">1</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">6</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">2</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><span class="dg-null mono">None</span></div></div><figcaption>Removing every 6 from <code data-long>6 → 1 → 6 → 2</code>. With the dummy in front, deleting the first node is the same <code data-long>prev.next = prev.next.next</code> as deleting any other. Worked example 2 traces it.</figcaption></figure><p>Without the dummy you need a separate loop that strips matching nodes from the front, then the general loop, and an <code data-long>if head is None</code> check in between. Each special case is a place for a bug. The dummy costs one node and removes all of them.</p><h3 class="block-h">Two sentinels for a doubly linked list</h3><p>A doubly linked list with a sentinel at <strong>each</strong> end (<code>head</code> before the first real node, <code>tail</code> after the last) never has a <code>None</code> neighbour for a real node. Inserting between two nodes and removing a node are then the same four or two assignments everywhere:</p><figure class="block-code"><pre class="code"><code class="plain"># remove node (not a sentinel) from a doubly linked list: O(1)
+node.prev.next = node.next
+node.next.prev = node.prev</code></pre></figure><p>This is the operation singly linked lists cannot do in <span class="math">O(1)</span>, and it is why doubly linked lists with sentinels appear inside LRU caches (<a href="../data-structure-design/" class="xref">Designing Data Structures</a>): a hash map finds the node in <span class="math">O(1)</span>, and the list unlinks it and moves it to the front in <span class="math">O(1)</span>.</p></div></section><section id="s-d-techniques" class="ch-section"><h2 class="ch-h">Interview techniques: two pointers, merging and recursion</h2><div class="ch-body prose"><h3 class="block-h">Two pointers with a gap</h3><p>You cannot index from the end of a singly linked list, but you can move a <code>lead</code> pointer <span class="math">n</span> steps ahead and then move <code>lead</code> and <code>trail</code> together. When <code>lead</code> reaches the last node, <code>trail</code> is <span class="math">n</span> nodes behind it. This finds the <span class="math">n</span>-th node from the end in <strong>one pass</strong> (worked example 4). Moving one pointer twice as fast as the other finds the middle and detects cycles; that family has its own chapter, <a href="../fast-slow-pointers/" class="xref">Fast and Slow Pointers</a>.</p><h3 class="block-h">Merging with a dummy tail</h3><p>To merge two sorted lists, keep a <code>tail</code> pointer to the last node of the output (starting at a dummy) and repeatedly attach the smaller of the two front nodes. No nodes are created: the existing nodes are relinked. This is the merge step of <a href="../merge-sort/" class="xref">Merge Sort</a>, which is the best sort for linked lists because it never needs random access.</p><h3 class="block-h">Recursion on lists</h3><p>A list is either empty or a node followed by a smaller list, so many list functions have short recursive forms. Reversal: reverse the rest, then hook the current node onto the end of the reversed rest.</p><figure class="block-code"><pre class="code"><code class="plain">def reverse_rec(head):
+    if head is None or head.next is None:
+        return head                    # 0 or 1 node: already reversed
+    new_head = reverse_rec(head.next)  # reverse everything after head
+    head.next.next = head              # the old second node now points back at head
+    head.next = None                   # head is now the last node
+    return new_head</code></pre></figure><p>It is elegant and uses <span class="math">O(n)</span> call-stack space (<a href="../space-complexity/" class="xref">Space Complexity</a>). Python's default recursion limit is about 1,000 frames, so <code>reverse_rec</code> raises <code data-long>RecursionError</code> on a list of a few thousand nodes. In Python, prefer the iterative form for anything long.</p></div></section><section id="s-d-python" class="ch-section"><h2 class="ch-h">Linked lists in Python</h2><div class="ch-body prose"><p>Python has no built-in linked list type that you can manipulate node by node. You write the node class yourself, as interview problems do (LeetCode's <code>ListNode</code> is the <code>val</code>/<code>next</code> class above). Two practical points:</p><ul><li><strong><code>__slots__</code></strong> fixes the attributes of a class and stores them in the object itself instead of a per-object dict. Measured on CPython 3.13, a million nodes take <strong>48 MB</strong> with <code data-long>__slots__ = ("val", "next")</code> and <strong>88 MB</strong> without it. Use it for any node class you create in large numbers.</li><li><strong><code data-long>collections.deque</code></strong> is what to use when you need fast operations at both ends in real code. Internally it is a doubly linked list of blocks of 64 slots, which gives <span class="math">O(1)</span> <code>append</code>, <code>appendleft</code>, <code>pop</code> and <code>popleft</code> with far less overhead than one node per element (<a href="../queues-and-deques/" class="xref">Queues and Deques</a>).</li></ul><p><strong>Use <code>is None</code>, not <code>== None</code> or truthiness, when it matters.</strong> <code>while cur:</code> works for nodes (an ordinary object is truthy), and you will see it in many solutions. But a node class that defines <code>__len__</code> or <code>__bool__</code> would change its meaning, and <code>is None</code> states exactly what you are testing. Compare nodes with <code>is</code> too: two different nodes with equal values are not the same node.</p></div></section><section id="s-d-when" class="ch-section"><h2 class="ch-h">Strengths, weaknesses, alternatives and real uses</h2><div class="ch-body prose"><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Strengths</th><th scope="col">Weaknesses</th></tr></thead><tbody><tr><td class="is-long" data-label="Strengths"><span class="math">O(1)</span> insert and delete at the head, and after (or, doubly, at) a node you hold</td><td class="is-mid" data-label="Weaknesses"><span class="math">O(n)</span> access by position; no binary search</td></tr><tr><td class="is-mid" data-label="Strengths">Never shifts or copies elements; no resize spikes</td><td class="is-long" data-label="Weaknesses">One or two extra references per element, plus an object header per node</td></tr><tr><td class="is-long" data-label="Strengths">References to nodes stay valid while the list changes around them</td><td class="is-mid" data-label="Weaknesses">Scattered nodes are slow to traverse on real hardware</td></tr><tr><td class="is-mid" data-label="Strengths">Lists can be split and spliced in <span class="math">O(1)</span> by relinking</td><td class="is-long" data-label="Weaknesses">Easy to corrupt: one wrong assignment loses data or creates a cycle</td></tr></tbody></table></div><p><strong>Use a linked list</strong> when you hold references to nodes and need to remove or move them in <span class="math">O(1)</span> (an LRU cache, an ordered dict, a scheduler's run queue), when you splice whole sequences together, or as the building block of other structures (the chains of a hash table, adjacency lists, free lists in a memory allocator, the Linux kernel's <code>list_head</code>). <strong>Use an array or a deque instead</strong> for almost everything else: indexing, scanning, sorting, appending, and both-ends queues.</p><div class="table-wrap"><table><thead><tr><th scope="col">If you need…</th><th scope="col">Use</th></tr></thead><tbody><tr><td class="is-mid" data-label="If you need…">fast ends only (a queue, a stack, a deque)</td><td class="is-mid" data-label="Use"><code data-long>collections.deque</code> or a <code>list</code></td></tr><tr><td class="is-mid" data-label="If you need…"><span class="math">O(1)</span> find <em>and</em> <span class="math">O(1)</span> remove or move by key</td><td class="is-mid" data-label="Use">a hash map to doubly linked nodes (LRU)</td></tr><tr><td class="is-mid" data-label="If you need…">sorted order with fast insertion</td><td class="is-mid" data-label="Use">a balanced search tree or a skip list</td></tr><tr><td data-label="If you need…">indexing and scanning</td><td data-label="Use">an array (<code>list</code>)</td></tr></tbody></table></div></div></section><section id="s-d-practice" class="ch-section"><h2 class="ch-h">Theory versus practice: why arrays usually win anyway</h2><div class="ch-body prose"><p>Traversing a linked list and an array are both <span class="math">Θ(n)</span>. Measured on CPython 3.13 with a million integers: iterating a <code>list</code> took 0.090 s; walking a linked list of <code>__slots__</code> nodes took 0.115 s when the nodes had been allocated in order, and <strong>0.95 s</strong> when the same nodes were linked in a shuffled order. Same nodes, same number of steps, eight times slower.</p><p>The difference is the memory system (<a href="../arrays/" class="xref">Arrays</a>, Advanced section). Nodes allocated one after another tend to sit next to each other, so the hardware's caches and prefetchers still help. Once the links jump around memory, nearly every step waits for main memory. Long-lived linked lists in real programs, with insertions and deletions scattered over time, drift toward the slow case.</p><p>Where the Big-O differs, the linked list does win. Inserting <span class="math">10⁵</span> values at the front took 5.3 s with <code data-long>list.insert(0, x)</code> (each insertion shifts everything) against 0.21 s for a hand-written linked list, and <strong>0.018 s</strong> for <code data-long>deque.appendleft</code>, which has the linked list's <span class="math">O(1)</span> without a Python object per element. The lesson: choose by Big-O first, then let constant factors decide between structures with the same Big-O, and in Python reach for the C-implemented structure that already has the shape you need.</p></div></section><section id="s-visuals" class="ch-section"><h2 class="ch-h">See it</h2><div class="ch-body prose"><p class="static-viz"><strong>Interactive: </strong>Pointer surgery one assignment at a time. In <em>Reverse</em>, say which arrow changes before pressing <em>Next step</em>; then try <em>Remove</em>, where the dummy node takes the special case away.</p><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: 1, 2, 3, 4"><div class="dg-node-wrap"><div class="dg-node"><span class="v">1</span></div><div class="dg-ptr">head</div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">2</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">3</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">4</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><span class="dg-null mono">None</span></div></div><figcaption>A singly linked list <code data-long>1 → 2 → 3 → 4</code>.</figcaption></figure><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: 2, 1, 3, 4"><div class="dg-node-wrap"><div class="dg-node"><span class="v">2</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">1</span></div><div class="dg-ptr">prev</div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">3</span></div><div class="dg-ptr">cur</div></div><span class="dg-link" aria-hidden="true">→</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">4</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">→</span><span class="dg-null mono">None</span></div></div><figcaption>Reversal midway. The reversed prefix is <code>2 → 1 → None</code> (headed by <code>prev</code>); <code>cur</code> heads the untouched suffix <code>3 → 4</code>. Read the first two nodes as pointing <em>left</em>: <code>2.next</code> is 1 and <code>1.next</code> is <code>None</code>. Each step moves one node from the suffix to the front of the prefix.</figcaption></figure><figure class="block-figure"><div class="figure-surface"><div class="dg dg-list" role="img" aria-label="linked-list: head, A, B, C, tail"><div class="dg-node-wrap"><div class="dg-node"><span class="v">head</span></div><div class="dg-ptr">sentinel</div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">A</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">B</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">C</span></div><div class="dg-ptr"></div></div><span class="dg-link" aria-hidden="true">⇄</span><div class="dg-node-wrap"><div class="dg-node"><span class="v">tail</span></div><div class="dg-ptr">sentinel </div></div><span class="dg-link" aria-hidden="true">⇄</span><span class="dg-null mono">None</span></div></div><figcaption>A doubly linked list with two sentinels. Every real node has a real <code>prev</code> and <code>next</code>, so insertion and removal never test for <code>None</code>.</figcaption></figure></div></section><section id="s-code" class="ch-section"><h2 class="ch-h">The code</h2><div class="ch-body prose"><h3>A singly linked list with head, tail and size</h3><figure class="block-code"><pre class="code"><code class="plain">class Node:
+    __slots__ = ("val", "next")
+
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
+
+    def push_front(self, val):
+        self.head = Node(val, self.head)
+        if self.tail is None:            # the list was empty
+            self.tail = self.head
+        self.size += 1
+
+    def push_back(self, val):
+        node = Node(val)
+        if self.tail is None:
+            self.head = self.tail = node
+        else:
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
+
+    def pop_front(self):
+        if self.head is None:
+            raise IndexError("pop from empty list")
+        node = self.head
+        self.head = node.next
+        if self.head is None:            # removed the only node
+            self.tail = None
+        self.size -= 1
+        return node.val
+
+    def insert_after(self, node, val):
+        new = Node(val, node.next)       # 1. new points at the rest
+        node.next = new                  # 2. node points at new
+        if node is self.tail:
+            self.tail = new
+        self.size += 1
+        return new
+
+    def get(self, i):
+        if not 0 &lt;= i &lt; self.size:
+            raise IndexError(i)
+        cur = self.head
+        for _ in range(i):               # walk i links
+            cur = cur.next
+        return cur.val
+
+    def __iter__(self):
+        cur = self.head
+        while cur is not None:
+            yield cur.val
+            cur = cur.next
+
+lst = LinkedList()
+for x in [2, 3]:
+    lst.push_back(x)
+lst.push_front(1)
+lst.insert_after(lst.tail, 4)
+print(list(lst), lst.size, lst.get(2))   # [1, 2, 3, 4] 4 3
+print(lst.pop_front(), list(lst))        # 1 [2, 3, 4]</code></pre></figure><ul><li><strong>Lines 1–6: </strong>A node holds a value and a reference. <code>__slots__</code> stores the two fields inside the object, without a per-object dict: 48 bytes per node instead of 88 (measured, CPython 3.13).</li><li><strong>Lines 8–12: </strong>The list object keeps three things: <code>head</code> for <span class="math">O(1)</span> access to the front, <code>tail</code> for <span class="math">O(1)</span> appends, and <code>size</code> so that <code>len</code> is <span class="math">O(1)</span>. Every method must keep all three correct.</li><li><strong>Lines 14–18: </strong><code data-long>Node(val, self.head)</code> makes the new node point at the old head, then <code>self.head</code> is moved to it: the right order, because the right-hand side is evaluated before the assignment. If the list was empty, the new node is also the tail.</li><li><strong>Lines 20–27: </strong>Appending links the old tail to the new node and moves <code>tail</code>. Without a tail reference this would be a walk to the end, <span class="math">O(n)</span>. The empty case must set both <code>head</code> and <code>tail</code>.</li><li><strong>Lines 29–37: </strong>Removing the head is <span class="math">O(1)</span>. If that was the only node, <code>tail</code> must be cleared too; forgetting this leaves <code>tail</code> pointing at a removed node, and the next <code>push_back</code> attaches to a node no longer in the list.</li><li><strong>Lines 39–45: </strong>Insertion after a node you already hold: two assignments, in the forced order. If <code>node</code> was the tail, the new node becomes the tail.</li><li><strong>Lines 47–53: </strong><code>get(i)</code> walks <span class="math">i</span> links: <span class="math">O(i)</span>. This is the price of giving up the array's address formula.</li><li><strong>Lines 55–59: </strong>A generator that walks the list, so <code>list(lst)</code> and <code>for x in lst</code> work. The cursor <code>cur</code> moves; <code>self.head</code> does not.</li></ul><h3>Pointer surgery: remove, reverse and merge</h3><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):                       # helper: [1, 2] -&gt; 1 -&gt; 2 -&gt; None
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):                     # helper: 1 -&gt; 2 -&gt; None -&gt; [1, 2]
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def remove_all(head, val):
+    dummy = ListNode(0, head)
+    prev = dummy
+    while prev.next is not None:
+        if prev.next.val == val:
+            prev.next = prev.next.next
+        else:
+            prev = prev.next
+    return dummy.next
+
+def reverse(head):
+    prev, cur = None, head
+    while cur is not None:
+        nxt = cur.next
+        cur.next = prev
+        prev = cur
+        cur = nxt
+    return prev
+
+def merge(a, b):
+    """Merge two sorted lists by relinking their nodes."""
+    dummy = tail = ListNode()
+    while a is not None and b is not None:
+        if a.val &lt;= b.val:
+            tail.next, a = a, a.next
+        else:
+            tail.next, b = b, b.next
+        tail = tail.next
+    tail.next = a if a is not None else b     # attach whatever is left
+    return dummy.next
+
+print(to_list(remove_all(build([6, 1, 6, 2]), 6)))   # [1, 2]
+print(to_list(reverse(build([1, 2, 3]))))            # [3, 2, 1]
+print(to_list(merge(build([1, 4]), build([2, 3, 5]))))  # [1, 2, 3, 4, 5]</code></pre></figure><ul><li><strong>Lines 1–18: </strong>The interview-style node (as on LeetCode) and two helpers that convert from and to Python lists, used by the tests. <code>build</code> itself uses a dummy and a tail pointer, so the first node is attached like every other.</li><li><strong>Lines 20–28: </strong>Delete-by-value with a dummy. <code>prev</code> always points to a node that is kept; we test its <strong>successor</strong>. After a deletion <code>prev</code> does not move, because the new successor has not been tested yet (two 6s in a row would otherwise leave the second). Returning <code>dummy.next</code> handles a deleted head.</li><li><strong>Lines 30–37: </strong>Iterative reversal with the save-flip-advance order. The invariant (see "Pointer surgery") proves <code>prev</code> ends as the head of the reversed list.</li><li><strong>Lines 39–48: </strong>Merge: <code>tail</code> is the last node of the output. The tuple assignment <code data-long>tail.next, a = a, a.next</code> evaluates the right side first (the current <code>a</code> and its successor), then assigns: attach <code>a</code>, advance <code>a</code>. <code>&lt;=</code> takes from <code>a</code> on ties, so the merge is <strong>stable</strong>: equal values keep their original order, which merge sort relies on.</li><li><strong>Lines 49–50: </strong>When one list runs out, the rest of the other is already sorted and already linked: attach it in one assignment. <span class="math">O(m + n)</span> time, <span class="math">O(1)</span> extra space.</li></ul><h3>A doubly linked list with two sentinels</h3><figure class="block-code"><pre class="code"><code class="plain">class DNode:
+    __slots__ = ("val", "prev", "next")
+
+    def __init__(self, val=None):
+        self.val = val
+        self.prev = None
+        self.next = None
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = DNode()              # sentinel before the first real node
+        self.tail = DNode()              # sentinel after the last real node
+        self.head.next = self.tail
+        self.tail.prev = self.head
+        self.size = 0
+
+    def _link_between(self, node, left, right):
+        node.prev = left
+        node.next = right
+        left.next = node
+        right.prev = node
+        self.size += 1
+        return node
+
+    def push_front(self, val):
+        return self._link_between(DNode(val), self.head, self.head.next)
+
+    def push_back(self, val):
+        return self._link_between(DNode(val), self.tail.prev, self.tail)
+
+    def remove(self, node):
+        """Unlink a real node in O(1). Returns its value."""
+        node.prev.next = node.next
+        node.next.prev = node.prev
+        node.prev = node.next = None     # drop stale links
+        self.size -= 1
+        return node.val
+
+    def pop_back(self):
+        if self.size == 0:
+            raise IndexError("pop from empty list")
+        return self.remove(self.tail.prev)
+
+    def move_to_front(self, node):
+        self.remove(node)
+        self._link_between(node, self.head, self.head.next)
+
+    def __iter__(self):
+        cur = self.head.next
+        while cur is not self.tail:
+            yield cur.val
+            cur = cur.next
+
+d = DoublyLinkedList()
+a = d.push_back("a")
+b = d.push_back("b")
+c = d.push_back("c")
+d.move_to_front(c)
+print(list(d))                  # ['c', 'a', 'b']
+d.remove(a)
+print(list(d), d.pop_back())    # ['c', 'b'] b
+print(list(d), d.size)          # ['c'] 1</code></pre></figure><ul><li><strong>Lines 9–15: </strong>Two sentinels linked to each other make the empty list. Real nodes always live strictly between them, so every real node has a real <code>prev</code> and a real <code>next</code>. Sentinels hold no value and are never removed.</li><li><strong>Lines 17–23: </strong>The only insertion routine. The new node is linked first (it references both neighbours), then the neighbours are redirected to it. No <code>if</code> for an empty list or for the ends: the sentinels make every position look like the middle.</li><li><strong>Lines 25–29: </strong><code>push_front</code> inserts between the head sentinel and the first real node; <code>push_back</code> between the last real node and the tail sentinel. Both return the node, so the caller can hold it and remove it later in <span class="math">O(1)</span>.</li><li><strong>Lines 31–37: </strong>Removal is two assignments: each neighbour skips over the node. Clearing the node's own links is not needed for correctness, but it makes accidental use of a removed node fail fast instead of quietly walking into the list.</li><li><strong>Lines 39–46: </strong><code>pop_back</code> removes the node before the tail sentinel: <span class="math">O(1)</span>, which a singly linked list cannot do. <code data-long>move_to_front</code> is remove plus insert, the core of an LRU cache.</li><li><strong>Lines 48–52: </strong>Iteration stops at the tail <strong>sentinel</strong>, not at <code>None</code>. Using <code>is</code> matters here: compare node identity, not values.</li></ul></div></section><section id="s-complexity" class="ch-section"><h2 class="ch-h">What it costs</h2><div class="ch-body prose"><div class="table-wrap"><table class="cx-table stack"><thead><tr><th scope="col">Operation</th><th scope="col">Best</th><th scope="col">Average</th><th scope="col">Worst</th><th scope="col">Extra space</th></tr></thead><tbody><tr class="cx-top"><th scope="row">Access position <span class="math">i</span></th><td class="mono cx is-wrap" data-label="Best"><span class="math">O(1)</span> (<span class="math">i = 0</span>)</td><td class="mono cx" data-label="Average"><span class="math">Θ(n)</span></td><td class="mono cx" data-label="Worst"><span class="math">O(n)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Walk <span class="math">i</span> links from the head; for a uniformly random <span class="math">i</span>, <span class="math">n/2</span> on average.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Search by value</th><td class="mono cx" data-label="Best"><span class="math">O(1)</span></td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(n)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Scan from the head. Sorting does not help: binary search needs <span class="math">O(1)</span> access to the middle.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Insert or delete at the head</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(1)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Redirect <code>head</code>; nothing else changes.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Append at the tail</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">O(1)</span> with a tail reference, <span class="math">O(n)</span> without</td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Link the old tail to the new node. Without <code>tail</code>, finding the end is a walk.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Delete the tail</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst">singly <span class="math">O(n)</span>, doubly <span class="math">O(1)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">The new tail is the predecessor: <code>tail.prev</code> in a doubly list, a walk in a singly list.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Insert after a held node</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(1)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Two assignments: <code data-long>new.next = node.next</code>, then <code data-long>node.next = new</code>.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Delete a held node</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst">singly <span class="math">O(n)</span>, doubly <span class="math">O(1)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">The predecessor's link must change; doubly lists store it in <code>node.prev</code>.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Reverse (iterative / recursive)</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(n)</span></td><td class="mono cx is-wrap" data-label="Extra space"><span class="math">O(1)</span> / <span class="math">O(n)</span> stack</td></tr><tr><td class="cx-why" colspan="5">Each node's link is flipped once. The recursion is <span class="math">n</span> frames deep.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Merge two sorted lists</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx" data-label="Worst"><span class="math">O(m + n)</span></td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5">Each step attaches one node to the output; nodes are relinked, not copied.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row"><span class="math">n</span>-th from the end (gap pointers)</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">O(L)</span>, one pass</td><td class="mono cx" data-label="Extra space"><span class="math">O(1)</span></td></tr><tr><td class="cx-why" colspan="5"><code>lead</code> walks the whole list of length <span class="math">L</span> once; <code>trail</code> follows <span class="math">n</span> behind.</td></tr></tbody><tbody><tr class="cx-top"><th scope="row">Memory per element</th><td class="mono cx is-none" data-label="Best">—</td><td class="mono cx is-none" data-label="Average">—</td><td class="mono cx is-wrap" data-label="Worst"><span class="math">Θ(1)</span>, but large</td><td class="mono cx is-none" data-label="Extra space">—</td></tr><tr><td class="cx-why" colspan="5">Each node is an object with a header plus one (singly) or two (doubly) references: 48 bytes per <code>__slots__</code> node in CPython versus 8 bytes per list slot.</td></tr></tbody></table></div><p><span class="math">n</span> is the number of nodes. "Held node" means a reference you already have. All the <span class="math">O(1)</span> claims assume that; the walk to find a position is a separate <span class="math">O(i)</span> cost.</p></div></section><section id="s-examples" class="ch-section"><h2 class="ch-h">Worked examples</h2><div class="ch-body prose"><h3>Insert after a node, and the wrong order</h3><p>The list is <code>1 → 2 → 3</code> and <code>node</code> refers to the node holding 1. Insert 9 after it. Trace the correct two assignments, then trace the reversed order and say exactly what goes wrong.</p><ol><li><strong>Start.</strong> <code>node</code> is the first node; <code>node.next</code> is the node holding 2.</li><li><strong><code data-long>new = ListNode(9)</code>; <code data-long>new.next = node.next</code>.</strong> The new node now points at 2. The list itself is unchanged; 9 is not yet reachable from the head, but it already holds a reference to the rest.</li><li><strong><code data-long>node.next = new</code>.</strong> Now <code data-long>1 → 9 → 2 → 3</code>. Two assignments, <span class="math">O(1)</span>, and nothing was lost because the reference to 2 was copied into <code>new.next</code> before <code>node.next</code> was overwritten.</li><li><strong>The wrong order.</strong> Start again from <code>1 → 2 → 3</code>. <code data-long>node.next = new</code> first: <code>1 → 9</code>, and the only reference to the node holding 2 is gone. Then <code data-long>new.next = node.next</code> reads <code>node.next</code>, which is now <code>new</code> itself, so <code>9.next = 9</code>: a one-node cycle. The list is <code data-long>1 → 9 → 9 → 9 → …</code>, and nodes 2 and 3 are unreachable and will be freed.</li><li><strong>The rule.</strong> Before overwriting a reference, ask: "is this the only way to reach something I still need?" If yes, save it first. For insertion, the new node grabs the rest of the list before the old node lets go.</li></ol><p><strong>Takeaway: </strong>Pointer surgery is ordering. Link the new node to the rest first, then redirect the old node. Drawing boxes and arrows catches the wrong order immediately.</p><h3>Removing every match, including the head, with a dummy</h3><p>Trace <code data-long>remove_all(head, 6)</code> from listing 2 on <code data-long>6 → 6 → 1 → 6 → 2</code>. Show why <code>prev</code> must not advance after a deletion, and why the function returns <code>dummy.next</code> rather than <code>head</code>.</p><ol><li><strong>Start.</strong> <code data-long>dummy → 6 → 6 → 1 → 6 → 2</code>, <code>prev = dummy</code>. The first real node now has a predecessor like every other.</li><li><strong><code data-long>prev.next.val</code> is 6:</strong> delete it with <code data-long>prev.next = prev.next.next</code>. <code>prev</code> stays on the dummy, because its new successor (the second 6) has not been tested. If <code>prev</code> advanced here, it would step onto the second 6 and never test it.</li><li><strong>6 again:</strong> delete. Now <code data-long>dummy → 1 → 6 → 2</code>. <strong>1 is kept:</strong> <code>prev</code> advances to it.</li><li><strong>6:</strong> delete, <code>prev</code> stays on 1. <strong>2 is kept:</strong> <code>prev</code> advances to 2. <code>prev.next</code> is <code>None</code>: stop.</li><li><strong>Return <code>dummy.next</code></strong>, the node holding 1. The caller's old <code>head</code> still refers to the first 6, which has been unlinked: returning <code>head</code> would return a removed node. <strong>Invariant:</strong> every node strictly before <code>prev.next</code> is kept and differs from 6; each step either deletes the tested node or adds it to that kept prefix. <strong>Cost:</strong> each step deletes a node or advances <code>prev</code>, so at most <span class="math">n</span> steps: <span class="math">O(n)</span> time, <span class="math">O(1)</span> space.</li></ol><p><strong>Takeaway: </strong>A dummy node turns "delete the head" into an ordinary deletion. Test the successor, advance only when you keep it, and return <code>dummy.next</code>.</p><h3>Reversing a list, one link at a time</h3><p>Trace the iterative <code>reverse</code> on <code data-long>1 → 2 → 3 → None</code>, showing <code>prev</code>, <code>cur</code> and <code>nxt</code> after each iteration, and check the invariant at each step.</p><ol><li><strong>Start.</strong> <code>prev = None</code>, <code>cur = 1</code>. Reversed prefix: empty. Untouched suffix: <code>1 → 2 → 3</code>.</li><li><strong>Iteration 1.</strong> <code>nxt = 2</code> (saved). <code data-long>1.next = None</code> (flipped). <code>prev = 1</code>, <code>cur = 2</code>. Reversed prefix <code>1 → None</code>; suffix <code>2 → 3</code>. The invariant holds: the prefix is the nodes before <code>cur</code>, reversed.</li><li><strong>Iteration 2.</strong> <code>nxt = 3</code>. <code>2.next = 1</code>. <code>prev = 2</code>, <code>cur = 3</code>. Prefix <code>2 → 1 → None</code>; suffix <code>3</code>.</li><li><strong>Iteration 3.</strong> <code>nxt = None</code>. <code>3.next = 2</code>. <code>prev = 3</code>, <code>cur = None</code>. Prefix <code data-long>3 → 2 → 1 → None</code>; suffix empty. The loop ends and <code>prev</code> is returned.</li><li><strong>What breaks without <code>nxt</code>.</strong> If you write <code data-long>cur.next = prev</code> and then <code data-long>cur = cur.next</code>, the second line reads the link you just flipped, so <code>cur</code> moves <em>backwards</em> to <code>prev</code>. On the first iteration that is <code>None</code>: the loop ends having reversed one node and lost the rest. <strong>Edge cases:</strong> an empty list returns <code>None</code> (the loop never runs); a single node returns itself with <code>next = None</code>.</li></ol><p><strong>Takeaway: </strong>Reversal is "save, flip, advance". The invariant, a reversed prefix plus an untouched suffix, tells you what each variable means at every moment.</p><h3>Remove the n-th node from the end in one pass</h3><p>Remove the <span class="math">n</span>-th node from the end of a list and return the head. For <code data-long>1 → 2 → 3 → 4 → 5</code> and <span class="math">n = 2</span>, remove 4. Do it in a single pass, and handle removing the head (<span class="math">n</span> equal to the length).</p><ol><li><strong>Two-pass baseline.</strong> Count the length <span class="math">L</span> in one pass; the target is at index <span class="math">L − n</span>, so walk to index <span class="math">L − n − 1</span> and delete its successor. <span class="math">O(L)</span> time, correct, but two passes. With a dummy, "index <span class="math">−1</span>" is the dummy, which handles <span class="math">n = L</span>.</li><li><strong>One pass: a gap of <span class="math">n</span>.</strong> Put <code>lead</code> and <code>trail</code> on a dummy before the head. Move <code>lead</code> forward <span class="math">n</span> times. Now <code>lead</code> is <span class="math">n</span> nodes ahead of <code>trail</code>. For <span class="math">n = 2</span>: <code>lead</code> is on 2, <code>trail</code> on the dummy.</li><li><strong>Move both</strong> until <code>lead.next</code> is <code>None</code>: <code>lead</code> 3, 4, 5 and <code>trail</code> 1, 2, 3. <code>lead</code> is on the last node; <code>trail</code> is on 3, the node <strong>before</strong> the target.</li><li><strong>Delete</strong> with <code data-long>trail.next = trail.next.next</code>: <code data-long>1 → 2 → 3 → 5</code>. Return <code>dummy.next</code>.</li><li><strong>Why <code>trail</code> lands right.</strong> The gap is <span class="math">n</span> links and never changes. When <code>lead</code> is on the last node (position <span class="math">L</span>, counting the dummy as 0), <code>trail</code> is at position <span class="math">L − n</span>, the predecessor of the node at position <span class="math">L − n + 1</span>, which is the <span class="math">n</span>-th from the end. <strong>Removing the head:</strong> <span class="math">n = L = 5</span> sends <code>lead</code> to 5 immediately; the loop does not run; <code>trail</code> is the dummy, and <code data-long>dummy.next = 2</code>. Without the dummy this case needs special code.</li></ol><p><strong>Takeaway: </strong>To measure from the end of a singly linked list, lay down a gap at the start and move both ends together. Start both on a dummy so that the head can be removed like any node.</p></div></section><section id="s-pitfalls" class="ch-section"><h2 class="ch-h">Mistakes and edge cases</h2><div class="ch-body prose"><h3>Overwriting a link before saving it</h3><p><code data-long>node.next = new</code> before <code data-long>new.next = node.next</code> loses the rest of the list and creates a self-loop. <code data-long>cur.next = prev</code> before saving <code>cur.next</code> loses the way forward during reversal. Save first, then overwrite.</p><h3>Dereferencing <code>None</code></h3><p><code>cur.next.val</code> crashes when <code>cur.next</code> is <code>None</code>; <code data-long>fast.next.next</code> crashes when <code>fast</code> is <code>None</code>. Before each <code>.next</code>, ask which reference could be <code>None</code> here, and test it first: <code data-long>while cur is not None and cur.next is not None</code>. <code>and</code> stops at the first false operand, so the second test is only evaluated when the first passed.</p><h3>Forgetting to update <code>head</code>, <code>tail</code> or <code>size</code></h3><p>Deleting the first node must move <code>head</code>; deleting the only node must clear <code>tail</code>; every insert and delete must change <code>size</code>. A stale <code>tail</code> is the classic one: the next append attaches to a node that is no longer in the list, and the new value silently disappears.</p><h3>Advancing after a deletion</h3><p>In delete-by-value loops, after <code data-long>prev.next = prev.next.next</code> the new <code>prev.next</code> has not been tested. Advancing anyway skips it, so two adjacent matches leave the second one in the list.</p><h3>"Linked lists are faster than arrays for insertion"</h3><p>Only at the head, at the tail with a tail pointer, or after a node you already hold. Inserting at position <span class="math">i</span> starts with an <span class="math">O(i)</span> walk. And on real hardware, scattered nodes are slow even where the Big-O is equal (Advanced section).</p><h3>Empty, one node, two nodes, and the head itself</h3><p>Test every list function on <code>None</code>, a single node, two nodes, and a case where the head is the node to change (deleted, moved or reversed). Most bugs appear in exactly these cases. A dummy node removes many of them.</p><h3>Recursion depth</h3><p>Recursive list functions use one stack frame per node. Python stops at about 1,000 frames by default, so <code>reverse_rec</code> on a 5,000-node list raises <code data-long>RecursionError</code>. Mention it, and write the iterative version when lists can be long.</p><h3>Creating a cycle by accident</h3><p>A forgotten <code data-long>node.next = None</code> (for example on the node that becomes the new tail after reversing or splitting) leaves an old link in place, which can point back into the list. Any traversal then runs forever. After surgery, make sure the last node's <code>next</code> is <code>None</code>.</p><h3>Coding before drawing</h3><p>Interviewers expect you to draw the nodes and arrows, then write the assignments in order, then trace a small case aloud (including the empty list). Candidates who code pointer surgery straight from memory make ordering errors they cannot debug without a drawing.</p></div></section><section id="s-summary" class="ch-section"><h2 class="ch-h">Summary</h2><div class="ch-body prose"><ul><li>A <strong>linked list</strong> is a chain of nodes, each holding a value and a reference to the next; the list is its <strong>head</strong> (<code>None</code> when empty). Nodes can be anywhere in memory.</li><li>You reach a node only by following links: position <span class="math">i</span> costs <span class="math">O(i)</span>, search <span class="math">O(n)</span>, no binary search.</li><li><strong><span class="math">O(1)</span> operations:</strong> insert or delete at the head; append with a <strong>tail</strong> reference; insert after a held node. Deleting a held node or the tail needs the predecessor: <span class="math">O(n)</span> singly, <span class="math">O(1)</span> doubly.</li><li><strong>Pointer surgery rule:</strong> save any reference you still need before overwriting it. Insert: <code data-long>new.next = node.next</code>, then <code data-long>node.next = new</code>. Reverse: save, flip, advance.</li><li>A <strong>dummy node</strong> before the head makes the head an ordinary node; return <code>dummy.next</code>. <strong>Two sentinels</strong> make every doubly linked insert and remove free of <code>None</code> checks.</li><li><strong>Techniques:</strong> gap pointers (<span class="math">n</span>-th from the end, one pass), merge with a dummy tail, fast/slow pointers for the middle, iterative reversal (recursion costs <span class="math">O(n)</span> stack).</li><li>Keep <code>head</code>, <code>tail</code> and <code>size</code> consistent on every change; test empty, one node, two nodes, and changes at the head.</li><li>In Python, use <code>__slots__</code> for node classes and <code data-long>collections.deque</code> for real queues. Arrays usually beat linked lists in practice because of locality; linked lists win where you hold nodes and need <span class="math">O(1)</span> unlink or splice (LRU caches). [Advanced]</li></ul></div></section><section id="s-practice" class="ch-section"><h2 class="ch-h">Practice problems</h2><div class="ch-body prose"><article id="pr-linked-lists-binary-to-int" class="static-problem"><h3>Binary number in a linked list <span class="level level-beginner"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Beginner</span></h3><p>Each node of a non-empty list holds a 0 or a 1, and the list read from head to tail is a binary number, most significant bit first. Return its value as an integer.</p><p>The code defines <code>ListNode</code> and two test helpers: <code data-long>build([1, 0, 1])</code> makes the list <code>1 → 0 → 1</code>, and <code data-long>to_list(head)</code> turns a list back into a Python list.</p><p>Example: <code>head = 1 → 0 → 1</code> → <code>5</code></p><details><summary>Brute force solution</summary><p>Collect the bits into a string and let int(s, 2) convert it.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def binary_to_int(head):
+    bits = []
+    while head is not None:
+        bits.append(str(head.val))
+        head = head.next
+    return int("".join(bits), 2)</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Horner's rule: value = 2 × value + bit, one node at a time.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def binary_to_int(head):
+    value = 0
+    cur = head
+    while cur is not None:
+        value = 2 * value + cur.val
+        cur = cur.next
+    return value</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(1)</span>.</p></details><details><summary>Why it works</summary><p><strong>Invariant:</strong> after reading the first <span class="math">k</span> nodes, <code>value</code> is the number written by those <span class="math">k</span> bits. Initially <span class="math">k = 0</span> and the value is 0. Appending a bit <span class="math">b</span> on the right of a binary number <span class="math">x</span> shifts every existing bit one place left (multiplying by 2) and adds <span class="math">b</span>: <span class="math">2x + b</span>. So the update keeps the invariant, and after the last node <code>value</code> is the whole number. ∎ One pass, <span class="math">O(1)</span> extra space; the string version stores all <span class="math">n</span> bits.</p></details></article><article id="pr-linked-lists-merge-two-sorted" class="static-problem"><h3>Merge two sorted lists <span class="level level-easy"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Easy</span></h3><p>Merge two sorted linked lists into one sorted list by <strong>relinking</strong> their nodes, and return its head. Do not create new nodes for the values.</p><p>Example: <code>a = 1 → 2 → 4, b = 1 → 3 → 4</code> → <code>1 → 1 → 2 → 3 → 4 → 4</code></p><details><summary>Brute force solution</summary><p>Collect every value, sort, and build a new list. Correct, but it creates new nodes and sorts what was already sorted.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def merge_two(a, b):
+    return build(sorted(to_list(a) + to_list(b)))</code></pre></figure><p>Time: <span class="math" data-long>O((m + n) log(m + n))</span>. Space: <span class="math">O(m + n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Dummy head and a tail pointer; repeatedly attach the smaller front node.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def merge_two(a, b):
+    dummy = ListNode()
+    tail = dummy
+    while a is not None and b is not None:
+        if a.val &lt;= b.val:
+            tail.next = a
+            a = a.next
+        else:
+            tail.next = b
+            b = b.next
+        tail = tail.next
+    tail.next = a if a is not None else b
+    return dummy.next</code></pre></figure><p>Time: <span class="math">O(m + n)</span>. Space: <span class="math">O(1)</span>.</p></details><details><summary>Why it works</summary><p><strong>Invariant:</strong> the output <code data-long>dummy.next … tail</code> holds, in sorted order, every node already removed from the fronts of <code>a</code> and <code>b</code>, and each of those is <span class="math">≤</span> every node still in <code>a</code> and <code>b</code>. Each step takes the smaller of the two fronts; since both lists are sorted, that front is the smallest remaining node overall, so appending it keeps the output sorted and the invariant true. When one list is empty, the other is sorted and all its nodes are <span class="math">≥</span> the output's, so attaching it whole finishes the merge. ∎</p><p>Each iteration attaches one node: at most <span class="math">m + n</span> iterations, no new nodes, <span class="math">O(1)</span> extra space. Taking from <code>a</code> on ties makes the merge stable.</p></details></article><article id="pr-linked-lists-add-two-numbers" class="static-problem"><h3>Add two numbers stored as lists <span class="level level-medium"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Medium</span></h3><p>Two non-negative integers are stored as linked lists of digits in <strong>reverse</strong> order: the head is the ones digit. <code>342</code> is <code>2 → 4 → 3</code>. Return their sum as a list in the same format.</p><p>Example: <code>a = 2 → 4 → 3, b = 5 → 6 → 4</code> → <code>7 → 0 → 8</code></p><details><summary>Brute force solution</summary><p>Convert both lists to Python ints, add, convert back. Works in Python only because its integers have no size limit; a 100-digit number overflows a 64-bit integer in most languages.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def add_two(a, b):
+    def to_int(head):
+        digits = to_list(head)
+        return int("".join(str(d) for d in reversed(digits)))
+    total = to_int(a) + to_int(b)
+    return build([int(d) for d in reversed(str(total))])</code></pre></figure><p>Time: <span class="math">O(n²)</span> in the worst case for the conversions of <span class="math">n</span>-digit numbers, <span class="math">O(n)</span> for small ones. Space: <span class="math">O(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>Schoolbook addition: walk both lists together with a carry, one output node per digit.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def add_two(a, b):
+    dummy = ListNode()
+    tail = dummy
+    carry = 0
+    while a is not None or b is not None or carry:
+        total = carry
+        if a is not None:
+            total += a.val
+            a = a.next
+        if b is not None:
+            total += b.val
+            b = b.next
+        carry, digit = divmod(total, 10)
+        tail.next = ListNode(digit)
+        tail = tail.next
+    return dummy.next</code></pre></figure><p>Time: <span class="math">O(max(m, n))</span>. Space: <span class="math">O(max(m, n))</span> for the output.</p></details><details><summary>Why it works</summary><p>This is the paper algorithm. <strong>Invariant:</strong> after processing <span class="math">k</span> digit positions, the output holds the lowest <span class="math">k</span> digits of the sum and <code>carry</code> is the amount (0 or 1) carried into position <span class="math">k</span>. At position <span class="math">k</span> the column sum is at most <span class="math" data-long>9 + 9 + 1 = 19</span>, so <code data-long>divmod(total, 10)</code> gives a digit 0–9 and a carry 0 or 1. The loop continues while any input digits or a carry remain, so the final carry becomes a last node (999 + 1). ∎</p><p>Each position costs <span class="math">O(1)</span>; there are <span class="math">max(m, n)</span> or <span class="math" data-long>max(m, n) + 1</span> of them. The brute force relies on Python's arbitrary-size integers; converting a long decimal string to an int is itself more than linear in CPython, and in a fixed-width language it simply overflows.</p></details></article><article id="pr-linked-lists-reverse-k-group" class="static-problem"><h3>Reverse nodes in groups of k <span class="level level-hard"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hard</span></h3><p>Reverse the nodes of the list <code>k</code> at a time and return the new head. If the number of remaining nodes at the end is less than <code>k</code>, leave them as they are. Change links only, not values, and use <span class="math">O(1)</span> extra space.</p><p>Example: <code>head = 1 → 2 → 3 → 4 → 5, k = 2</code> → <code>2 → 1 → 4 → 3 → 5</code></p><details><summary>Brute force solution</summary><p>Copy the values into a Python list, reverse each full chunk of k, and write the values back. O(n) extra space, and it changes values rather than links.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def reverse_k_group(head, k):
+    vals = to_list(head)
+    for start in range(0, len(vals) - k + 1, k):
+        vals[start:start + k] = vals[start:start + k][::-1]
+    cur = head
+    for v in vals:
+        cur.val = v
+        cur = cur.next
+    return head</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(n)</span>.</p></details><details><summary>Optimized Python solution</summary><p>For each full group: find its k-th node, reverse the group in place with its successor as the initial prev, then splice it in after group_prev.</p><figure class="block-code"><pre class="code"><code class="plain">class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def build(vals):
+    dummy = tail = ListNode()
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+    return dummy.next
+
+def to_list(head):
+    out = []
+    while head is not None:
+        out.append(head.val)
+        head = head.next
+    return out
+
+def reverse_k_group(head, k):
+    dummy = ListNode(0, head)
+    group_prev = dummy
+    while True:
+        kth = group_prev                 # find the k-th node of this group
+        for _ in range(k):
+            kth = kth.next
+            if kth is None:
+                return dummy.next        # fewer than k left: done
+        group_next = kth.next
+        first = group_prev.next          # becomes the group's last node
+        prev, cur = group_next, first    # reversed nodes point onward to group_next
+        while cur is not group_next:
+            nxt = cur.next
+            cur.next = prev
+            prev = cur
+            cur = nxt
+        group_prev.next = kth            # the old k-th node now leads the group
+        group_prev = first</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(1)</span>.</p></details><details><summary>Why it works</summary><p><strong>One group.</strong> The group is <code>first … kth</code>, preceded by <code>group_prev</code> and followed by <code>group_next</code>. Reversal starts with <code data-long>prev = group_next</code> instead of <code>None</code>, so after flipping, <code>first.next</code> is <code>group_next</code>: the reversed group is already connected to the rest. The loop stops when <code>cur</code> reaches <code>group_next</code>. Then <code data-long>group_prev.next = kth</code> connects the front. The group now reads <code>kth … first</code>, between the same neighbours.</p><p><strong>Invariant across groups:</strong> <code data-long>dummy … group_prev</code> is the final answer for every full group processed so far, and <code data-long>group_prev.next</code> is the first unprocessed node. Each full group is reversed and spliced, and <code>group_prev</code> moves to <code>first</code>, its new last node. When fewer than <span class="math">k</span> nodes remain, the search for <code>kth</code> hits <code>None</code> and returns them untouched. ∎</p><p><strong>Cost.</strong> Each node is visited twice: once while searching for <code>kth</code> and once while being reversed. <span class="math">O(n)</span> time, a constant number of references: <span class="math">O(1)</span> extra space.</p></details></article><article id="pr-linked-lists-copy-random-list" class="static-problem"><h3>Copy a list with random pointers <span class="level level-interview"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Interview</span></h3><p>Each node has <code>val</code>, <code>next</code>, and <code>random</code>, which points to any node in the list or is <code>None</code>. Return a <strong>deep copy</strong>: new nodes only, with the same values, whose <code>next</code> and <code>random</code> links have the same shape as the original's. No pointer in the copy may refer to an original node.</p><p>Test helpers: <code data-long>build_random(pairs)</code> builds a list from <code data-long>[value, random_index]</code> pairs, and <code data-long>describe(head)</code> turns a list back into such pairs. <code>nodes(head)</code> lists the node objects.</p><p>Example: <code>pairs = [[7, None], [13, 0], [11, 4], [10, 2], [1, 0]]</code> → <code>a new list described by the same pairs</code></p><details><summary>Brute force solution</summary><p>Copy values and next links, then for each original node find its random target's position by walking from the head, and walk the copy to the same position.</p><figure class="block-code"><pre class="code"><code class="plain">class Node:
+    def __init__(self, val, next=None, random=None):
+        self.val = val
+        self.next = next
+        self.random = random
+
+def nodes(head):
+    out = []
+    while head is not None:
+        out.append(head)
+        head = head.next
+    return out
+
+def build_random(pairs):
+    made = [Node(v) for v, _ in pairs]
+    for i, (_, r) in enumerate(pairs):
+        if i + 1 &lt; len(made):
+            made[i].next = made[i + 1]
+        made[i].random = made[r] if r is not None else None
+    return made[0] if made else None
+
+def describe(head):
+    ns = nodes(head)
+    return [[n.val, None if n.random is None else next(i for i, m in enumerate(ns) if m is n.random)] for n in ns]
+
+def copy_random_list(head):
+    dummy = tail = Node(0)
+    cur = head
+    while cur is not None:                   # copy values and next links
+        tail.next = Node(cur.val)
+        tail = tail.next
+        cur = cur.next
+    orig, copy = head, dummy.next
+    while orig is not None:
+        if orig.random is not None:
+            pos, p = 0, head                 # position of the random target: O(n)
+            while p is not orig.random:
+                p = p.next
+                pos += 1
+            q = dummy.next                   # same position in the copy: O(n)
+            for _ in range(pos):
+                q = q.next
+            copy.random = q
+        orig, copy = orig.next, copy.next
+    return dummy.next</code></pre></figure><p>Time: <span class="math">O(n²)</span>. Space: <span class="math">O(n)</span> for the copy.</p></details><details><summary>Optimized Python solution</summary><p>Two passes with a dict from original node to its copy.</p><figure class="block-code"><pre class="code"><code class="plain">class Node:
+    def __init__(self, val, next=None, random=None):
+        self.val = val
+        self.next = next
+        self.random = random
+
+def nodes(head):
+    out = []
+    while head is not None:
+        out.append(head)
+        head = head.next
+    return out
+
+def build_random(pairs):
+    made = [Node(v) for v, _ in pairs]
+    for i, (_, r) in enumerate(pairs):
+        if i + 1 &lt; len(made):
+            made[i].next = made[i + 1]
+        made[i].random = made[r] if r is not None else None
+    return made[0] if made else None
+
+def describe(head):
+    ns = nodes(head)
+    return [[n.val, None if n.random is None else next(i for i, m in enumerate(ns) if m is n.random)] for n in ns]
+
+def copy_random_list(head):
+    copy_of = {None: None}                  # so that copy_of[None] is None
+    cur = head
+    while cur is not None:                  # pass 1: one copy per node
+        copy_of[cur] = Node(cur.val)
+        cur = cur.next
+    cur = head
+    while cur is not None:                  # pass 2: wire the copies
+        copy_of[cur].next = copy_of[cur.next]
+        copy_of[cur].random = copy_of[cur.random]
+        cur = cur.next
+    return copy_of[head]</code></pre></figure><p>Time: <span class="math">O(n)</span>. Space: <span class="math">O(n)</span> for the dict (plus the copy).</p></details><details><summary>Why it works</summary><p><strong>Correctness.</strong> After pass 1, every original node <span class="math">u</span> has exactly one copy <code>copy_of[u]</code>, and the dict maps <code>None</code> to <code>None</code>. Pass 2 sets <code data-long>copy_of[u].next = copy_of[u.next]</code> and the same for <code>random</code>, so for every link <span class="math">u → v</span> in the original there is a link <code data-long>copy_of[u] → copy_of[v]</code> in the copy, and nothing else. The copy therefore has the same shape, and since every target is taken from <code>copy_of</code>, no copy refers to an original node. ∎ Nodes are hashable by identity (the default for objects without <code>__eq__</code>), so two nodes with equal values are still separate keys.</p><p><strong>Cost.</strong> Two passes, each with <span class="math">O(1)</span> average dict operations per node: <span class="math">O(n)</span> time, <span class="math">O(n)</span> extra space for the dict. The brute force spends <span class="math">O(n)</span> per random pointer to find positions.</p><p><strong>Follow-up: <span class="math">O(1)</span> extra space.</strong> Weave each copy directly after its original (<code data-long>A → A' → B → B' …</code>); then <code data-long>orig.next.random = orig.random.next</code> sets every random link, because the copy of any node is that node's <code>next</code>. Finally unweave the two lists. Same <span class="math">O(n)</span> time; the only extra memory is the copy itself.</p><figure class="block-code"><pre class="code"><code class="plain">def copy_random_list_woven(head):
+    cur = head
+    while cur is not None:                       # A -&gt; A' -&gt; B -&gt; B' ...
+        cur.next = Node(cur.val, cur.next)
+        cur = cur.next.next
+    cur = head
+    while cur is not None:                       # copy's random = original's random's copy
+        if cur.random is not None:
+            cur.next.random = cur.random.next
+        cur = cur.next.next
+    dummy = tail = Node(0)
+    cur = head
+    while cur is not None:                       # unweave, restoring the original
+        tail.next = cur.next
+        tail = tail.next
+        cur.next = cur.next.next
+        cur = cur.next
+    return dummy.next</code></pre></figure></details></article></div></section><footer class="page-foot"><nav class="chapter-nav" aria-label="Chapter navigation"><a class="nav-card is-prev" href="../strings/" rel="prev"><span class="label">Previous · Chapter 15</span><span class="nav-title">Strings</span><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span></a><a class="nav-card is-next" href="../stacks/" rel="next"><span class="label">Next · Chapter 17</span><span class="nav-title">Stacks</span><span class="nav-blurb">LIFO, the call stack and matching problems.</span><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></nav></footer></article></main></div></div><script>
+  // Classic inline script. A slow start says it is loading; only a real failure says it failed.
+  (function () {
+    var failed = false;
+    function say(text) { var e = document.getElementById('boot'); if (e && !window.__dsaBooted) e.textContent = text; }
+    function wait(ms, text) { setTimeout(function () { if (!failed) say(text); }, ms); }
+    wait(800, 'Loading the course…');
+    wait(12000, 'Still loading. The connection is slow, but nothing is wrong.');
+    window.dsaBootFailed = function () { failed = true; say('The course did not load. Check your connection, then reload the page.'); };
+    window.addEventListener('error', function (e) { if (e.message && !window.__dsaBooted) window.dsaBootFailed(); });
+  })();
+</script><script type="module">import('https://cdn.jsdelivr.net/gh/Sanoy24/dsa-academy-site@b01cf7fccb25f6b4cd143412518b69210f036c1c/src/main.js').catch(function (e) { if (window.__dsaBooted) throw e; console.warn('CDN unavailable, using this site', e); return import('../src/main.js'); }).catch(function (e) { console.error(e); dsaBootFailed(); });</script></body></html>
