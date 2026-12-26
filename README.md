@@ -75,6 +75,10 @@ src/
 
 `main` holds the source. The published site is generated from it and lives on the [`gh-pages`](https://github.com/Sanoy24/dsa-academy-site/tree/gh-pages) branch.
 
+## Support
+
+The course is free, with no ads and nothing locked. If it helped you, you can [sponsor it on GitHub](https://github.com/sponsors/Sanoy24), once or monthly. Starring the repository and reporting mistakes help too.
+
 ## Contributing
 
 Found a mistake, an unclear explanation or a bug? [Open an issue](https://github.com/Sanoy24/dsa-academy-site/issues/new/choose). Corrections to the lessons are especially welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what helps.

@@ -116,6 +116,10 @@ export const sectionHead = (labelText, title, extra) => el('div', { class: 'sect
   labelText ? el('span', { class: 'label' }, labelText) : null,
   el('h2', {}, title), extra ?? null);
 
+/** One quiet line asking for support: the end of a chapter and the course menu. */
+export const supportNote = () => el('p', { class: 'support' }, 'This course is free. If it helps you, you can ',
+  el('a', { href: 'https://github.com/sponsors/Sanoy24', target: '_blank', rel: 'noopener noreferrer' }, 'support it on GitHub'), '.');
+
 /** The header of a code panel: title or language, then its buttons. */
 export const codeHead = ({ lang = 'python', title, actions }) => el('div', { class: `code-head${title ? ' has-title' : ''}` },
   el('span', { class: 'code-title' }, title ? inline(title) : LANG_NAME[lang] ?? lang),

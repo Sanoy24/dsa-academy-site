@@ -2,7 +2,7 @@
 // browser); search filters titles and opens every part with a match. Each chapter shows its
 // status: not written yet, not started, in progress (ring fills as you read) or mastered.
 import { el, icon } from '../core/dom.js';
-import { statusIcon } from '../ui/kit.js';
+import { statusIcon, supportNote } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
 import { progress } from '../core/progress.js';
 import { PARTS, CHAPTERS } from '../data/curriculum.js';
@@ -64,7 +64,8 @@ export function courseMap(currentId) {
       el('li', { 'data-q': 'your progress dashboard' }, el('a', { href: '#dashboard', class: 'dl-link is-view', 'aria-current': currentId === 'dashboard' ? 'page' : null }, el('span', { class: 'dl-num' }, icon('chart')), el('span', { class: 'dl-title' }, 'Your progress'))),
       // A page of the public site only (tools/site/build.mjs).
       site() ? el('li', { 'data-q': 'roadmap syllabus' }, el('a', { href: `${site().base}roadmap/`, class: 'dl-link is-view' }, el('span', { class: 'dl-num' }, icon('toc')), el('span', { class: 'dl-title' }, 'Roadmap'))) : null),
-    parts);
+    parts,
+    supportNote());
 }
 
 /** Filter rows by query; while searching, every part with a match is shown open. */
@@ -78,6 +79,7 @@ export function filterCourseMap(root, query) {
     s.hidden = !!q && !any;
     list.hidden = q ? false : btn.getAttribute('aria-expanded') !== 'true';
   });
+  root.querySelector('.support').hidden = !!q;
   const none = root.querySelector('.dl-empty');
   const empty = !!q && ![...root.querySelectorAll('li[data-q]')].some((li) => !li.hidden);
   if (empty && !none) root.append(el('p', { class: 'dl-empty' }, 'No chapter matches. Try a shorter word, such as “tree” or “sort”.'));
