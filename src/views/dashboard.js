@@ -170,7 +170,7 @@ function privacy() {
   } }, text());
   return el('section', { class: 'dash-section' },
     sectionHead('Privacy', 'What this site counts'),
-    el('p', { class: 'section-note' }, 'To learn which chapters help, the site counts page visits, the site you came from, and whether someone ran code, used a figure, reached a summary or clicked the support button. The counting service, GoatCounter, also notes the browser, system, country and screen width. It sets no cookies and does not store your IP address. Your code, answers and progress are never sent to it.'),
+    el('p', { class: 'section-note' }, 'To learn which chapters help, the site counts page visits, the site or shared link you came from, and whether someone ran code, used a figure, reached a summary or clicked the support button. The counting service, GoatCounter, also notes the browser, system, country and screen width. It sets no cookies and does not store your IP address. Your code, answers and progress are never sent to it.'),
     el('div', { class: 'backup-row' }, button));
 }
 

@@ -23,12 +23,19 @@ function send(path, title, extra = {}) {
   try { navigator.sendBeacon(`${COUNTER}?${q}`); } catch { /* counting must never break the page */ }
 }
 
-/** A page was opened. The site that sent the reader is known only for the first one. */
+/** Where the reader came from: a "?ref=linkedin" tag on a shared link, else the site that linked here. */
+function source() {
+  const tag = new URLSearchParams(location.search).get('ref');
+  if (tag && /^[\w.-]{1,40}$/.test(tag)) return { q: `?utm_campaign=${tag}&utm_source=${tag}` };   // the names GoatCounter reads; never the rest of the address
+  return document.referrer && !document.referrer.startsWith(location.origin) ? { r: document.referrer } : {};
+}
+
+/** A page was opened. Its source is known only for the first one. */
 export function countPage(id, title) {
   page = id; opened = Date.now(); sent = new Set();
   document.addEventListener('click', onClick);   // adding the same listener again does nothing
   if (!allowed()) return;
-  send(location.pathname, title, first && document.referrer && !document.referrer.startsWith(location.origin) ? { r: document.referrer } : {});
+  send(location.pathname, title, first ? source() : {});
   first = false;
 }
 
