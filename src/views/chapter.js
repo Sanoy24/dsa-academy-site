@@ -95,7 +95,7 @@ export function renderChapter(meta, ch, problems = []) {
   const pickUp = place ? el('button', { type: 'button', class: 'btn btn-quiet pick-up', onclick: () => jump(place.id) },
     icon('down'), el('span', {}, 'Pick up at ', el('em', {}, plain(place.title)))) : null;
 
-  const article = el('article', { class: 'article chapter' }, header, banner, pickUp, inlineToc, sections, el('footer', { class: 'page-foot' }, chapterNav(ch.id), supportNote()));
+  const article = el('article', { class: 'article chapter' }, header, banner, pickUp, inlineToc, sections, el('footer', { class: 'page-foot' }, chapterNav(ch.id), supportNote('This course is free. If it helped you, you can help keep it growing.')));
   const node = el('div', { class: 'chapter-layout' }, el('aside', { class: 'toc-rail' }, rail), article);
 
   // ── Behaviour: contents navigation, scrollspy, read tracking, status line

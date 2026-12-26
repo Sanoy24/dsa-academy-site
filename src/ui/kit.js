@@ -116,9 +116,12 @@ export const sectionHead = (labelText, title, extra) => el('div', { class: 'sect
   labelText ? el('span', { class: 'label' }, labelText) : null,
   el('h2', {}, title), extra ?? null);
 
-/** One quiet line asking for support: the end of a chapter and the course menu. */
-export const supportNote = () => el('p', { class: 'support' }, 'This course is free. If it helps you, you can ',
-  el('a', { href: 'https://github.com/sponsors/Sanoy24', target: '_blank', rel: 'noopener noreferrer' }, 'support it on GitHub'), '.');
+/**
+ * The support button (GitHub Sponsors): at the end of a chapter with a line above it, and in the course menu.
+ * @param {string} [line]
+ */
+export const supportNote = (line) => el('div', { class: 'support' }, line ? el('p', {}, line) : null,
+  el('a', { class: 'btn btn-love', href: 'https://github.com/sponsors/Sanoy24', target: '_blank', rel: 'noopener noreferrer' }, icon('heart'), 'Support this course'));
 
 /** The header of a code panel: title or language, then its buttons. */
 export const codeHead = ({ lang = 'python', title, actions }) => el('div', { class: `code-head${title ? ' has-title' : ''}` },
