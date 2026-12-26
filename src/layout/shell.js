@@ -14,8 +14,8 @@ function logo() {
     svg('circle', { cx: 17.5, cy: 18, r: 2.6, fill: 'var(--bg)', stroke: 'currentColor', 'stroke-width': 1.6 }));
 }
 
-/** The study modes: in the top bar on wide screens, at the head of the course drawer otherwise. */
-const MODES = [['practice', 'Practice'], ['revision', 'Revise'], ['interview', 'Interview']];
+/** The roadmap and the study modes: in the top bar on wide screens, at the head of the course drawer otherwise. */
+const MODES = [['roadmap', 'Roadmap'], ['practice', 'Practice'], ['revision', 'Revise'], ['interview', 'Interview']];
 
 export function createShell({ themeButton }) {
   const modeLinks = () => MODES.map(([id, label]) => el('a', { class: 'btn btn-quiet bar-link', href: `#${id}`, 'data-page': id }, label));

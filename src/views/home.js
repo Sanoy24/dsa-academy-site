@@ -48,7 +48,7 @@ export function renderHome({ openCourse }) {
       el('div', { class: 'home-stats' }, stat(look, 'of 10 looks'), stat(left, 'still possible'))),
     scene('map',
       el('h2', {}, 'This is the whole course.'),
-      el('p', {}, 'Every light is a chapter, joined to the ones it builds on. Pick any.'),
+      el('p', {}, 'Every point is a chapter, joined to the ones it builds on. Pick any.'),
       actions(openCourse)),
   ];
   const sections = ['tree', 'sort', 'search', 'map'].map((id) => el('div', { class: `home-scene is-${id}`, 'data-scene': id }));

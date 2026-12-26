@@ -6,22 +6,28 @@ import { CHAPTERS } from '../data/curriculum.js';
 
 const TARGET = 706;          // a leaf, so finding it takes all 10 looks
 const TINTS = 32;
-const LOW = [112, 156, 255], MIDDLE = [226, 230, 255], HIGH = [255, 184, 70]; // value colours, low → high
-const AMBER = '255, 201, 104';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-const tint = (t) => (t < 0.5 ? mix(LOW, MIDDLE, t * 2) : mix(MIDDLE, HIGH, t * 2 - 1)).join(', ');
 
-/** A soft round light, drawn once per colour and then stamped. */
-function glow(rgb) {
+/** A soft round light (or, on paper, a drop of ink), drawn once per colour and then stamped. */
+function glow(rgb, core, halo) {
   const c = document.createElement('canvas');
   c.width = c.height = 48;
   const g = c.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
-  r.addColorStop(0, 'rgba(255, 255, 255, 1)'); r.addColorStop(0.14, `rgba(${rgb}, 1)`);
-  r.addColorStop(0.3, `rgba(${rgb}, .28)`); r.addColorStop(1, `rgba(${rgb}, 0)`);
+  r.addColorStop(0, `rgba(${core}, 1)`); r.addColorStop(0.14, `rgba(${rgb}, 1)`);
+  r.addColorStop(0.3, `rgba(${rgb}, ${halo})`); r.addColorStop(1, `rgba(${rgb}, 0)`);
   g.fillStyle = r; g.fillRect(0, 0, 48, 48);
   return c;
 }
+
+/** Value colours from low to high, the highlight, and how overlapping points add up. */
+function palette({ low, middle, high, amber, white, halo, blend, ink }) {
+  const colour = Array.from({ length: TINTS }, (_, i) => { const t = i / (TINTS - 1); return (t < 0.5 ? mix(low, middle, t * 2) : mix(middle, high, t * 2 - 1)).join(', '); });
+  const make = (rgb) => glow(rgb, white ?? rgb, halo);
+  return { colour, sprite: colour.map(make), amber, amberSprite: make(amber), haze: make(low.join(', ')), blend, ink };
+}
+const NIGHT = { low: [112, 156, 255], middle: [226, 230, 255], high: [255, 184, 70], amber: '255, 201, 104', white: '255, 255, 255', halo: 0.28, blend: 'lighter', ink: 1 };
+const DAY = { low: [36, 86, 211], middle: [122, 104, 176], high: [214, 118, 8], amber: '205, 112, 0', white: null, halo: 0.16, blend: 'multiply', ink: 1.7 };
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -33,8 +39,14 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
   const ctx = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const tree = buildTree(), sort = recordMergeSort(), looks = recordSearch(TARGET), rnd = random(11);
-  const colour = Array.from({ length: TINTS }, (_, i) => tint(i / (TINTS - 1)));
-  const sprite = colour.map(glow), amber = glow(AMBER), haze = glow(LOW.join(', '));
+  // The page's own theme decides; both palettes are kept once made.
+  const made = {}, system = matchMedia('(prefers-color-scheme: dark)');
+  let look;
+  const setLook = () => { const day = getComputedStyle(document.documentElement).colorScheme !== 'dark'; look = made[day] ??= palette(day ? DAY : NIGHT); };
+  setLook();
+  const themed = new MutationObserver(setLook);
+  themed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  system.addEventListener('change', setLook);
   const tintOf = (i) => Math.min(TINTS - 1, Math.floor((i / N) * TINTS));
 
   // Current state of each point, and the state its scene asks for.
@@ -171,7 +183,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     }
     ctx.lineWidth = 0.8;
     for (const [key, path] of groups) {
-      ctx.strokeStyle = `rgba(${colour[Math.min(TINTS - 1, (key >> 3) * 4 + 2)]}, ${(0.1 + 0.065 * (key & 7)) * treeInk})`;
+      ctx.strokeStyle = `rgba(${look.colour[Math.min(TINTS - 1, (key >> 3) * 4 + 2)]}, ${(0.1 + 0.065 * (key & 7)) * treeInk})`;
       ctx.stroke(path);
     }
   }
@@ -185,32 +197,32 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     const path = [];
     for (let i = trip.leaf; i >= 0; i = tree.parent[i]) path.unshift(i);
     const at = Math.min(9, t * 6), fade = clamp((3.4 - t) / 0.9) * treeInk;
-    ctx.strokeStyle = `rgba(${AMBER}, ${0.95 * fade})`; ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(${look.amber}, ${0.95 * fade})`; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x[path[0]], y[path[0]]);
     for (let d = 1; d <= Math.ceil(at); d++) {
       const f = clamp(at - d + 1), i = path[d], p = path[d - 1];
       ctx.lineTo(x[p] + (x[i] - x[p]) * f, y[p] + (y[i] - y[p]) * f);
     }
     ctx.stroke();
-    for (let d = 0; d <= at; d++) stamp(amber, x[path[d]], y[path[d]], d === 9 ? 62 : 24, fade);
+    for (let d = 0; d <= at; d++) stamp(look.amberSprite, x[path[d]], y[path[d]], d === 9 ? 62 : 24, fade);
   }
 
   function drawBars() {
     const base = h * 0.93;
     ctx.lineWidth = clamp((w * 0.55) / N, 0.35, 1.4);
     for (let c = 0; c < TINTS; c++) {
-      ctx.strokeStyle = `rgba(${colour[c]}, ${0.75 * barInk})`;
+      ctx.strokeStyle = `rgba(${look.colour[c]}, ${0.75 * barInk})`;
       ctx.beginPath();
       for (let i = Math.ceil((c * N) / TINTS); i < N && tintOf(i) === c; i++) if (a[i] > 0.35) { ctx.moveTo(x[i], y[i]); ctx.lineTo(x[i], base); }
       ctx.stroke();
     }
     if (beam >= 0) {
       const g = ctx.createLinearGradient(0, y[beam] - h * 0.3, 0, base);
-      g.addColorStop(0, `rgba(${AMBER}, 0)`); g.addColorStop(1, `rgba(${AMBER}, ${0.9 * barInk})`);
+      g.addColorStop(0, `rgba(${look.amber}, 0)`); g.addColorStop(1, `rgba(${look.amber}, ${0.9 * barInk})`);
       ctx.fillStyle = g;
       if (found > 0) for (let r = 0; r < 3; r++) { // found: rings spread from the last value
         const t = calm.matches ? (r + 1) / 4 : (found * 0.45 + r / 3) % 1;
-        ctx.strokeStyle = `rgba(${AMBER}, ${0.55 * (1 - t) * barInk * clamp(found)})`; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${look.amber}, ${0.55 * (1 - t) * barInk * clamp(found)})`; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(x[beam], y[beam], 14 + t * Math.min(w, h) * 0.3, 0, 2 * Math.PI); ctx.stroke();
       }
       ctx.fillRect(x[beam] - 1, y[beam] - h * 0.3, 2, base - y[beam] + h * 0.3);
@@ -219,13 +231,13 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
 
   function drawMap() {
     const core = pointOf[0];
-    stamp(haze, x[core], y[core], Math.min(w, h) * 1.1, 0.3 * mapInk);
+    stamp(look.haze, x[core], y[core], Math.min(w, h) * 1.1, (0.3 / look.ink ** 2) * mapInk);
     const line = (j, q) => {
       const A = pointOf[j], B = pointOf[q], mx = (x[A] + x[B]) / 2, my = (y[A] + y[B]) / 2;
       ctx.moveTo(x[A], y[A]); ctx.quadraticCurveTo(mx, my - Math.abs(x[A] - x[B]) * 0.12, x[B], y[B]);
     };
     for (const lit of [false, true]) {
-      ctx.strokeStyle = lit ? `rgba(${AMBER}, ${0.8 * mapInk})` : `rgba(${colour[8]}, ${0.13 * mapInk})`;
+      ctx.strokeStyle = lit ? `rgba(${look.amber}, ${0.8 * mapInk})` : `rgba(${look.colour[8]}, ${0.13 * look.ink * mapInk})`;
       ctx.lineWidth = lit ? 1.5 : 0.8;
       ctx.beginPath();
       for (let j = 0; j < count; j++) if (chain.has(j) === lit) for (const q of prereqs[j]) line(j, q);
@@ -265,11 +277,11 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
     treeInk = ink(treeInk, scene === 'tree'); barInk = ink(barInk, scene === 'sort' || scene === 'search'); mapInk = ink(mapInk, scene === 'map' && (since > 0.7 || still));
 
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = look.blend;
     if (treeInk > 0.02) drawTree();
     if (barInk > 0.02) drawBars();
     if (mapInk > 0.02) drawMap();
-    for (let i = 0; i < N; i++) if (a[i] > 0.02 && s[i] > 0.3) stamp(chapterAt[i] >= 0 && mapInk > 0.4 && chain.has(chapterAt[i]) ? amber : sprite[tintOf(i)], x[i], y[i], s[i], a[i]);
+    for (let i = 0; i < N; i++) if (a[i] > 0.02 && s[i] > 0.3) stamp(chapterAt[i] >= 0 && mapInk > 0.4 && chain.has(chapterAt[i]) ? look.amberSprite : look.sprite[tintOf(i)], x[i], y[i], s[i], a[i]);
     if (treeInk > 0.05 && !still) drawTrip();
     if (scene === 'map' && mapInk > 0.5) pickChapter(); else { hovered = -1; canvas.style.cursor = ''; onChapter(null); }
   }
@@ -302,7 +314,7 @@ export function createField(canvas, { read, onSort, onSearch, onChapter }) {
   raf = requestAnimationFrame((t) => { last = t; frame(t); });
 
   return () => {
-    cancelAnimationFrame(raf); ro.disconnect();
+    cancelAnimationFrame(raf); ro.disconnect(); themed.disconnect(); system.removeEventListener('change', setLook);
     removeEventListener('pointermove', onMove);
     document.documentElement.removeEventListener('pointerleave', onLeave);
   };

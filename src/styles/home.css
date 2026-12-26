@@ -1,9 +1,10 @@
-/* Home page: a night sky in both themes (dark tokens are applied to :root[data-home] in tokens.css). */
-:root[data-home] { --bg: #08090e; background: var(--bg); }
+/* Home page: a night sky in the dark theme, ink on paper in the light one (field.js has both palettes). */
+:root[data-home] { background: var(--bg); }
+:root[data-home][data-theme="dark"] { --bg: #08090e; }
+@media (prefers-color-scheme: dark) { :root[data-home]:not([data-theme="light"]) { --bg: #08090e; } }
 :root[data-home] .page { padding: 0; }
 :root[data-home] .bar { position: fixed; inset-inline: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root[data-home] :is(.bar-progress, .crumb) { visibility: hidden; }
-:root[data-home] .btn-theme { display: none; }
 
 .home-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 /* The mask keeps the top menu readable: nothing is drawn behind it. */
@@ -28,17 +29,17 @@
 .home-actions .btn { min-height: 50px; padding-inline: var(--space-5); border-radius: var(--radius-pill); }
 .home-actions .btn-quiet { color: var(--ink); }
 .home-go { background: var(--ink); border-color: var(--ink); color: var(--bg); max-width: 100%; }
-.home-go:hover { background: var(--mark); }
+.home-go:hover { background: var(--mark); color: var(--mark-ink); }
 .home-go svg { transition: transform var(--dur) var(--ease); }
 .home-go:hover svg { transform: translateX(4px); }
 
 .home-stats { display: flex; gap: var(--space-7); font: 400 var(--ui-sm)/1.4 var(--font-ui); color: var(--muted); }
 .home-stat { display: grid; gap: 2px; }
-.home-stat b { font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: var(--mark); }
+.home-stat b { font: 500 clamp(1.7rem, 3vw, 2.6rem)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; color: var(--advanced); }
 .home-stat b.is-dim { color: var(--muted); }
 
 .home-spot { position: absolute; top: 0; left: 0; z-index: 1; display: grid; gap: 3px; padding: 8px 12px; border-radius: var(--radius-2); background: color-mix(in srgb, var(--raised) 88%, transparent); color: var(--ink); text-decoration: none; white-space: nowrap; font: 500 var(--ui-sm)/1.2 var(--font-ui); pointer-events: none; }
-.home-spot span { font-size: var(--ui-xs); font-weight: 400; color: var(--mark); }
+.home-spot span { font-size: var(--ui-xs); font-weight: 400; color: var(--advanced); }
 .home-cue { position: absolute; inset-inline: 0; bottom: 30px; box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding-inline: 16px; display: flex; align-items: center; gap: 12px; font: 400 var(--ui-xs)/1 var(--font-ui); color: var(--ink-2); pointer-events: none; }
 .home-cue { transition: opacity .3s; }
 .home-cue.is-off { opacity: 0; }
