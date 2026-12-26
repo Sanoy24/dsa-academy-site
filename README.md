@@ -29,6 +29,7 @@ After the lessons there is a pattern drill, mixed and timed problem sets, a fina
 
 - **650 problems.** Each has hints that open one at a time, a brute force, an optimized solution and an argument for why it works.
 - **15 interactive figures.** Step forwards and backwards, and on most of them type your own input.
+- **A roadmap that plans itself.** [Pick a goal](https://sanoy24.github.io/dsa-academy-site/roadmap/?to=dijkstra), and a breadth-first search finds every chapter it builds on and puts them in order.
 - **Runnable code.** Edit and run the Python in a lesson without installing anything.
 - **Review.** Flashcards come back on a spaced schedule, and weak topics are picked out from your own answers.
 
