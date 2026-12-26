@@ -17,6 +17,7 @@ import { MASTERY_VIEWS } from './mastery/index.js';
 import { progress } from './core/progress.js';
 import { takeContinue } from './core/position.js';
 import { startSync } from './core/sync.js';
+import { countPage } from './core/stats.js';
 import { chapterById } from './data/curriculum.js';
 
 window.__dsaBooted = true;
@@ -74,6 +75,7 @@ async function openChapter(id, { resume = false } = {}) {
 }
 
 onRoute(({ view, id }) => {
+  countPage(id, view === 'chapter' ? chapterById.get(id).title : PAGE_VIEWS[view][0] || 'Home');
   const resume = takeContinue(id);
   if (view === 'chapter') return openChapter(id, { resume });
   token++;

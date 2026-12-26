@@ -9,6 +9,7 @@ import { labelBadge, statusIcon, supportNote } from '../ui/kit.js';
 import { renderAssessment } from '../quiz/assessment.js';
 import { progress } from '../core/progress.js';
 import { getPosition, setPosition } from '../core/position.js';
+import { countSummary } from '../core/stats.js';
 import { PARTS } from '../data/curriculum.js';
 import * as S from './chapter-sections.js';
 import { chapterNav } from './reader.js';
@@ -129,7 +130,11 @@ export function renderChapter(meta, ch, problems = []) {
 
   // A section counts as read when its end scrolls into view.
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { progress.seeSection(ch.id, e.target.dataset.section); io.unobserve(e.target); }
+    for (const e of entries) if (e.isIntersecting) {
+      progress.seeSection(ch.id, e.target.dataset.section);
+      if (e.target.dataset.section === 'summary') countSummary();
+      io.unobserve(e.target);
+    }
   }, { rootMargin: '0px 0px -10% 0px' });
   node.querySelectorAll('.section-end').forEach((s) => io.observe(s));
 
