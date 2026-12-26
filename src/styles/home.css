@@ -1,7 +1,6 @@
-/* Home page: a night sky in the dark theme, ink on paper in the light one (field.js has both palettes). */
+/* Home page: a night sky until the reader chooses the light theme, then ink on paper (field.js has both palettes). */
 :root[data-home] { background: var(--bg); }
-:root[data-home][data-theme="dark"] { --bg: #08090e; }
-@media (prefers-color-scheme: dark) { :root[data-home]:not([data-theme="light"]) { --bg: #08090e; } }
+:root[data-home]:not([data-theme="light"]) { --bg: #08090e; }
 :root[data-home] .page { padding: 0; }
 :root[data-home] .bar { position: fixed; inset-inline: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root[data-home] :is(.bar-progress, .crumb) { visibility: hidden; }
