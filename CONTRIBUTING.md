@@ -18,3 +18,7 @@ This repository is published from a private working copy, so a pull request can'
 ## Suggesting something new
 
 Open an issue before writing anything long. The order of chapters is deliberate, since each one uses only what came before it, so say where the topic would fit and what it builds on.
+
+## License of contributions
+
+Fixes you send are published under the same terms as the rest: [MIT](LICENSE) for code, [CC BY-NC-SA 4.0](LICENSE-CONTENT) for lesson text.

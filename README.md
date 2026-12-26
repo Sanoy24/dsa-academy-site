@@ -81,4 +81,6 @@ Found a mistake, an unclear explanation or a bug? [Open an issue](https://github
 
 ## License
 
-You can use the course and read the code for your own learning. Republishing or selling it needs permission. See [LICENSE](LICENSE).
+- **Code:** [MIT](LICENSE). This covers the app and the Python examples and solutions inside the lessons, so you can use them in your own projects.
+- **Lessons:** [CC BY-NC-SA 4.0](LICENSE-CONTENT). This covers the written material in `src/content/` (explanations, problems, questions, flashcards and diagrams), wherever it also appears in this repository or on the site. You can share and adapt it if you credit DSA Mastery Academy with a link, don't use it commercially, and keep the same license.
+- **Pyodide**, in `src/vendor/pyodide/`, is a separate project under the [Mozilla Public License 2.0](https://github.com/pyodide/pyodide/blob/main/LICENSE).
