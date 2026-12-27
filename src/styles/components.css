@@ -51,7 +51,7 @@ span.status-mark.is-unwritten::before { content: ""; width: 4px; height: 4px; bo
 /* ── Code panel */
 .code-panel { border-radius: var(--radius-2); overflow: hidden; background: var(--code-bg); min-width: 0; }
 .code-head { display: flex; align-items: center; gap: var(--space-3); padding: 6px 6px 6px var(--space-4); border-bottom: 1px solid color-mix(in srgb, var(--code-ink) 10%, transparent); font: 500 var(--ui-xs)/1 var(--font-ui); color: var(--code-ink); }
-.code-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.code-title { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
 .code-lang { color: var(--code-muted); font-size: var(--ui-2xs); letter-spacing: .08em; text-transform: uppercase; }
 .code-actions { display: flex; align-items: center; gap: var(--space-1); }
 .code-actions .pg-run { margin-left: var(--space-1); }

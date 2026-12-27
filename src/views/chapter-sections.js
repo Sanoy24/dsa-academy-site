@@ -42,12 +42,16 @@ export function visuals(list) {
     el('figcaption', {}, ...inline(v.caption))));
 }
 
+/** Lessons refer to listings by number ("listing 3"), so every place that shows one uses this title. */
+export const listingTitle = (c, i) => `Listing ${i + 1}: ${c.title}`;
+
 /** F: code listings. Hovering or focusing a walkthrough note lights up the lines it explains. */
 export function listings(list, chapterId) {
-  return list.map((c) => {
+  return list.map((c, i) => {
+    const title = listingTitle(c, i);
     const panel = (c.lang ?? 'python') === 'python'
-      ? runnable({ key: `${chapterId}/code/${c.id}`, code: c.code, title: c.title, tests: c.tests })
-      : codePanel(c.code, { lang: c.lang, title: c.title });
+      ? runnable({ key: `${chapterId}/code/${c.id}`, code: c.code, title, tests: c.tests })
+      : codePanel(c.code, { lang: c.lang, title });
     if (!c.walkthrough?.length) return el('figure', { class: 'listing' }, panel);
     const walk = el('ol', { class: 'walk' }, c.walkthrough.map((w) => {
       const [a, b] = w.lines;
