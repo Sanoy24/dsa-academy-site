@@ -11,9 +11,29 @@ The most useful thing you can send is a mistake you found: a wrong claim, a proo
 
 "I didn't understand this" is a valid report. If one reader is stuck, others are too.
 
-## Pull requests
+## Sending a fix
 
-This repository is published from a private working copy, so a pull request can't be merged directly: the next release would overwrite it. If you already have a fix, put it in the issue. It will be applied by hand and the commit will mention your issue.
+Send pull requests to `main`. Never change `gh-pages`: it is generated.
+
+| To change | Edit |
+| --- | --- |
+| A lesson | `src/content/chapters/<name>.js`, where the name is the last part of the page address |
+| The order of chapters | `src/data/curriculum.js` |
+| An interactive figure | `src/visualizers/` |
+| Colors, spacing or type | `src/styles/` |
+
+Releases are made from a separate working copy and replace the files here. An accepted pull request is therefore applied by hand and closed, not merged with the button. Keep it small, and open an issue first for anything larger than a fix.
+
+If you'd rather not write code, put the fix in an issue instead.
+
+### Try your change
+
+1. Run `python -m http.server 8000` in the repository and open <http://localhost:8000>.
+2. Run `node tools/check.mjs` (Node 24). It checks the curriculum and the structure of every lesson.
+3. If you changed Python in a lesson, run it. The output must match what the lesson says.
+4. If you changed a practice problem, also run `node tools/build-index.mjs` and `python -I tools/build-starters.py`.
+
+[AGENTS.md](AGENTS.md) has the full set of rules, for people and coding agents alike.
 
 ## Suggesting something new
 
@@ -22,3 +42,5 @@ Open an issue before writing anything long. The order of chapters is deliberate,
 ## License of contributions
 
 Fixes you send are published under the same terms as the rest: [MIT](LICENSE) for code, [CC BY-NC-SA 4.0](LICENSE-CONTENT) for lesson text.
+
+Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).

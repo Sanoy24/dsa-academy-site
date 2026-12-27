@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use this course, please cite it as below.
+title: DSA Mastery Academy
+abstract: A free, interactive data structures and algorithms course in Python, from first principles to coding interviews.
+type: software
+authors:
+  - name: DSA Mastery Academy
+url: https://sanoy24.github.io/dsa-academy-site/
+repository-code: https://github.com/Sanoy24/dsa-academy-site
+license: MIT
+keywords:
+  - data structures
+  - algorithms
+  - coding interviews
+  - python

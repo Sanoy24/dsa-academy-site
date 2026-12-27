@@ -6,7 +6,7 @@ import { el } from '../core/dom.js';
 // Code and math stay on one line, except long ones inside tables (see components.css).
 const long = (s) => (s.length > 12 ? '' : null);
 
-const TOKEN = /`([^`]+)`|\*\*(.+?)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)\s]+)\)|\$([^$]+)\$/g;
+export const TOKEN = /`([^`]+)`|\*\*(.+?)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)\s]+)\)|\$([^$]+)\$/g;
 
 /** @param {string} text @returns {(Node|string)[]} */
 export function inline(text) {
