@@ -8,10 +8,10 @@
 A free, interactive data structures and algorithms course in Python, from how memory works to full mock interviews.
 
 [![Check](https://github.com/Sanoy24/dsa-academy-site/actions/workflows/check.yml/badge.svg)](https://github.com/Sanoy24/dsa-academy-site/actions/workflows/check.yml)
-[![Chapters](https://img.shields.io/badge/chapters-100-f0b34a)](#whats-in-it)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-6fc59d)](LICENSE)
-[![Text: CC BY-NC-SA 4.0](https://img.shields.io/badge/text-CC%20BY--NC--SA%204.0-6fc59d)](LICENSE-CONTENT)
-[![Corrections welcome](https://img.shields.io/badge/corrections-welcome-8fc6ea)](CONTRIBUTING.md)
+[![Chapters](docs/badges/chapters.svg)](#whats-in-it)
+[![Code: MIT](docs/badges/code.svg)](LICENSE)
+[![Text: CC BY-NC-SA 4.0](docs/badges/text.svg)](LICENSE-CONTENT)
+[![Corrections welcome](docs/badges/corrections.svg)](CONTRIBUTING.md)
 
 **[Start the course](https://sanoy24.github.io/dsa-academy-site/intro-to-dsa/)** · [Roadmap](https://sanoy24.github.io/dsa-academy-site/roadmap/) · [Practice problems](https://sanoy24.github.io/dsa-academy-site/practice/) · [Report a mistake](https://github.com/Sanoy24/dsa-academy-site/issues/new/choose)
 
