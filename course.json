@@ -1,0 +1,1675 @@
+{
+ "name": "DSA Mastery Academy",
+ "url": "https://sanoy24.github.io/dsa-academy-site/",
+ "language": "en",
+ "license": {
+  "text": "CC-BY-NC-SA-4.0",
+  "code": "MIT"
+ },
+ "parts": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "description": "How code runs, how to measure it, and how to reason about it."
+  },
+  {
+   "id": "data-structures",
+   "title": "Data Structures",
+   "description": "The containers every algorithm is built on, and what each operation costs."
+  },
+  {
+   "id": "algorithms",
+   "title": "Core Algorithms & Patterns",
+   "description": "Searching, sorting and the patterns behind most interview problems."
+  },
+  {
+   "id": "graphs",
+   "title": "Graphs",
+   "description": "Traversal, ordering, connectivity and shortest paths."
+  },
+  {
+   "id": "dynamic-programming",
+   "title": "Dynamic Programming",
+   "description": "Turning exponential recursion into polynomial tables."
+  },
+  {
+   "id": "advanced",
+   "title": "Advanced Topics",
+   "description": "Number theory, range queries and string algorithms."
+  },
+  {
+   "id": "interview",
+   "title": "Interview Mastery",
+   "description": "The process that turns knowledge into an offer."
+  }
+ ],
+ "lessons": [
+  {
+   "number": 1,
+   "id": "intro-to-dsa",
+   "title": "What DSA Is and How to Learn It",
+   "description": "Why data structures and algorithms matter, and how this course works.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [],
+   "url": "https://sanoy24.github.io/dsa-academy-site/intro-to-dsa/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/intro-to-dsa/index.md"
+  },
+  {
+   "number": 2,
+   "id": "how-programs-run",
+   "title": "How Programs Run: The Machine Model",
+   "description": "Memory, the CPU and the cost of a basic step.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "intro-to-dsa"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/how-programs-run/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/how-programs-run/index.md"
+  },
+  {
+   "number": 3,
+   "id": "memory-and-references",
+   "title": "Memory, References and Mutability in Python",
+   "description": "Names, objects, aliasing and why mutation surprises people.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "how-programs-run"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/memory-and-references/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/memory-and-references/index.md"
+  },
+  {
+   "number": 4,
+   "id": "math-foundations",
+   "title": "Math You Need: Logs, Sums and Growth",
+   "description": "Exponents, logarithms, series and floors, from scratch.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [],
+   "url": "https://sanoy24.github.io/dsa-academy-site/math-foundations/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/math-foundations/index.md"
+  },
+  {
+   "number": 5,
+   "id": "correctness-and-invariants",
+   "title": "Proving Code Correct: Invariants and Induction",
+   "description": "Loop invariants and induction as everyday tools.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "math-foundations"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/correctness-and-invariants/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/correctness-and-invariants/index.md"
+  },
+  {
+   "number": 6,
+   "id": "time-complexity",
+   "title": "Time Complexity: Counting Work",
+   "description": "Counting steps and seeing how they grow with input size.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "how-programs-run",
+    "math-foundations"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/time-complexity/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/time-complexity/index.md"
+  },
+  {
+   "number": 7,
+   "id": "asymptotic-notation",
+   "title": "Big O, Ω and Θ, and Best/Average/Worst Case",
+   "description": "Bounds versus cases, kept apart precisely.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "time-complexity"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/asymptotic-notation/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/asymptotic-notation/index.md"
+  },
+  {
+   "number": 8,
+   "id": "space-complexity",
+   "title": "Space Complexity",
+   "description": "Auxiliary space, input space and the call stack.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "time-complexity",
+    "memory-and-references"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/space-complexity/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/space-complexity/index.md"
+  },
+  {
+   "number": 9,
+   "id": "python-toolkit",
+   "title": "Python's Built-ins and What They Cost",
+   "description": "list, dict, set, str, deque, heapq and bisect, priced.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "asymptotic-notation",
+    "memory-and-references"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/python-toolkit/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/python-toolkit/index.md"
+  },
+  {
+   "number": 10,
+   "id": "recursion",
+   "title": "Recursion",
+   "description": "Base cases, the call stack and trusting the recursive call.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "how-programs-run",
+    "correctness-and-invariants"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/recursion/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/recursion/index.md"
+  },
+  {
+   "number": 11,
+   "id": "analyzing-recursion",
+   "title": "Analyzing Recursion: Recurrences and the Master Theorem",
+   "description": "Recursion trees, substitution and the Master Theorem.",
+   "part": "foundations",
+   "label": "essential",
+   "prerequisites": [
+    "recursion",
+    "asymptotic-notation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/analyzing-recursion/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/analyzing-recursion/index.md"
+  },
+  {
+   "number": 12,
+   "id": "arrays",
+   "title": "Arrays",
+   "description": "Contiguous memory, O(1) indexing and the cost of shifting.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "python-toolkit"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/arrays/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/arrays/index.md"
+  },
+  {
+   "number": 13,
+   "id": "dynamic-arrays",
+   "title": "Dynamic Arrays",
+   "description": "How a list grows: capacity, doubling and copying.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dynamic-arrays/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dynamic-arrays/index.md"
+  },
+  {
+   "number": 14,
+   "id": "amortized-analysis",
+   "title": "Amortized Analysis",
+   "description": "Aggregate, accounting and potential methods on real examples.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "dynamic-arrays",
+    "asymptotic-notation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/amortized-analysis/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/amortized-analysis/index.md"
+  },
+  {
+   "number": 15,
+   "id": "strings",
+   "title": "Strings",
+   "description": "Immutability, building strings efficiently and character encodings.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/strings/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/strings/index.md"
+  },
+  {
+   "number": 16,
+   "id": "linked-lists",
+   "title": "Linked Lists: Singly and Doubly",
+   "description": "Nodes, pointers, sentinels and pointer surgery.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "memory-and-references",
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/linked-lists/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/linked-lists/index.md"
+  },
+  {
+   "number": 17,
+   "id": "stacks",
+   "title": "Stacks",
+   "description": "LIFO, the call stack and matching problems.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "dynamic-arrays",
+    "linked-lists"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/stacks/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/stacks/index.md"
+  },
+  {
+   "number": 18,
+   "id": "queues-and-deques",
+   "title": "Queues and Deques",
+   "description": "FIFO, circular buffers and double-ended queues.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "stacks"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/queues-and-deques/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/queues-and-deques/index.md"
+  },
+  {
+   "number": 19,
+   "id": "hash-tables",
+   "title": "Hash Maps and Hash Sets",
+   "description": "Average O(1) lookup: the most useful structure in interviews.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/hash-tables/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/hash-tables/index.md"
+  },
+  {
+   "number": 20,
+   "id": "hashing-internals",
+   "title": "Inside a Hash Table: Hashing and Collisions",
+   "description": "Hash functions, chaining, open addressing, load factor and resizing.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "hash-tables",
+    "amortized-analysis"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/hashing-internals/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/hashing-internals/index.md"
+  },
+  {
+   "number": 21,
+   "id": "trees",
+   "title": "Trees and Binary Trees",
+   "description": "Terminology, shapes, heights and representations.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "recursion",
+    "linked-lists"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/trees/index.md"
+  },
+  {
+   "number": 22,
+   "id": "tree-traversals",
+   "title": "Tree Traversals",
+   "description": "Preorder, inorder, postorder and level order: recursive and iterative.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "trees",
+    "stacks",
+    "queues-and-deques"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/tree-traversals/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/tree-traversals/index.md"
+  },
+  {
+   "number": 23,
+   "id": "binary-search-trees",
+   "title": "Binary Search Trees",
+   "description": "The ordering invariant and search, insert and delete.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "tree-traversals"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/binary-search-trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/binary-search-trees/index.md"
+  },
+  {
+   "number": 24,
+   "id": "avl-trees",
+   "title": "Balanced Trees and AVL Rotations",
+   "description": "Why height matters and how rotations restore balance.",
+   "part": "data-structures",
+   "label": "advanced",
+   "prerequisites": [
+    "binary-search-trees",
+    "analyzing-recursion"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/avl-trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/avl-trees/index.md"
+  },
+  {
+   "number": 25,
+   "id": "red-black-trees",
+   "title": "Red-Black Trees",
+   "description": "The balancing scheme behind most library ordered maps.",
+   "part": "data-structures",
+   "label": "advanced",
+   "prerequisites": [
+    "avl-trees"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/red-black-trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/red-black-trees/index.md"
+  },
+  {
+   "number": 26,
+   "id": "heaps",
+   "title": "Heaps and Priority Queues",
+   "description": "The heap property, sift up/down and O(n) heapify.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "trees",
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/heaps/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/heaps/index.md"
+  },
+  {
+   "number": 27,
+   "id": "tries",
+   "title": "Tries",
+   "description": "Prefix trees for words, autocomplete and prefix queries.",
+   "part": "data-structures",
+   "label": "essential",
+   "prerequisites": [
+    "trees",
+    "hash-tables",
+    "strings"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/tries/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/tries/index.md"
+  },
+  {
+   "number": 28,
+   "id": "binary-search",
+   "title": "Linear and Binary Search",
+   "description": "Halving the search space, with invariants that prevent off-by-one bugs.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "arrays",
+    "correctness-and-invariants"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/binary-search/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/binary-search/index.md"
+  },
+  {
+   "number": 29,
+   "id": "sorting-fundamentals",
+   "title": "Sorting Fundamentals",
+   "description": "Stability, in-place sorting, the Ω(n log n) bound and Python sorting.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "arrays",
+    "asymptotic-notation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/sorting-fundamentals/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/sorting-fundamentals/index.md"
+  },
+  {
+   "number": 30,
+   "id": "elementary-sorts",
+   "title": "Bubble, Selection and Insertion Sort",
+   "description": "Three quadratic sorts and when insertion sort still wins.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "sorting-fundamentals",
+    "correctness-and-invariants"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/elementary-sorts/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/elementary-sorts/index.md"
+  },
+  {
+   "number": 31,
+   "id": "divide-and-conquer",
+   "title": "Divide and Conquer",
+   "description": "Split, solve, combine, and how to analyze it.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "recursion",
+    "analyzing-recursion"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/divide-and-conquer/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/divide-and-conquer/index.md"
+  },
+  {
+   "number": 32,
+   "id": "merge-sort",
+   "title": "Merge Sort",
+   "description": "Guaranteed O(n log n), stable, and the merge step.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "divide-and-conquer",
+    "elementary-sorts"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/merge-sort/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/merge-sort/index.md"
+  },
+  {
+   "number": 33,
+   "id": "quick-sort",
+   "title": "Quick Sort and Quickselect",
+   "description": "Partitioning, pivot choice and expected linear-time selection.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "merge-sort"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/quick-sort/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/quick-sort/index.md"
+  },
+  {
+   "number": 34,
+   "id": "heap-sort",
+   "title": "Heap Sort",
+   "description": "In-place O(n log n) using a heap.",
+   "part": "algorithms",
+   "label": "advanced",
+   "prerequisites": [
+    "heaps",
+    "sorting-fundamentals"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/heap-sort/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/heap-sort/index.md"
+  },
+  {
+   "number": 35,
+   "id": "linear-time-sorts",
+   "title": "Counting, Radix and Bucket Sort",
+   "description": "Beating n log n by not comparing.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "sorting-fundamentals",
+    "hash-tables"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/linear-time-sorts/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/linear-time-sorts/index.md"
+  },
+  {
+   "number": 36,
+   "id": "hash-map-patterns",
+   "title": "Hash Map Patterns: Counting, Lookup, Grouping",
+   "description": "Frequency maps, complement lookups and grouping by key.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "hash-tables"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/hash-map-patterns/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/hash-map-patterns/index.md"
+  },
+  {
+   "number": 37,
+   "id": "two-pointers",
+   "title": "Two Pointers",
+   "description": "Opposite-end and same-direction pointers on arrays and strings.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "arrays",
+    "sorting-fundamentals"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/two-pointers/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/two-pointers/index.md"
+  },
+  {
+   "number": 38,
+   "id": "sliding-window",
+   "title": "Sliding Window",
+   "description": "Fixed and variable windows over contiguous ranges.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "two-pointers",
+    "hash-map-patterns"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/sliding-window/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/sliding-window/index.md"
+  },
+  {
+   "number": 39,
+   "id": "fast-slow-pointers",
+   "title": "Fast and Slow Pointers",
+   "description": "Cycle detection, middles and Floyd's algorithm.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "linked-lists",
+    "two-pointers"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/fast-slow-pointers/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/fast-slow-pointers/index.md"
+  },
+  {
+   "number": 40,
+   "id": "prefix-sums",
+   "title": "Prefix Sums and Difference Arrays",
+   "description": "O(1) range sums and O(1) range updates.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "arrays",
+    "hash-map-patterns"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/prefix-sums/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/prefix-sums/index.md"
+  },
+  {
+   "number": 41,
+   "id": "matrices",
+   "title": "Grids and Matrices",
+   "description": "Indexing, neighbors, rotation, spiral order and in-place tricks.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "arrays"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/matrices/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/matrices/index.md"
+  },
+  {
+   "number": 42,
+   "id": "binary-search-on-answer",
+   "title": "Binary Search on the Answer",
+   "description": "Searching a monotone yes/no space instead of an array.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "binary-search"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/binary-search-on-answer/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/binary-search-on-answer/index.md"
+  },
+  {
+   "number": 43,
+   "id": "monotonic-stack",
+   "title": "Monotonic Stack",
+   "description": "Next greater element and its many disguises.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "stacks"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/monotonic-stack/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/monotonic-stack/index.md"
+  },
+  {
+   "number": 44,
+   "id": "monotonic-queue",
+   "title": "Monotonic Queue",
+   "description": "Sliding-window maximum in O(n).",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "queues-and-deques",
+    "sliding-window",
+    "monotonic-stack"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/monotonic-queue/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/monotonic-queue/index.md"
+  },
+  {
+   "number": 45,
+   "id": "heap-patterns",
+   "title": "Heap Patterns: Top-K, K-Way Merge, Two Heaps",
+   "description": "The three heap patterns that cover most heap problems.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "heaps"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/heap-patterns/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/heap-patterns/index.md"
+  },
+  {
+   "number": 46,
+   "id": "intervals",
+   "title": "Intervals",
+   "description": "Sorting by start, merging, overlap and sweep lines.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "sorting-fundamentals",
+    "heaps"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/intervals/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/intervals/index.md"
+  },
+  {
+   "number": 47,
+   "id": "greedy",
+   "title": "Greedy Algorithms and Their Proofs",
+   "description": "When a local choice is safe, proved by exchange arguments.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "sorting-fundamentals",
+    "correctness-and-invariants"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/greedy/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/greedy/index.md"
+  },
+  {
+   "number": 48,
+   "id": "backtracking",
+   "title": "Backtracking",
+   "description": "Subsets, permutations and combinations, with pruning.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "recursion"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/backtracking/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/backtracking/index.md"
+  },
+  {
+   "number": 49,
+   "id": "bit-manipulation",
+   "title": "Bit Manipulation",
+   "description": "Binary representation, masks, XOR tricks and subset enumeration.",
+   "part": "algorithms",
+   "label": "essential",
+   "prerequisites": [
+    "math-foundations"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bit-manipulation/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bit-manipulation/index.md"
+  },
+  {
+   "number": 50,
+   "id": "graph-basics",
+   "title": "Graphs: Vocabulary and Representations",
+   "description": "Directed or undirected, weighted or not: adjacency lists versus matrices.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "hash-tables",
+    "linked-lists"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/graph-basics/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/graph-basics/index.md"
+  },
+  {
+   "number": 51,
+   "id": "bfs",
+   "title": "Breadth-First Search",
+   "description": "Level by level: shortest paths in unweighted graphs and grids.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "graph-basics",
+    "queues-and-deques"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bfs/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bfs/index.md"
+  },
+  {
+   "number": 52,
+   "id": "dfs",
+   "title": "Depth-First Search",
+   "description": "Going deep: components, flood fill and edge classification.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "graph-basics",
+    "recursion",
+    "stacks"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dfs/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dfs/index.md"
+  },
+  {
+   "number": 53,
+   "id": "cycle-detection",
+   "title": "Cycle Detection",
+   "description": "Cycles in undirected and directed graphs, and why they differ.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "dfs",
+    "bfs"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/cycle-detection/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/cycle-detection/index.md"
+  },
+  {
+   "number": 54,
+   "id": "topological-sort",
+   "title": "Topological Sort",
+   "description": "Ordering dependencies: Kahn's algorithm and DFS finishing order.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "cycle-detection"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/topological-sort/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/topological-sort/index.md"
+  },
+  {
+   "number": 55,
+   "id": "union-find",
+   "title": "Union-Find (Disjoint Set Union)",
+   "description": "Near-constant-time connectivity with path compression and union by rank.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "graph-basics",
+    "amortized-analysis"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/union-find/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/union-find/index.md"
+  },
+  {
+   "number": 56,
+   "id": "bipartite",
+   "title": "Bipartite Graphs",
+   "description": "Two-coloring and odd-cycle detection.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "bfs",
+    "dfs"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bipartite/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bipartite/index.md"
+  },
+  {
+   "number": 57,
+   "id": "shortest-paths-intro",
+   "title": "Shortest Paths: The Problem, BFS and 0-1 BFS",
+   "description": "What \"shortest\" means and which algorithm fits which graph.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "bfs"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/shortest-paths-intro/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/shortest-paths-intro/index.md"
+  },
+  {
+   "number": 58,
+   "id": "dijkstra",
+   "title": "Dijkstra's Algorithm",
+   "description": "Non-negative weights, a heap, and the greedy proof.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "shortest-paths-intro",
+    "heaps",
+    "greedy"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dijkstra/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dijkstra/index.md"
+  },
+  {
+   "number": 59,
+   "id": "bellman-ford",
+   "title": "Bellman-Ford",
+   "description": "Negative edges, negative cycles and k-edge-limited paths.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "dijkstra"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bellman-ford/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bellman-ford/index.md"
+  },
+  {
+   "number": 60,
+   "id": "mst",
+   "title": "Minimum Spanning Trees: Kruskal and Prim",
+   "description": "The cut property and the two classic greedy MST algorithms.",
+   "part": "graphs",
+   "label": "essential",
+   "prerequisites": [
+    "union-find",
+    "heaps",
+    "greedy"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/mst/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/mst/index.md"
+  },
+  {
+   "number": 61,
+   "id": "scc",
+   "title": "Strongly Connected Components",
+   "description": "Kosaraju's and Tarjan's algorithms.",
+   "part": "graphs",
+   "label": "advanced",
+   "prerequisites": [
+    "dfs",
+    "topological-sort"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/scc/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/scc/index.md"
+  },
+  {
+   "number": 62,
+   "id": "bridges-articulation",
+   "title": "Bridges and Articulation Points",
+   "description": "Low-link values and critical connections.",
+   "part": "graphs",
+   "label": "advanced",
+   "prerequisites": [
+    "dfs"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bridges-articulation/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bridges-articulation/index.md"
+  },
+  {
+   "number": 63,
+   "id": "advanced-graphs",
+   "title": "Advanced Graph Problems",
+   "description": "State-space search, A*, Eulerian paths and multi-criteria paths.",
+   "part": "graphs",
+   "label": "advanced",
+   "prerequisites": [
+    "dijkstra",
+    "topological-sort",
+    "union-find"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/advanced-graphs/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/advanced-graphs/index.md"
+  },
+  {
+   "number": 64,
+   "id": "dp-foundations",
+   "title": "What Dynamic Programming Is",
+   "description": "Overlapping subproblems and optimal substructure.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "recursion",
+    "analyzing-recursion"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-foundations/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-foundations/index.md"
+  },
+  {
+   "number": 65,
+   "id": "memoization-and-tabulation",
+   "title": "Memoization and Tabulation",
+   "description": "One recurrence, two evaluation orders: top-down and bottom-up.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-foundations",
+    "hash-tables"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/memoization-and-tabulation/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/memoization-and-tabulation/index.md"
+  },
+  {
+   "number": 66,
+   "id": "dp-states",
+   "title": "Designing States and Transitions",
+   "description": "A repeatable method: state, transition, base case, order, answer.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "memoization-and-tabulation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-states/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-states/index.md"
+  },
+  {
+   "number": 67,
+   "id": "dp-1d",
+   "title": "1D DP",
+   "description": "Climbing stairs, house robber, decode ways and coin change.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-states"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-1d/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-1d/index.md"
+  },
+  {
+   "number": 68,
+   "id": "dp-state-machine",
+   "title": "State-Machine DP",
+   "description": "Stock trading and other problems with modes.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-1d"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-state-machine/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-state-machine/index.md"
+  },
+  {
+   "number": 69,
+   "id": "dp-2d",
+   "title": "2D and Grid DP",
+   "description": "Unique paths, minimum path sum and two-index states.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-1d",
+    "matrices"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-2d/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-2d/index.md"
+  },
+  {
+   "number": 70,
+   "id": "knapsack",
+   "title": "Knapsack Problems",
+   "description": "0/1, unbounded and subset-sum variants.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-2d"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/knapsack/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/knapsack/index.md"
+  },
+  {
+   "number": 71,
+   "id": "lis",
+   "title": "Longest Increasing Subsequence",
+   "description": "The O(n²) DP and the O(n log n) patience method.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-1d",
+    "binary-search"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/lis/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/lis/index.md"
+  },
+  {
+   "number": 72,
+   "id": "string-dp",
+   "title": "String DP: LCS, Edit Distance, Palindromes",
+   "description": "Two-string and one-string table DP.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-2d",
+    "strings"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/string-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/string-dp/index.md"
+  },
+  {
+   "number": 73,
+   "id": "dp-space-optimization",
+   "title": "DP Space Optimization",
+   "description": "Rolling arrays and iteration order.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-2d",
+    "knapsack"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/dp-space-optimization/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/dp-space-optimization/index.md"
+  },
+  {
+   "number": 74,
+   "id": "interval-dp",
+   "title": "Interval DP",
+   "description": "Solving over ranges: burst balloons, matrix-chain multiplication.",
+   "part": "dynamic-programming",
+   "label": "advanced",
+   "prerequisites": [
+    "dp-2d"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/interval-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/interval-dp/index.md"
+  },
+  {
+   "number": 75,
+   "id": "tree-dp",
+   "title": "Tree DP",
+   "description": "Combining child answers: diameter, house robber III, path sums.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "dp-states",
+    "tree-traversals"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/tree-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/tree-dp/index.md"
+  },
+  {
+   "number": 76,
+   "id": "floyd-warshall",
+   "title": "Floyd-Warshall: All-Pairs Shortest Paths",
+   "description": "A three-loop DP over intermediate vertices.",
+   "part": "dynamic-programming",
+   "label": "advanced",
+   "prerequisites": [
+    "dp-2d",
+    "shortest-paths-intro"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/floyd-warshall/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/floyd-warshall/index.md"
+  },
+  {
+   "number": 77,
+   "id": "bitmask-dp",
+   "title": "Bitmask DP",
+   "description": "States over subsets: TSP and assignment problems.",
+   "part": "dynamic-programming",
+   "label": "advanced",
+   "prerequisites": [
+    "dp-states",
+    "bit-manipulation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/bitmask-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/bitmask-dp/index.md"
+  },
+  {
+   "number": 78,
+   "id": "digit-dp",
+   "title": "Digit DP",
+   "description": "Counting numbers in a range that satisfy a digit property.",
+   "part": "dynamic-programming",
+   "label": "advanced",
+   "prerequisites": [
+    "dp-states"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/digit-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/digit-dp/index.md"
+  },
+  {
+   "number": 79,
+   "id": "advanced-dp",
+   "title": "Advanced DP: DAGs, Probability and Optimizations",
+   "description": "DP on DAGs, expected values and monotonic-queue optimization.",
+   "part": "dynamic-programming",
+   "label": "advanced",
+   "prerequisites": [
+    "dp-states",
+    "topological-sort",
+    "monotonic-queue"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/advanced-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/advanced-dp/index.md"
+  },
+  {
+   "number": 80,
+   "id": "recognizing-dp",
+   "title": "Recognizing DP Problems",
+   "description": "Signals, a decision procedure and the main DP families side by side.",
+   "part": "dynamic-programming",
+   "label": "essential",
+   "prerequisites": [
+    "knapsack",
+    "lis",
+    "string-dp",
+    "tree-dp",
+    "dp-state-machine"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/recognizing-dp/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/recognizing-dp/index.md"
+  },
+  {
+   "number": 81,
+   "id": "gcd-and-primes",
+   "title": "GCD, LCM, Primes and Sieves",
+   "description": "Euclid's algorithm and the Sieve of Eratosthenes.",
+   "part": "advanced",
+   "label": "essential",
+   "prerequisites": [
+    "math-foundations",
+    "asymptotic-notation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/gcd-and-primes/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/gcd-and-primes/index.md"
+  },
+  {
+   "number": 82,
+   "id": "modular-arithmetic",
+   "title": "Modular Arithmetic and Fast Exponentiation",
+   "description": "Mod rules, binary exponentiation and modular inverses.",
+   "part": "advanced",
+   "label": "essential",
+   "prerequisites": [
+    "gcd-and-primes"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/modular-arithmetic/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/modular-arithmetic/index.md"
+  },
+  {
+   "number": 83,
+   "id": "combinatorics",
+   "title": "Combinatorics for Counting Problems",
+   "description": "Permutations, combinations and inclusion-exclusion, computed mod p.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "modular-arithmetic",
+    "backtracking"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/combinatorics/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/combinatorics/index.md"
+  },
+  {
+   "number": 84,
+   "id": "segment-trees",
+   "title": "Segment Trees",
+   "description": "Range queries with point and range updates in O(log n).",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "trees",
+    "divide-and-conquer",
+    "prefix-sums"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/segment-trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/segment-trees/index.md"
+  },
+  {
+   "number": 85,
+   "id": "fenwick-trees",
+   "title": "Fenwick Trees",
+   "description": "Prefix sums under updates, using the lowest set bit.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "prefix-sums",
+    "bit-manipulation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/fenwick-trees/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/fenwick-trees/index.md"
+  },
+  {
+   "number": 86,
+   "id": "sparse-tables",
+   "title": "Sparse Tables",
+   "description": "O(1) range-minimum queries on static arrays.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "prefix-sums",
+    "dp-foundations"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/sparse-tables/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/sparse-tables/index.md"
+  },
+  {
+   "number": 87,
+   "id": "string-hashing",
+   "title": "Rolling Hash and Rabin-Karp",
+   "description": "Polynomial hashing for substring comparison.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "hash-tables",
+    "modular-arithmetic",
+    "strings"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/string-hashing/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/string-hashing/index.md"
+  },
+  {
+   "number": 88,
+   "id": "kmp-and-z",
+   "title": "KMP and the Z-Algorithm",
+   "description": "Linear-time pattern matching with prefix functions.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "strings",
+    "two-pointers"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/kmp-and-z/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/kmp-and-z/index.md"
+  },
+  {
+   "number": 89,
+   "id": "advanced-strings",
+   "title": "Suffix Arrays and Manacher's Algorithm",
+   "description": "Substring structure and longest palindromes in linear time.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "kmp-and-z",
+    "string-hashing"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/advanced-strings/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/advanced-strings/index.md"
+  },
+  {
+   "number": 90,
+   "id": "geometry",
+   "title": "Computational Geometry Basics",
+   "description": "Cross products, orientation, segment intersection and convex hull.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "math-foundations",
+    "sorting-fundamentals"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/geometry/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/geometry/index.md"
+  },
+  {
+   "number": 91,
+   "id": "meet-in-the-middle",
+   "title": "Meet in the Middle",
+   "description": "Splitting exponential searches into two halves.",
+   "part": "advanced",
+   "label": "advanced",
+   "prerequisites": [
+    "backtracking",
+    "binary-search",
+    "bit-manipulation"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/meet-in-the-middle/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/meet-in-the-middle/index.md"
+  },
+  {
+   "number": 92,
+   "id": "how-interviews-work",
+   "title": "How Coding Interviews Work",
+   "description": "Formats, what is scored, and how companies differ.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [],
+   "url": "https://sanoy24.github.io/dsa-academy-site/how-interviews-work/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/how-interviews-work/index.md"
+  },
+  {
+   "number": 93,
+   "id": "understanding-the-problem",
+   "title": "Reading and Clarifying the Problem",
+   "description": "Restating, clarifying questions and pinning down constraints.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "how-interviews-work"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/understanding-the-problem/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/understanding-the-problem/index.md"
+  },
+  {
+   "number": 94,
+   "id": "brute-force-to-optimal",
+   "title": "From Brute Force to Optimal",
+   "description": "Start correct, then find the bottleneck and remove it.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "understanding-the-problem",
+    "time-complexity"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/brute-force-to-optimal/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/brute-force-to-optimal/index.md"
+  },
+  {
+   "number": 95,
+   "id": "choosing-patterns",
+   "title": "Choosing the Pattern and the Data Structure",
+   "description": "Mapping problem signals to techniques.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "brute-force-to-optimal",
+    "hash-map-patterns",
+    "two-pointers",
+    "sliding-window",
+    "heap-patterns",
+    "bfs",
+    "dp-foundations"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/choosing-patterns/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/choosing-patterns/index.md"
+  },
+  {
+   "number": 96,
+   "id": "data-structure-design",
+   "title": "Designing Data Structures: LRU, Min Stack and More",
+   "description": "Composing structures to meet stated complexity targets.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "hash-tables",
+    "linked-lists",
+    "stacks",
+    "heaps"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/data-structure-design/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/data-structure-design/index.md"
+  },
+  {
+   "number": 97,
+   "id": "interview-code",
+   "title": "Writing and Testing Code Under Pressure",
+   "description": "Clean structure, dry runs, test cases and live debugging.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "understanding-the-problem"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/interview-code/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/interview-code/index.md"
+  },
+  {
+   "number": 98,
+   "id": "edge-cases-and-traps",
+   "title": "Edge Cases and Common Traps",
+   "description": "Empty input, overflow-style limits, duplicates and off-by-one errors.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "interview-code"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/edge-cases-and-traps/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/edge-cases-and-traps/index.md"
+  },
+  {
+   "number": 99,
+   "id": "communicating",
+   "title": "Explaining Your Reasoning and Complexity",
+   "description": "Thinking aloud, stating trade-offs and the behavioral round.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "brute-force-to-optimal"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/communicating/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/communicating/index.md"
+  },
+  {
+   "number": 100,
+   "id": "mock-interviews",
+   "title": "Mock Interviews",
+   "description": "Full simulated rounds with a scoring rubric.",
+   "part": "interview",
+   "label": "essential",
+   "prerequisites": [
+    "choosing-patterns",
+    "interview-code",
+    "communicating"
+   ],
+   "url": "https://sanoy24.github.io/dsa-academy-site/mock-interviews/",
+   "markdown": "https://sanoy24.github.io/dsa-academy-site/mock-interviews/index.md"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "hash-counting",
+   "title": "Hash map counting / lookup",
+   "lesson": "hash-map-patterns",
+   "signal": "Seen-before checks, pair sums, frequencies, anagrams or grouping."
+  },
+  {
+   "id": "two-pointers",
+   "title": "Two pointers",
+   "lesson": "two-pointers",
+   "signal": "Sorted input, pairs or triplets, or in-place partitioning."
+  },
+  {
+   "id": "sliding-window",
+   "title": "Sliding window",
+   "lesson": "sliding-window",
+   "signal": "Longest or shortest contiguous subarray or substring under a constraint."
+  },
+  {
+   "id": "fast-slow",
+   "title": "Fast & slow pointers",
+   "lesson": "fast-slow-pointers",
+   "signal": "Cycle in a list or sequence, a middle element, or a duplicate in 1..n."
+  },
+  {
+   "id": "prefix-sum",
+   "title": "Prefix sums",
+   "lesson": "prefix-sums",
+   "signal": "Many range-sum queries, or subarrays summing to k."
+  },
+  {
+   "id": "difference-array",
+   "title": "Difference array",
+   "lesson": "prefix-sums",
+   "signal": "Many range increments followed by one final read."
+  },
+  {
+   "id": "matrix-traversal",
+   "title": "Matrix traversal",
+   "lesson": "matrices",
+   "signal": "A 2D grid with neighbors, rotation or spiral order."
+  },
+  {
+   "id": "binary-search",
+   "title": "Binary search",
+   "lesson": "binary-search",
+   "signal": "Sorted or rotated data, or the first or last position satisfying something."
+  },
+  {
+   "id": "binary-search-answer",
+   "title": "Binary search on answer",
+   "lesson": "binary-search-on-answer",
+   "signal": "\"Minimum possible maximum\", or a monotone feasibility check."
+  },
+  {
+   "id": "monotonic-stack",
+   "title": "Monotonic stack",
+   "lesson": "monotonic-stack",
+   "signal": "Next or previous greater/smaller element, or spans and histograms."
+  },
+  {
+   "id": "monotonic-queue",
+   "title": "Monotonic queue",
+   "lesson": "monotonic-queue",
+   "signal": "Max or min of every window."
+  },
+  {
+   "id": "top-k",
+   "title": "Top-K with a heap",
+   "lesson": "heap-patterns",
+   "signal": "k largest, smallest, most frequent or closest."
+  },
+  {
+   "id": "k-way-merge",
+   "title": "K-way merge",
+   "lesson": "heap-patterns",
+   "signal": "Merging k sorted lists or streams."
+  },
+  {
+   "id": "two-heaps",
+   "title": "Two heaps",
+   "lesson": "heap-patterns",
+   "signal": "A running median or balancing two halves."
+  },
+  {
+   "id": "intervals",
+   "title": "Intervals / sweep line",
+   "lesson": "intervals",
+   "signal": "Overlapping ranges, meetings, or merging and inserting intervals."
+  },
+  {
+   "id": "greedy",
+   "title": "Greedy",
+   "lesson": "greedy",
+   "signal": "A locally best choice that can be proved safe (scheduling, jumps)."
+  },
+  {
+   "id": "backtracking",
+   "title": "Backtracking",
+   "lesson": "backtracking",
+   "signal": "Generate all subsets, permutations or placements with constraints."
+  },
+  {
+   "id": "divide-and-conquer",
+   "title": "Divide and conquer",
+   "lesson": "divide-and-conquer",
+   "signal": "Split in halves and combine answers."
+  },
+  {
+   "id": "sorting",
+   "title": "Sort first",
+   "lesson": "sorting-fundamentals",
+   "signal": "Order makes the problem easy; O(n log n) is affordable."
+  },
+  {
+   "id": "bit-manipulation",
+   "title": "Bit manipulation",
+   "lesson": "bit-manipulation",
+   "signal": "A single number among pairs, subsets as masks, or powers of two."
+  },
+  {
+   "id": "linked-list",
+   "title": "Linked-list surgery",
+   "lesson": "linked-lists",
+   "signal": "Reverse, reorder or merge nodes in place."
+  },
+  {
+   "id": "stack",
+   "title": "Stack simulation",
+   "lesson": "stacks",
+   "signal": "Matching brackets, undo, or evaluating expressions."
+  },
+  {
+   "id": "tree-traversal",
+   "title": "Tree DFS/BFS",
+   "lesson": "tree-traversals",
+   "signal": "Any binary-tree question about paths, depths or levels."
+  },
+  {
+   "id": "bst",
+   "title": "BST property",
+   "lesson": "binary-search-trees",
+   "signal": "Ordered tree: validate, k-th smallest or lowest common ancestor."
+  },
+  {
+   "id": "trie",
+   "title": "Trie",
+   "lesson": "tries",
+   "signal": "Prefix lookups, word dictionaries or autocomplete."
+  },
+  {
+   "id": "bfs",
+   "title": "Graph BFS",
+   "lesson": "bfs",
+   "signal": "Fewest steps or moves in an unweighted graph or grid."
+  },
+  {
+   "id": "dfs",
+   "title": "Graph DFS",
+   "lesson": "dfs",
+   "signal": "Count islands or components, flood fill, or explore every path."
+  },
+  {
+   "id": "topological-sort",
+   "title": "Topological sort",
+   "lesson": "topological-sort",
+   "signal": "Prerequisites, build order or dependency scheduling."
+  },
+  {
+   "id": "union-find",
+   "title": "Union-Find",
+   "lesson": "union-find",
+   "signal": "Dynamic connectivity, or merging groups and accounts."
+  },
+  {
+   "id": "shortest-path",
+   "title": "Weighted shortest path",
+   "lesson": "dijkstra",
+   "signal": "Cheapest or fastest route with weights."
+  },
+  {
+   "id": "dp-1d",
+   "title": "1D DP",
+   "lesson": "dp-1d",
+   "signal": "Count ways or find the best value along a sequence with choices."
+  },
+  {
+   "id": "dp-2d",
+   "title": "2D / grid DP",
+   "lesson": "dp-2d",
+   "signal": "Paths in a grid, or two indices into one or two sequences."
+  },
+  {
+   "id": "dp-state-machine",
+   "title": "State-machine DP",
+   "lesson": "dp-state-machine",
+   "signal": "Modes such as holding, sold or cooldown."
+  },
+  {
+   "id": "knapsack",
+   "title": "Knapsack",
+   "lesson": "knapsack",
+   "signal": "Choose items under a capacity, or reach a target sum."
+  },
+  {
+   "id": "dp-subsequence",
+   "title": "Subsequence DP",
+   "lesson": "string-dp",
+   "signal": "LCS, edit distance or palindromic subsequence."
+  },
+  {
+   "id": "dp-interval",
+   "title": "Interval DP",
+   "lesson": "interval-dp",
+   "signal": "The best way to split or merge a range."
+  },
+  {
+   "id": "dp-tree",
+   "title": "Tree DP",
+   "lesson": "tree-dp",
+   "signal": "An optimal value on a tree that combines children's answers."
+  },
+  {
+   "id": "dp-bitmask",
+   "title": "Bitmask DP",
+   "lesson": "bitmask-dp",
+   "signal": "n ≤ 20 and the state is a set of chosen items."
+  },
+  {
+   "id": "design",
+   "title": "Data-structure design",
+   "lesson": "data-structure-design",
+   "signal": "\"Design a class supporting … in O(1).\""
+  },
+  {
+   "id": "math",
+   "title": "Math / number theory",
+   "lesson": "gcd-and-primes",
+   "signal": "Primes, gcd, modular answers or counting formulas."
+  },
+  {
+   "id": "string-matching",
+   "title": "String matching",
+   "lesson": "kmp-and-z",
+   "signal": "Find a pattern in text, or repeated substrings."
+  }
+ ]
+}
