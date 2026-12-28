@@ -46,15 +46,16 @@
 @media (max-width: 720px) {
   :where(.prose) :not(pre) > code:not([class]), .math { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 }
+[data-long="line"]:is(code, .math) { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .xref { font-weight: 500; }
 
 /* Margin notes: in the right margin on wide screens, inline asides below that. */
 .sidenote { display: block; font: 400 var(--text-xs)/1.6 var(--font-ui); color: var(--muted); margin: 0 0 .9em; padding: 2px 0 2px 14px; border-left: 2px solid var(--line); }
 .sidenote code { font-size: .92em; }
 @media (min-width: 1290px) {
-  .sidenote { float: right; clear: right; width: 232px; margin: .3em -280px var(--space-5) 0; padding: 0; border: 0; }
+  :where(:root:not([data-tight])) .sidenote { float: right; clear: right; width: 232px; margin: .3em -280px var(--space-5) 0; padding: 0; border: 0; }
   /* A wide figure uses the margin too, so it starts below any note that is still there. */
-  .prose > :is(.block-viz.wide, .table-wrap.roomy, .listing.has-walk) { clear: right; }
+  :where(:root:not([data-tight])) .prose > :is(.block-viz.wide, .table-wrap.roomy, .listing.has-walk) { clear: right; }
 }
 
 /* Callout */

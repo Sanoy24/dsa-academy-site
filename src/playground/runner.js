@@ -29,9 +29,9 @@ function stop() {
 }
 
 /**
- * @param {{ code: string, tests?: {input: string, expected: string}[], call?: string }} job
+ * @param {{ code: string, tests?: {input: string, expected: string}[], call?: string, echo?: boolean }} job  echo: return the value of a last line that is an expression, as Python's prompt does
  * @param {(phase: 'loading'|'retrying'|'running', fraction?: number, bytes?: number) => void} [onPhase]
- * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null, callError: boolean }>}
+ * @returns {Promise<{ error: string|null, out: string, tests: {ok: boolean, got: string}[], call: string|null, callError: boolean, value: string|null }>}
  *   rejects with an Error whose message can be shown to the reader.
  */
 export function runPython(job, onPhase) {

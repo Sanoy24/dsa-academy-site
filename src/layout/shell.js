@@ -109,7 +109,7 @@ export function createShell({ themeButton }) {
     open,
     setPage({ id, crumbText, contents: next = null }) {
       tocDrawer.close({ restore: false });
-      scratch.close({ restore: false });
+      scratch.pageChanged();
       contents = next;
       tocTitle.replaceChildren(...(next ? [el('span', { class: 'drawer-title' }, 'Contents'), next.count, tocClose] : []));
       tocHost.replaceChildren(...(next ? [next.list] : []));

@@ -62,8 +62,8 @@ export function runnable({ key, code, title, highlight, tests = [], call }) {
   return Object.assign(host, { code: { setRange: (a, b) => current.setRange(a, b) } });
 }
 
-/** The panel itself, open: the scratchpad uses it directly. */
-export function buildPlayground({ key, starter, title, highlight, tests = [], call: sample = '', onRun, resetLabel = 'Reset' }) {
+/** The panel itself, open: the scratchpad uses it directly. `echo` shows the last line's value and drops "Try a call". */
+export function buildPlayground({ key, starter, title, highlight, tests = [], call: sample = '', onRun, resetLabel = 'Reset', echo = false }) {
   const n = ++uid;
   const store = codeStore(key);
   const saved = storage.get(store);
@@ -115,7 +115,7 @@ export function buildPlayground({ key, starter, title, highlight, tests = [], ca
     const code = editor.value, expr = call.value.trim();
     say(pythonLoaded() ? 'Running…' : 'Loading Python…');
     try {
-      const res = await runPython({ code, tests, call: expr }, (phase, fraction, bytes) => {
+      const res = await runPython({ code, tests, call: expr, echo }, (phase, fraction, bytes) => {
         const at = fraction == null ? '' : ` ${Math.round(fraction * 100)}% of ${Math.round(bytes / 1e6)} MB`;
         bar.firstChild.style.width = phase === 'running' || fraction == null ? '0' : `${fraction * 100}%`;
         say(phase === 'running' ? 'Running…'
@@ -127,6 +127,7 @@ export function buildPlayground({ key, starter, title, highlight, tests = [], ca
       if (res.error) say('Your code raised an error.', 'bad');
       else if (tests.length) say(`${passed} of ${tests.length} tests pass.`, passed === tests.length ? 'good' : 'bad');
       else if (res.callError) say('The call raised an error.', 'bad');
+      else if (echo) say(res.out || res.value != null ? 'Finished.' : 'Finished. Nothing to show: end with a value, such as a variable or a call, or print one.');
       else if (res.call == null && !res.out) say(`Finished. Nothing was printed: ${/^def /m.test(code) ? 'type a call to your function above, or ' : ''}add a print().`);
       else say('Finished.');
       if (failed && editor.value === code) editor.setError(errorLine(failed));
@@ -148,7 +149,7 @@ export function buildPlayground({ key, starter, title, highlight, tests = [], ca
     editor.node,
     el('div', { class: 'pg-console' },
       bar,
-      el('div', { class: 'pg-prompt' }, el('label', { for: call.id }, 'Try a call'), call),
+      echo ? null : el('div', { class: 'pg-prompt' }, el('label', { for: call.id }, 'Try a call'), call),
       status, output,
       el('p', { class: 'pg-hint', id: `pg-hint-${n}` }, 'Ctrl+Enter runs. Tab indents; press Esc, then Tab, to leave the editor.')));
   return {
@@ -171,6 +172,7 @@ function report(res, tests, call) {
   return [
     res.error ? block('Error', res.error, 'bad') : null,
     res.out ? block('Printed', res.out) : null,
+    res.value != null ? block('Value of the last line', res.value) : null,
     res.call != null ? block(el('code', {}, call), res.call, res.callError ? 'bad' : '') : null,
     res.tests.length ? el('ul', { class: 'pg-tests' }, res.tests.map((t, i) => el('li', { class: t.ok ? 'is-pass' : 'is-fail' },
       el('span', { class: 'pg-mark', 'aria-hidden': 'true' }, t.ok ? icon('check') : '×'),
