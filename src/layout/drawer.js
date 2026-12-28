@@ -41,10 +41,11 @@ export function createDrawer({ id, panel, trigger, side = 'left', docks = () => 
   scrim.addEventListener('click', () => close());
   node.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close();
-    if (e.key === 'Tab' && !docked && !e.defaultPrevented) {   // keep focus inside; an editor uses Tab to indent
+    if (e.key === 'Tab' && !e.defaultPrevented) {   // keep focus inside; an editor uses Tab to indent
       const f = [...panel.querySelectorAll('a[href], button, input, textarea, summary')].filter((x) => x.offsetParent !== null);
       if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      if (e.shiftKey && !docked && document.activeElement === f[0]) {   // docked: Shift+Tab leads back to the page
+         e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });

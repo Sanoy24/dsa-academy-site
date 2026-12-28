@@ -33,7 +33,7 @@ export function createScratchpad() {
   const closeBtn = el('button', { class: 'btn btn-quiet btn-icon', type: 'button', 'aria-label': 'Close scratchpad' }, icon('close'));
   const host = el('div', { class: 'scratch-host' });
   const panel = el('div', { class: 'drawer-panel scratch-panel', role: 'dialog', 'aria-label': 'Scratchpad' },
-    el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Scratchpad'), el('span', { class: 'drawer-sub' }, 'The last line’s value is shown without print. Your code is kept.'), closeBtn),
+    el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Scratchpad'), el('span', { class: 'drawer-sub' }, 'The result of the last line is shown, even without print. Your code is kept.'), closeBtn),
     host);
   const drawer = createDrawer({ id: 'scratchpad', panel, trigger: button, side: 'right', docks });
   const isOpen = () => drawer.node.classList.contains('open');
@@ -44,7 +44,7 @@ export function createScratchpad() {
     // Built on first use, and again if the saved code changed elsewhere (another tab, a restored backup).
     const saved = storage.get(codeStore(KEY));
     if (!pad || (typeof saved === 'string' && saved !== pad.value)) {
-      pad = buildPlayground({ key: KEY, starter: '', resetLabel: 'Clear', echo: true });
+      pad = buildPlayground({ key: KEY, starter: '', resetLabel: 'Clear', echo: true, hint: 'Ctrl+Enter runs. Tab indents. Esc twice closes the pad; Esc, then Tab, moves out of the editor.' });
       host.replaceChildren(pad.node);
     }
     drawer.open();
@@ -79,8 +79,14 @@ export function createScratchpad() {
     if (!first) close();
   });
 
+  // Beside the page nothing may be focused (after a click on the text): the keys still mean the pad.
   addEventListener('keydown', (e) => {
-    if (e.code !== 'Backquote' || !e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.repeat) return;
+    if (e.defaultPrevented || !isOpen() || document.activeElement !== document.body) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pad.runHere(); }
+  });
+  addEventListener('keydown', (e) => {
+    if ((e.code !== 'Backquote' && e.key !== '`') || !e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.repeat) return;
     if ([...document.querySelectorAll('.drawer.open')].some((d) => d !== drawer.node)) return;   // another panel is open
     e.preventDefault();
     if (!isOpen()) open();

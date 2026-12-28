@@ -63,7 +63,7 @@ export function runnable({ key, code, title, highlight, tests = [], call }) {
 }
 
 /** The panel itself, open: the scratchpad uses it directly. `echo` shows the last line's value and drops "Try a call". */
-export function buildPlayground({ key, starter, title, highlight, tests = [], call: sample = '', onRun, resetLabel = 'Reset', echo = false }) {
+export function buildPlayground({ key, starter, title, highlight, tests = [], call: sample = '', onRun, resetLabel = 'Reset', echo = false, hint = 'Ctrl+Enter runs. Tab indents; press Esc, then Tab, to leave the editor.' }) {
   const n = ++uid;
   const store = codeStore(key);
   const saved = storage.get(store);
@@ -141,6 +141,8 @@ export function buildPlayground({ key, starter, title, highlight, tests = [], ca
     runBtn.removeAttribute('aria-disabled');
   }
   runBtn.addEventListener('click', run);
+  // A click on Run while typing leaves the cursor in the editor.
+  runBtn.addEventListener('mousedown', (e) => { if (editor.node.contains(document.activeElement)) e.preventDefault(); });
   call.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
   if (!pythonLoaded()) say('The first run downloads Python (about 12 MB) and keeps it for next time.');
 
@@ -151,12 +153,17 @@ export function buildPlayground({ key, starter, title, highlight, tests = [], ca
       bar,
       echo ? null : el('div', { class: 'pg-prompt' }, el('label', { for: call.id }, 'Try a call'), call),
       status, output,
-      el('p', { class: 'pg-hint', id: `pg-hint-${n}` }, 'Ctrl+Enter runs. Tab indents; press Esc, then Tab, to leave the editor.')));
+      el('p', { class: 'pg-hint', id: `pg-hint-${n}` }, hint)));
+  // Anywhere in the panel, not only in the editor: after a click on Run or on the output too.
+  node.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.defaultPrevented) { e.preventDefault(); run(); }
+  });
   return {
     node,
     get value() { return editor.value; },
     setRange: editor.setRange,
     focus: editor.focus,
+    runHere: run,   // without moving the focus
     run: () => { runBtn.focus({ preventScroll: true }); return run(); },
   };
 }
@@ -172,7 +179,7 @@ function report(res, tests, call) {
   return [
     res.error ? block('Error', res.error, 'bad') : null,
     res.out ? block('Printed', res.out) : null,
-    res.value != null ? block('Value of the last line', res.value) : null,
+    res.value != null ? block('Result', res.value) : null,
     res.call != null ? block(el('code', {}, call), res.call, res.callError ? 'bad' : '') : null,
     res.tests.length ? el('ul', { class: 'pg-tests' }, res.tests.map((t, i) => el('li', { class: t.ok ? 'is-pass' : 'is-fail' },
       el('span', { class: 'pg-mark', 'aria-hidden': 'true' }, t.ok ? icon('check') : '×'),
