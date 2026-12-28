@@ -111,9 +111,8 @@ export function toast(message, { tone = 'neutral' } = {}) {
   setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3200);
 }
 
-/** Section heading used by views (dashboard, chapter parts): small label over a serif title. */
-export const sectionHead = (labelText, title, extra) => el('div', { class: 'section-head' },
-  labelText ? el('span', { class: 'label' }, labelText) : null,
+/** Section heading used by views. One line: a small label above it only said the same thing twice. */
+export const sectionHead = (title, extra) => el('div', { class: 'section-head' },
   el('h2', {}, title), extra ?? null);
 
 /**

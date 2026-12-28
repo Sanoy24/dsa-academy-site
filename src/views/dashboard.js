@@ -54,7 +54,6 @@ function build() {
   const hasAny = d.ids.length > 0 || d.st.last;
   return [
     el('header', { class: 'page-head' },
-      el('span', { class: 'label kicker' }, 'Dashboard'),
       el('h1', { class: 'page-title' }, 'Your progress'),
       el('p', { class: 'dek' }, hasAny
         ? `${plural(d.mastered.length, 'chapter')} mastered of ${lessons.length}, ${d.started.length} in progress.${d.streak.current ? ` A ${d.streak.current}-day streak.` : ''}`
@@ -107,7 +106,7 @@ function courseMapSection() {
   };
   const numbered = CHAPTERS.map((c, i) => ({ ...c, num: i + 1 }));
   return el('section', { class: 'dash-section' },
-    sectionHead('Course map', 'Every chapter, by part'),
+    sectionHead('Every chapter, by part'),
     el('div', { class: 'course-map' }, PARTS.map((p) => {
       const chs = numbered.filter((c) => c.part === p.id);
       const done = chs.filter((c) => progress.status(c.id) === 'mastered').length;
@@ -139,7 +138,7 @@ function topics(d) {
     el('h3', {}, title, el('span', { class: 'topic-count mono' }, String(ids.length))),
     ids.length ? el('ul', { class: 'topic-list' }, ids.map(render)) : el('p', { class: 'muted-p' }, emptyText));
   return el('section', { class: 'dash-section' },
-    sectionHead('Topics', 'Where you stand'),
+    sectionHead('Where you stand'),
     el('p', { class: 'section-note' }, `A chapter is mastered when every question in its mastery check is answered, at least ${Math.round(MASTERY_THRESHOLD * 100)}% correctly, and its mastery challenge is solved. Reading alone never counts.`),
     el('div', { class: 'topic-cols' },
       col('In progress', d.started, (id) => item(id, `${Math.round(progress.readFraction(id) * 100)}% read · ${score(id)}`), 'No chapter in progress.'),
@@ -152,7 +151,7 @@ function problemStats(d) {
   const by = (level, status) => d.problems.filter((p) => p.level === level && p.status === status).length;
   const total = (status) => d.problems.filter((p) => p.status === status).length;
   return el('section', { class: 'dash-section' },
-    sectionHead('Practice', 'Problems by level'),
+    sectionHead('Problems by level'),
     d.problems.length ? null : el('p', { class: 'section-note' }, 'Each chapter has problems at five levels. Set a problem\'s status as you work on it and it is counted here.'),
     el('div', { class: 'table-wrap' }, el('table', { class: 'stats-table' },
       el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Level'), el('th', { scope: 'col' }, 'Solved'), el('th', { scope: 'col' }, 'Attempted'), el('th', { scope: 'col' }, 'Review later'))),
@@ -169,7 +168,7 @@ function privacy() {
     toast(statsOn() ? 'Visits from this browser are counted.' : 'Visits from this browser are no longer counted.');
   } }, text());
   return el('section', { class: 'dash-section' },
-    sectionHead('Privacy', 'What this site counts'),
+    sectionHead('What this site counts'),
     el('p', { class: 'section-note' }, 'To learn which chapters help, the site counts page visits, the site or shared link you came from, and whether someone ran code, used a figure, reached a summary or clicked the support button. The counting service, GoatCounter, also notes the browser, system, country and screen width. It sets no cookies and does not store your IP address. Your code, answers and progress are never sent to it.'),
     el('div', { class: 'backup-row' }, button));
 }
@@ -224,7 +223,7 @@ function backup() {
   });
 
   return el('section', { class: 'dash-section backup copy-host' },
-    sectionHead('Backup', 'Keep your progress'),
+    sectionHead('Keep your progress'),
     el('p', { class: 'section-note sync-note', 'aria-live': 'polite' }, syncText()),
     el('p', { class: 'section-note' }, 'A backup holds your progress and the code you wrote in the editors. Importing merges it with what is here: the more recent answer and status win, and your code is never replaced without asking.'),
     el('div', { class: 'backup-row' }, dl, copy),

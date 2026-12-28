@@ -92,7 +92,7 @@ export function renderDrill() {
   function results() {
     const rows = patternStats(progress.state, PROBLEMS).filter((s) => s.drilled).sort((a, b) => a.right / a.drilled - b.right / b.drilled || b.drilled - a.drilled);
     return el('section', { class: 'dash-section' },
-      sectionHead('Your record', 'Recognition by pattern'),
+      sectionHead('Recognition by pattern'),
       rows.length ? el('div', { class: 'table-wrap' }, el('table', { class: 'stats-table' },
         el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Pattern'), el('th', { scope: 'col' }, 'Recognised'), el('th', { scope: 'col' }, 'Problems drilled'))),
         el('tbody', {}, rows.map((s) => el('tr', {}, el('th', { scope: 'row' }, el('a', { href: `#${patternById.get(s.id).chapter}` }, patternById.get(s.id).title)), el('td', { class: 'mono' }, `${Math.round((s.right / s.drilled) * 100)}%`), el('td', { class: 'mono' }, String(s.drilled)))))))

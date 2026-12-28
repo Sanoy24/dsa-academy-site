@@ -76,11 +76,11 @@ export function renderChallenges() {
 
   const node = masteryPage('mixed-challenges', { title: 'Mixed challenge sets', dek: 'Five problems from five different corners of the course, with no pattern tags. Nothing tells you which chapter you are in, just as in an interview.' },
     el('section', { class: 'dash-section' },
-      sectionHead('Across every part', 'Mixed sets'),
+      sectionHead('Mixed sets'),
       el('p', { class: 'section-note' }, 'Each set goes from easy to interview level. Allow about an hour, and finish one before opening the next.'),
       sets(mixedSets(), 'Set')),
     el('section', { class: 'dash-section' },
-      sectionHead('Advanced/Optional topics', 'Advanced sets'),
+      sectionHead('Advanced sets'),
       el('p', { class: 'section-note' }, 'Harder sets drawn only from the advanced chapters. Skip these until the mixed sets feel manageable.'),
       sets(advancedSets(), 'Advanced set')));
   const sync = () => counters.forEach((fn) => fn());

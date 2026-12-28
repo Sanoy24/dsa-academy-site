@@ -15,7 +15,7 @@ export function chapterNav(id) {
   const i = ORDER.indexOf(id);
   const prev = ORDER[i - 1], next = ORDER[i + 1];
   const card = (to, dir) => el('a', { class: `nav-card is-${dir}`, href: `#${to}`, rel: dir },
-    el('span', { class: 'label' }, dir === 'prev' ? 'Previous' : 'Next', ' · ', numOf(to)),
+    el('span', { class: 'label' }, dir === 'prev' ? 'Previous: ' : 'Next: ', numOf(to)),
     el('span', { class: 'nav-title' }, titleOf(to)),
     dir === 'next' ? el('span', { class: 'nav-blurb' }, chapterById.get(to).blurb) : null,
     el('span', { class: 'nav-arrow', 'aria-hidden': 'true' }, icon(dir === 'prev' ? 'back' : 'arrow')));
@@ -27,7 +27,7 @@ export function chapterNav(id) {
 function head(c, extra) {
   const part = partOf(c);
   return el('header', { class: 'page-head' },
-    el('span', { class: 'label kicker' }, `Part\u00a0${part.num} · ${part.title}${c.kind === 'assessment' ? '' : ` · Chapter\u00a0${c.num}`}`),
+    el('p', { class: 'page-part' }, `${c.kind === 'assessment' ? '' : `Chapter\u00a0${c.num} of `}Part\u00a0${part.num}, ${part.title}`),
     el('h1', { class: 'page-title' }, c.title),
     el('p', { class: 'dek' }, c.blurb),
     el('div', { class: 'byline' }, c.kind === 'assessment' ? el('span', { class: 'badge assessment' }, 'Assessment') : labelBadge(c.label)),

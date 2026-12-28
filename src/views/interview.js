@@ -157,7 +157,7 @@ function timedRounds(mode) {
         el('button', { class: 'btn btn-primary', type: 'button', onclick: () => start(p) }, 'Start')))),
       note,
       el('section', { class: 'dash-section' },
-        sectionHead('History', 'Past sessions'),
+        sectionHead('Past sessions'),
         past.length ? el('ul', { class: 'history' }, past.map((s) => el('li', {},
           el('div', { class: 'history-head' }, el('strong', {}, s.preset), el('span', { class: 'topic-detail' }, `${new Date(s.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })} · ${s.used} of ${s.minutes} min`), el('span', { class: 'mono history-score' }, `${s.items.filter((i) => i.outcome === 'solved').length}/${s.items.length} solved`)),
           el('ul', {}, s.items.map((i) => el('li', {}, el('a', { href: `#${i.chapter}` }, ...inline(i.title)), el('span', { class: 'topic-detail' }, `${OUTCOMES.find((o) => o.value === i.outcome)?.label ?? ''}${mode.checklist ? ` · ${i.steps}/${STEPS.length} steps` : ''}`)))))))
@@ -266,7 +266,6 @@ export function renderInterview() {
   return {
     node: el('article', { class: 'article app-page' },
       el('header', { class: 'page-head' },
-        el('span', { class: 'label kicker' }, 'Interview mode'),
         el('h1', { class: 'page-title' }, 'Solve it out loud, on the clock'),
         el('p', { class: 'dek' }, 'No hints, no pattern names and no solutions until time is called. Talk through every step as if someone is listening.')),
       body),

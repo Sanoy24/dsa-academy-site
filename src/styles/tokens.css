@@ -1,6 +1,8 @@
 /* Design tokens: the single source of color, type, spacing and motion.
-   Direction: an explorable textbook. White paper, a refined reading serif, one blue for
-   anything you can act on, a warm amber for "look here". Restraint over decoration.
+   Direction: a working textbook. White paper, the typeface science is published in, one blue
+   for anything you can act on, a warm amber for "look here". Rules and space group things;
+   a box means you can use what is inside it. The home page and the roadmap keep their own
+   type and corners: see [data-scene] at the end of this file.
    Components never use literal colors. */
 :root {
   --bg: #fdfdfc;
@@ -30,44 +32,54 @@
   --essential-soft: #e1f3e9;
   --advanced: #8d5a0c;
   --advanced-soft: #f7ecd6;
-  --code-bg: #16161b;
-  --code-ink: #e4e4ea;
-  --code-muted: #7a7a88;
-  --code-key: #9db8ff;
-  --code-str: #f4c879;
-  --code-num: #84dcb4;
-  --code-fn: #7fd4e6;
-  --code-builtin: #cdaeff;
-  --code-bad: #ff9c8f;
-  --code-line: rgba(242, 177, 52, .13);
+  --code-bg: #f7f7f5;          /* code sits on the page, like a printed listing */
+  --code-ink: #1f2328;
+  --code-muted: #5e646d;
+  --code-key: #1f4bb8;
+  --code-str: #8a4b08;
+  --code-num: #13694a;
+  --code-fn: #0b6477;
+  --code-builtin: #7a3e9d;
+  --code-bad: #b3321f;
+  --code-line: rgba(242, 177, 52, .22);
   --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 10px 30px rgba(20, 20, 30, .08);
   --scrim: rgba(20, 20, 28, .32);
 
-  --font-read: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* STIX Two is the face of scientific journals: real math signs and italics that read as variables.
+     Atkinson Hyperlegible keeps 0/O and 1/l/I apart, which O(1), l and a[0] need on every line. */
+  --font-read: "STIX Two Text", "Times New Roman", serif;
+  --font-ui: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-head: var(--font-ui);
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
   --text: 1.1875rem;        /* 19px reading size */
   --text-sm: 0.9375rem;
   --text-xs: 0.8125rem;
-  --h1: clamp(2.3rem, 5.2vw, 3.3rem);
-  --h2: 1.75rem;
-  --h3: 1.3rem;
+  --h1: clamp(2.1rem, 4.6vw, 2.9rem);
+  --h2: 1.625rem;
+  --h3: 1.1875rem;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
   --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px;
-  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px;
+  --radius-1: 3px; --radius-2: 5px; --radius-3: 6px;
   --column: 680px;
   --wide: 880px;
+  /* Page grid (≥ 1180px): rail 224 · gap 56 · reading column 680 · margin 280 = 1240, the bar's width.
+     Wide figures start at the column's left edge and use the margin. Below that they are centred. */
+  --shell: 1240px;
+  --rail: 224px;
+  --rail-gap: 56px;
+  --out-l: calc((min(var(--column), 100vw - 32px) - min(var(--wide), 100vw - 32px)) / 2);
+  --out-r: var(--out-l);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: 240ms;
   --dur-fast: 140ms;
 
   /* Type scale. Reading (serif): --text 19px body, --h1/--h2/--h3 headings, --lede for deks.
-     UI (sans): --ui-2xs 11px labels · --ui-xs 13px meta · --ui-sm 15px controls · --ui-md 17px · --ui-lg 22px.
+     UI (sans): --ui-2xs 12px labels · --ui-xs 13px meta · --ui-sm 15px controls · --ui-md 17px · --ui-lg 22px.
      Numerals: --num-lg for dashboard figures (tabular). Nothing in the app uses a size outside this list. */
-  --lede: 1.32rem;
-  --ui-2xs: 11px;
+  --lede: 1.25rem;
+  --ui-2xs: 0.75rem;
   --ui-xs: 0.8125rem;
   --ui-sm: 0.9375rem;
   --ui-md: 1.0625rem;
@@ -77,7 +89,6 @@
   --lh-ui: 1.45;
 
   --radius-pill: 999px;
-  --toc: 200px;
   --z-bar: 30; --z-drawer: 50; --z-toast: 60;
   --focus-ring: 0 0 0 3px var(--accent-soft);
   /* Status of a chapter: not started → in progress (accent) → mastered (good). */
@@ -85,13 +96,16 @@
   --status-progress: var(--accent);
   --status-done: var(--good);
 }
+@media (min-width: 1180px) {
+  :root { --out-l: 0px; --out-r: calc(var(--column) - min(var(--wide), 100vw - var(--rail) - var(--rail-gap) - 48px)); }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141417; --surface: #1c1c21; --surface-2: #25252b; --raised: #1f1f25; --ink: #ececf0; --ink-2: #c9c9d1; --muted: #9a9aa6;
     --line: #2d2d34; --accent: #8db0ff; --accent-ink: #141417; --accent-soft: #1e2944; --mark: #f5c35a; --mark-soft: #3a2f16; --mark-ink: #141417;
     --good: #6fd3a0; --good-soft: #15302a; --bad: #ff8d7a; --bad-soft: #3a1c17; --love: #ff9fc6; --love-soft: #351b28; --essential: #6fd3a0; --essential-soft: #15302a;
     --rb-black: #050506; --rb-black-line: #9a9aa3; --rb-black-ink: #f2f2f4;
-    --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
+    --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --code-ink: #e4e4ea; --code-muted: #8a8a98; --code-key: #9db8ff; --code-str: #f4c879; --code-num: #84dcb4; --code-fn: #7fd4e6; --code-builtin: #cdaeff; --code-bad: #ff9c8f; --code-line: rgba(242, 177, 52, .13); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
     color-scheme: dark;
   }
 }
@@ -100,6 +114,16 @@
   --line: #2d2d34; --accent: #8db0ff; --accent-ink: #141417; --accent-soft: #1e2944; --mark: #f5c35a; --mark-soft: #3a2f16; --mark-ink: #141417;
   --good: #6fd3a0; --good-soft: #15302a; --bad: #ff8d7a; --bad-soft: #3a1c17; --love: #ff9fc6; --love-soft: #351b28; --essential: #6fd3a0; --essential-soft: #15302a;
   --rb-black: #050506; --rb-black-line: #9a9aa3; --rb-black-ink: #f2f2f4;
-  --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
+  --advanced: #f0bd62; --advanced-soft: #33270e; --code-bg: #0f0f13; --code-ink: #e4e4ea; --code-muted: #8a8a98; --code-key: #9db8ff; --code-str: #f4c879; --code-num: #84dcb4; --code-fn: #7fd4e6; --code-builtin: #cdaeff; --code-bad: #ff9c8f; --code-line: rgba(242, 177, 52, .13); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4); --scrim: rgba(0,0,0,.55);
   color-scheme: dark;
+}
+
+/* The home page and the roadmap are finished scenes with their own type and corners (user, 2026-12-28:
+   "don't touch"). main.js sets data-scene on <html> while one of them is open. */
+:root[data-scene] {
+  --font-read: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-head: var(--font-read);
+  --h1: clamp(2.3rem, 5.2vw, 3.3rem); --h2: 1.75rem; --h3: 1.3rem; --lede: 1.32rem; --ui-2xs: 11px;
+  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px;
 }

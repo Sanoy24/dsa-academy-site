@@ -2,7 +2,7 @@
 // status. The list comes from a generated index; a chapter file loads only when one of its
 // problems is opened. Solutions stay hidden behind the problem's own disclosures.
 import { el, icon } from '../core/dom.js';
-import { disclosure, levelName, LEVELS, segmented, selectField, sectionHead } from '../ui/kit.js';
+import { disclosure, levelName, LEVELS, segmented, selectField } from '../ui/kit.js';
 import { problemHead, renderProblem } from '../practice/problem.js';
 import { loadChapter } from '../core/loader.js';
 import { progress } from '../core/progress.js';
@@ -134,15 +134,12 @@ export function renderPractice() {
   syncTools();
   const unsub = progress.subscribe(() => { rows.forEach((r) => r.sync()); summarize(); });
 
-  const node = el('article', { class: 'article app-page' },
+  const node = el('article', { class: 'article app-page practice-page' },
     el('header', { class: 'page-head' },
-      el('span', { class: 'label kicker' }, 'Practice'),
       el('h1', { class: 'page-title' }, 'Solve problems'),
       el('p', { class: 'dek' }, 'Every problem in the course. Hints come one at a time and solutions stay closed until you open them.'),
       el('p', { class: 'page-aside' }, el('a', { href: '#interview' }, 'Or practise against the clock', icon('arrow')))),
-    el('section', { class: 'dash-section', 'aria-label': 'Filters and problems' },
-      sectionHead(null, 'Problems'),
-      el('div', { class: 'filters' }, level, el('div', { class: 'filter-row' }, el('label', { class: 'field' }, el('span', { class: 'label' }, 'Search'), search), levelPick, el('div', { class: 'filter-tools' }, toggle, clear), extra)),
-      count, list, el('div', { class: 'more-row' }, more)));
+    el('div', { class: 'filters', role: 'group', 'aria-label': 'Filters' }, level, el('div', { class: 'filter-row' }, el('label', { class: 'field' }, el('span', { class: 'label' }, 'Search'), search), levelPick, el('div', { class: 'filter-tools' }, toggle, clear), extra)),
+    el('section', { class: 'practice-results', 'aria-label': 'Problems' }, count, list, el('div', { class: 'more-row' }, more)));
   return { node, destroy: unsub };
 }

@@ -61,7 +61,7 @@ export function renderExam() {
           el('button', { class: 'btn btn-primary', type: 'button', onclick: () => start(paper.id) }, r ? 'Retake' : 'Start'));
       })),
       el('section', { class: 'dash-section' },
-        sectionHead('Rules', 'How the exam works'),
+        sectionHead('How the exam works'),
         el('ul', { class: 'constraints' }, [
           'Take the papers in any order, on the same day or not. Each has its own clock, which keeps running if you leave the page.',
           'Nothing is marked until you hand in or time runs out. Then every answer is explained.',
@@ -75,7 +75,7 @@ export function renderExam() {
   function history() {
     const rows = Object.values(PAPERS).flatMap((p) => (paperResult(progress.state, p.id)?.history ?? []).map((h) => ({ ...h, title: p.title }))).sort((a, b) => b.at - a.at);
     return rows.length ? el('section', { class: 'dash-section' },
-      sectionHead('History', 'Your attempts'),
+      sectionHead('Your attempts'),
       el('ul', { class: 'history' }, rows.map((h) => el('li', {}, el('div', { class: 'history-head' },
         el('strong', {}, h.title), el('span', { class: 'topic-detail' }, `${day(h.at)} · form ${String(h.form).toUpperCase()} · ${h.passed ? 'passed' : 'not passed'}`), el('span', { class: 'mono history-score' }, `${h.right}/${h.of}`)))))) : null;
   }
