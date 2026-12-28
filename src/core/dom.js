@@ -51,6 +51,7 @@ const ICONS = {
   back: 'M19 12H5M11 6l-6 6 6 6',
   check: 'M5 12.5l4.5 4.5L19 7',
   chev: 'M9 6l6 6-6 6',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5',
   copy: 'M9 9h10v10H9zM5 15V5h10',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',

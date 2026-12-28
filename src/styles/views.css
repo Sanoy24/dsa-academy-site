@@ -45,6 +45,17 @@
 .bar-contents[hidden] { display: none; }
 .drawer.is-right .drawer-panel { left: auto; right: 0; width: min(340px, 90vw); border-right: 0; border-left: 1px solid var(--line); transform: translateX(100%); padding-left: 0; padding-right: env(safe-area-inset-right, 0px); }
 .drawer.is-right.open .drawer-panel { transform: none; }
+/* Scratchpad: an empty editor in the same kind of panel, on every page. */
+.drawer.is-right .scratch-panel { width: min(680px, 94vw); }
+.scratch-host { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-5) var(--space-5); }
+.scratch-host .ed { max-height: none; }
+.scratch-host .ed-stack { min-height: 40vh; }
+@media (max-width: 1179px) { .bar-scratch { width: 38px; padding: 0; } .bar-scratch span { display: none; } }
+@media (max-width: 720px) {
+  .drawer.is-right .scratch-panel { width: 100%; border-left: 0; }
+  .scratch-host { padding-inline: var(--space-4); }
+  .bar-scratch, .scratch-panel .drawer-head .btn { min-width: 44px; min-height: 44px; }
+}
 .toc-host { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-5); }
 .toc-panel .toc-link { min-height: 44px; align-items: center; font-size: var(--ui-sm); }
 @media (max-width: 720px) { .bar-contents, .toc-panel .drawer-head .btn { min-width: 44px; min-height: 44px; } }

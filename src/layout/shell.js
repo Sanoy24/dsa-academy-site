@@ -5,6 +5,7 @@ import { el, svg, icon } from '../core/dom.js';
 import { courseMap, filterCourseMap, courseCounts } from './sidebar.js';
 import { progress } from '../core/progress.js';
 import { createDrawer } from './drawer.js';
+import { createScratchpad } from '../playground/scratchpad.js';
 
 function logo() {
   return svg('svg', { viewBox: '0 0 24 24', class: 'logo', 'aria-hidden': 'true' },
@@ -26,6 +27,7 @@ export function createShell({ themeButton }) {
   const menuBtn = el('button', { class: 'btn btn-quiet bar-menu', type: 'button', 'aria-label': 'Course' }, icon('menu'), el('span', {}, 'Course'));
   const progressLink = el('a', { class: 'btn btn-quiet bar-link', href: '#dashboard', 'data-page': 'dashboard', 'aria-label': 'Progress' }, icon('chart'), el('span', {}, 'Progress'));
   const contentsBtn = el('button', { class: 'btn btn-quiet bar-link bar-contents', type: 'button', 'aria-label': 'Contents', hidden: true }, icon('toc'), el('span', {}, 'Contents'));
+  const scratch = createScratchpad();
   const bar = el('header', { class: 'bar' },
     el('div', { class: 'bar-row' },
       menuBtn,
@@ -33,6 +35,7 @@ export function createShell({ themeButton }) {
       crumb,
       barModes,
       contentsBtn,
+      scratch.button,
       progressLink,
       themeButton),
     el('div', { class: 'bar-progress', 'aria-hidden': 'true' }, bar_progress));
@@ -101,11 +104,12 @@ export function createShell({ themeButton }) {
   addEventListener('scroll', onScroll, { passive: true });
 
   return {
-    node: el('div', { class: 'app' }, bar, main, drawer.node, tocDrawer.node),
+    node: el('div', { class: 'app' }, bar, main, drawer.node, tocDrawer.node, scratch.node),
     main,
     open,
     setPage({ id, crumbText, contents: next = null }) {
       tocDrawer.close({ restore: false });
+      scratch.close({ restore: false });
       contents = next;
       tocTitle.replaceChildren(...(next ? [el('span', { class: 'drawer-title' }, 'Contents'), next.count, tocClose] : []));
       tocHost.replaceChildren(...(next ? [next.list] : []));
