@@ -31,7 +31,19 @@ export function mount(node) {
     const target = document.getElementById(place?.id ?? hash);
     if (!target) return;
     if (target.tagName === 'DETAILS') target.open = true;
-    if (place) scrollBy({ top: target.getBoundingClientRect().top - place.top, behavior: 'instant' });
-    else target.scrollIntoView({ behavior: 'instant' });
+    const align = () => {
+      if (place) scrollBy({ top: target.getBoundingClientRect().top - place.top, behavior: 'instant' });
+      else target.scrollIntoView({ behavior: 'instant' });
+    };
+    align();
+    // A font that arrives later re-wraps the text above; line up again unless the reader has moved on.
+    let moved = false;
+    const stop = () => { moved = true; };
+    const kinds = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    kinds.forEach((k) => addEventListener(k, stop, { once: true, passive: true }));
+    document.fonts?.ready.then(() => requestAnimationFrame(() => {
+      if (!moved && target.isConnected) align();
+      kinds.forEach((k) => removeEventListener(k, stop));
+    }));
   };
 }

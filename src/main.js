@@ -40,6 +40,9 @@ let token = 0;   // ignores a slow chapter load that finishes after the reader m
 function show(node, { id, crumbText, contents }, destroy) {
   teardown?.();
   teardown = destroy ?? null;
+  // The home page and the roadmap keep their own type and corners (tokens.css, [data-scene]).
+  const scene = id === 'home' || id === 'roadmap';
+  if (scene) document.documentElement.setAttribute('data-scene', id); else document.documentElement.removeAttribute('data-scene');
   const settle = mount(shell.node);
   shell.main.replaceChildren(node);
   shell.setPage({ id, crumbText, contents });

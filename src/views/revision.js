@@ -137,7 +137,7 @@ function reviewTab(root) {
 function attention() {
   const weak = written.filter((c) => progress.isWeak(c.id));
   return el('section', { class: 'dash-section' },
-    sectionHead('Weak topics', 'What to review next'),
+    sectionHead('What to review next'),
     weak.length ? el('ul', { class: 'topic-list attention' }, weak.map((c) => {
       const s = progress.quizScore(c.id);
       const flagged = Object.values(progress.record(c.id).problems).filter((p) => p.status === 'review');
@@ -213,7 +213,6 @@ export function renderRevision() {
   return {
     node: el('article', { class: 'article app-page' },
       el('header', { class: 'page-head' },
-        el('span', { class: 'label kicker' }, 'Revision'),
         el('h1', { class: 'page-title' }, 'Keep what you learned'),
         el('p', { class: 'dek' }, 'Answer from memory first. Each grade sets when the card returns: sooner if it was hard, later each time it is easy.')),
       tabs, root.body),

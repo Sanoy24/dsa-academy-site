@@ -22,7 +22,7 @@ function scoreSection(r) {
   const gaps = s.parts.map((p) => ({ ...p, gap: p.max - p.points })).filter((p) => p.gap >= 0.5).sort((a, b) => b.gap - a.gap);
   const num = (n) => String(Math.round(n * 10) / 10);
   return el('section', { class: 'dash-section' },
-    sectionHead('Readiness', 'Your interview-readiness score'),
+    sectionHead('Your interview-readiness score'),
     el('div', { class: 'score' },
       el('div', { class: 'score-row' }, el('span', { class: 'fig-value mono' }, `${s.score}/100`), el('span', { class: 'score-num' }, s.band.name)),
       meter(s.score / 100, { label: 'Readiness score', tone: s.band === BANDS[0] ? 'good' : 'accent' }),
@@ -61,7 +61,7 @@ function build() {
       fig(pct(timed.filter((i) => i.outcome === 'solved').length, timed.length), 'solved against the clock', timed.length ? `${timed.length} timed problems` : 'no timed rounds yet')),
 
     el('section', { class: 'dash-section' },
-      sectionHead('Weak topics', 'What is holding you back'),
+      sectionHead('What is holding you back'),
       el('p', { class: 'section-note' }, `Ranked by severity. A chapter is listed when fewer than ${FIX_BELOW * 100}% of at least three answers are correct, a problem is marked for review or was missed on the clock, a question on it was missed in the final exam, or two or more of its flashcards keep slipping.`),
       r.weak.length ? el('ul', { class: 'topic-list attention' }, r.weak.slice(0, SHOWN).map((f) => el('li', {},
         statusIcon(f.status, progress.readFraction(f.id)),
@@ -71,7 +71,7 @@ function build() {
       el('p', { class: 'page-aside' }, el('a', { href: '#revision-plan' }, 'Turn this into a revision plan', icon('arrow')))),
 
     el('section', { class: 'dash-section' },
-      sectionHead('Coverage', 'Where you stand, part by part'),
+      sectionHead('Where you stand, part by part'),
       el('ul', { class: 'coverage' }, r.parts.map((p) => {
         const title = PARTS.find((x) => x.id === p.id).title;
         return el('li', {},
@@ -81,7 +81,7 @@ function build() {
       }))),
 
     el('section', { class: 'dash-section' },
-      sectionHead('Patterns', 'Recognition and solving'),
+      sectionHead('Recognising and solving patterns'),
       patterns.length ? table(['Pattern', 'Drill', 'Solved'],
         patterns.map((s) => [el('a', { href: `#${s.meta.chapter}` }, s.meta.title), s.drilled ? `${pct(s.right, s.drilled)} of ${s.drilled}` : '–', `${s.solved}/${s.total}${s.review ? `, ${s.review} to review` : ''}`]))
         : el('p', { class: 'muted-p' }, 'No pattern data yet.'),

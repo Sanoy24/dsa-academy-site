@@ -10,7 +10,6 @@ export function masteryPage(id, { title, dek }, ...body) {
   progress.visit(id);
   return el('article', { class: 'article app-page' },
     el('header', { class: 'page-head' },
-      el('span', { class: 'label kicker' }, `Assessment · ${meta.title}`),
       el('h1', { class: 'page-title' }, title),
       el('p', { class: 'dek' }, dek),
       el('div', { class: 'byline' }, labelBadge(meta.label))),

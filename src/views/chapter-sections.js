@@ -21,7 +21,7 @@ export function beforeYouStart(meta, ch) {
   return el('div', { class: 'start' },
     el('div', { class: 'start-col' },
       el('span', { class: 'label' }, 'You will be able to'),
-      el('ul', { class: 'objectives' }, ch.objectives.map((o) => el('li', {}, icon('check'), el('span', {}, ...inline(o)))))),
+      el('ul', { class: 'objectives' }, ch.objectives.map((o) => el('li', {}, ...inline(o))))),
     el('div', { class: 'start-col' },
       el('span', { class: 'label' }, 'Builds on'),
       meta.prereqs.length

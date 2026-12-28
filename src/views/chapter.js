@@ -75,7 +75,7 @@ export function renderChapter(meta, ch, problems = []) {
   const minutes = Math.max(5, Math.round(words([ch.intro, ch.deep, ch.code, ch.workedExamples, ch.pitfalls, ch.summary]) / 200));
   const statusLine = el('p', { class: 'ch-status' });
   const header = el('header', { class: 'page-head' },
-    el('span', { class: 'label kicker' }, `Part\u00a0${part.num} · ${part.title} · Chapter\u00a0${meta.num}`),
+    el('p', { class: 'page-part' }, `Chapter\u00a0${meta.num} of Part\u00a0${part.num}, ${part.title}`),
     el('h1', { class: 'page-title' }, meta.title),
     el('p', { class: 'dek' }, meta.blurb),
     el('div', { class: 'byline' },
