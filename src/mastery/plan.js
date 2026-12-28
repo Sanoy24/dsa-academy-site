@@ -2,8 +2,10 @@
 // Pure function of the analysis, the reader's choices and today's date, so it is rebuilt from
 // the latest results every time and never goes stale.
 
+import { DAILY, GAPS, pickRedos } from '../revision/redo.js';
+
 const CARD_MINUTES = 10;
-const COST = { fix: 30, resolve: 20, learn: 50, recall: 15, drill: 10 };
+const COST = { fix: 30, resolve: 20, learn: 50, recall: 15, drill: 10, redo: 15 };
 /** A repaired chapter is recalled again this many days later (expanding spacing). */
 const SPACING = [3, 10];
 
@@ -15,7 +17,7 @@ const dayGap = (a, b) => Math.round((b - a) / 86_400_000);
  * @param {{ weeks: number, days: number, minutes: number }} opts  days = sessions per week
  * @param {Date} today
  * @returns {{ weeks: { sessions: { date: Date, tasks: Task[] }[] }[], left: number }}
- * @typedef {{ kind: 'cards'|'fix'|'resolve'|'learn'|'recall'|'drill'|'test'|'mixed', chapter?: string, detail?: string, minutes: number }} Task
+ * @typedef {{ kind: 'cards'|'redo'|'fix'|'resolve'|'learn'|'recall'|'drill'|'test'|'mixed', chapter?: string, detail?: string, minutes: number }} Task
  */
 export function buildPlan(report, { weeks, days, minutes }, today = new Date()) {
   const start = addDays(today, 0);
@@ -40,7 +42,24 @@ export function buildPlan(report, { weeks, days, minutes }, today = new Date()) 
     if (s.used + COST.drill <= minutes) add(s, { kind: 'drill', minutes: COST.drill });
   }
 
-  // 2. One-off work, most urgent first: repair weak chapters, redo flagged problems, then
+  // 2. Solved problems that are due again, on the redo queue's own dates (revision/redo.js). A
+  //    long session has room for redos and a new chapter; shorter ones take turns, so redos never
+  //    crowd out new work. The plan assumes each one goes well; it is rebuilt from what really happened.
+  let waiting = report.redos ?? [], justRedone = false;
+  const both = minutes >= CARD_MINUTES + COST.redo + COST.learn;
+  for (const s of sessions) {
+    const room = both ? minutes - COST.learn : justRedone ? 0 : minutes;
+    const n = Math.min(DAILY, Math.floor((room - s.used) / COST.redo));
+    const picked = n > 0 ? pickRedos(waiting, { now: s.date.getTime(), n }) : [];
+    justRedone = picked.length > 0;
+    if (!picked.length) continue;
+    add(s, { kind: 'redo', detail: picked.map((x) => x.title).join(', '), minutes: picked.length * COST.redo });
+    waiting = waiting.filter((x) => !picked.includes(x))
+      .concat(picked.filter((x) => x.step + 1 < GAPS.length).map((x) => ({ ...x, step: x.step + 1, due: addDays(s.date, GAPS[x.step + 1]).getTime() })))
+      .sort((a, b) => a.due - b.due);
+  }
+
+  // 3. One-off work, most urgent first: repair weak chapters, redo flagged problems, then
   //    finish essential chapters in course order.
   const queue = [
     ...report.weak.map((f) => ({ kind: 'fix', chapter: f.id, detail: f.reasons.join(', '), minutes: COST.fix })),
@@ -64,7 +83,7 @@ export function buildPlan(report, { weeks, days, minutes }, today = new Date()) 
     }
   }
 
-  // 3. Spare time goes to mastered chapters, the longest untouched first.
+  // 4. Spare time goes to mastered chapters, the longest untouched first.
   const old = report.chapters.filter((f) => f.status === 'mastered' && !f.reasons.length).sort((a, b) => a.updatedAt - b.updatedAt);
   let o = 0;
   const seen = new Map();   // chapter → date last planned
