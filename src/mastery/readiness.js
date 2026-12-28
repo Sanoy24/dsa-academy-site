@@ -28,7 +28,10 @@ export function readiness({ report, state, problems, patternCount, now = Date.no
   const drilled = report.patterns.reduce((n, p) => n + p.drilled, 0);
   const recognised = report.patterns.reduce((n, p) => n + p.right, 0);
 
-  const solved = problems.filter((p) => HARD_ENOUGH.has(p.level) && state.chapters[p.chapter]?.problems[p.id]?.status === 'solved');
+  // Solved after reading the solution is not counted. Records without `help` are older, or problems the reader judged: they count.
+  const marked = problems.filter((p) => HARD_ENOUGH.has(p.level) && state.chapters[p.chapter]?.problems[p.id]?.status === 'solved');
+  const solved = marked.filter((p) => state.chapters[p.chapter].problems[p.id].help !== 'solution');
+  const helped = marked.length - solved.length;
   const covered = new Set(solved.flatMap((p) => p.patterns)).size;
 
   // The latest timed problems only: old rounds say little about today.
@@ -46,8 +49,8 @@ export function readiness({ report, state, problems, patternCount, now = Date.no
       rule: `Your accuracy in the pattern drill. Full points need at least ${TARGET.drill} different problems.`,
       detail: drilled ? `${recognised} right of ${drilled} drilled` : 'no drill rounds yet', href: '#pattern-drill', action: 'Do a pattern drill' },
     { id: 'solving', title: 'Problem solving', max: 20, value: (share(solved.length, TARGET.solved) + share(covered, patternCount)) / 2,
-      rule: `Problems of medium level or harder marked solved. Half the points are for number, up to ${TARGET.solved}, and half for how many of the ${patternCount} patterns they cover.`,
-      detail: `${solved.length} solved · ${covered} of ${patternCount} patterns`, href: '#practice', action: 'Solve problems in a pattern you have not covered' },
+      rule: `Problems of medium level or harder marked solved. Half the points are for number, up to ${TARGET.solved}, and half for how many of the ${patternCount} patterns they cover. A problem solved after reading its solution does not count until you solve it again without it.`,
+      detail: `${solved.length} solved · ${covered} of ${patternCount} patterns${helped ? ` · ${helped} more after reading the solution` : ''}`, href: '#practice', action: 'Solve problems in a pattern you have not covered' },
     { id: 'timed', title: 'Solving against the clock', max: 15, value: share(inTime, TARGET.timed),
       rule: `Problems solved among your latest ${TARGET.timed} in interview mode and the timed assessments. With fewer than ${TARGET.timed}, the missing ones count as not solved.`,
       detail: timed.length ? `${inTime} of the latest ${timed.length}` : 'no timed rounds yet', href: '#timed-assessments', action: 'Take a timed assessment' },

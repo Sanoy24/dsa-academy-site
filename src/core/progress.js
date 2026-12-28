@@ -4,6 +4,7 @@
 import { storage, storageAvailable } from './storage.js';
 import { latestSessions, mergeRecord, mergeState } from './merge.js';
 import { restoreCode, savedCode } from './code-store.js';
+import { cleanAttempt, isHelp, newAttempt } from './attempts.js';
 
 const KEY = 'dsa.progress.v1';
 const FORMAT = 'dsa-mastery-progress';
@@ -13,13 +14,14 @@ export const WEAK_THRESHOLD = 0.6;
 /**
  * @typedef {{ ok: boolean, choice?: string|number|boolean|object, at: number }} Answer   object: a final exam paper (mastery/exam-score.js)
  * @typedef {'attempted'|'solved'|'review'} ProblemStatus
- * @typedef {{ status: ProblemStatus, level: string, title?: string, at: number }} ProblemRecord
+ * @typedef {{ status: ProblemStatus, level: string, title?: string, at: number, help?: import('./attempts.js').Help }} ProblemRecord   help: how it was solved; missing on records from before 2026-12-28 and where the reader did not say
  * @typedef {{
  *   visitedAt: number, updatedAt: number,
  *   sections: { total: number, seen: string[] },
  *   quiz: { total: number, answers: Record<string, Answer> },
  *   challenge: string|null,
  *   problems: Record<string, ProblemRecord>,
+ *   attempts: Record<string, import('./attempts.js').Attempt>,
  *   cards: Record<string, import('../revision/srs.js').CardState>
  * }} ChapterRecord
  * @typedef {{ at: number, preset: string, minutes: number, used: number,
@@ -39,7 +41,7 @@ let state = sanitize(storage.get(KEY)) ?? empty();
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function chapter(id) {
-  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {}, cards: {} });
+  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {}, cards: {}, attempts: {} });
 }
 
 function commit(id, { activity = false } = {}) {
@@ -95,13 +97,27 @@ export const progress = {
     commit(id);
   },
 
-  /** @param {ProblemStatus|null} status  null clears the record ("not started") */
-  setProblem(id, pid, { level, title }, status) {
+  /**
+   * @param {ProblemStatus|null} status  null clears the record and its attempt ("not started")
+   * @param {import('./attempts.js').Help} [help]  how it was solved; left out, what is recorded stays
+   */
+  setProblem(id, pid, { level, title }, status, help) {
     const c = chapter(id);
-    if (!status) { delete c.problems[pid]; c.cleared[pid] = Date.now(); }
-    else c.problems[pid] = { status, level, title, at: Date.now() };
+    if (!status) { delete c.problems[pid]; delete c.attempts[pid]; c.cleared[pid] = Date.now(); }
+    else {
+      const kept = help ?? c.problems[pid]?.help;
+      c.problems[pid] = { status, level, title, at: Date.now(), ...(kept ? { help: kept } : {}) };
+    }
     commit(id, { activity: !!status });
   },
+
+  /** Add to the current attempt at a problem (hints opened, minutes, what stopped the reader…). */
+  noteAttempt(id, pid, patch) {
+    const c = chapter(id);
+    c.attempts[pid] = { ...newAttempt(), ...c.attempts[pid], ...patch, at: Date.now() };
+    commit(id);
+  },
+  attempt(id, pid) { return state.chapters[id]?.attempts?.[pid] ?? null; },
 
   /** Spaced repetition: the scheduler (revision/srs.js) computes the state, this stores it. */
   rateCard(id, cardId, card) {
@@ -119,6 +135,7 @@ export const progress = {
   sessions() { return Object.values(state.sessions).sort((a, b) => b.at - a.at); },
 
   problem(id, pid) { return state.chapters[id]?.problems[pid]?.status ?? null; },
+  problemHelp(id, pid) { return state.chapters[id]?.problems[pid]?.help ?? null; },
   answerFor(id, itemId) { return state.chapters[id]?.quiz.answers[itemId] ?? null; },
 
   /** @returns {{ answered: number, correct: number, total: number }} */
@@ -245,8 +262,10 @@ function sanitize(x) {
       quizResetAt: Number(r.quizResetAt) || 0,
       cleared: Object.fromEntries(Object.entries(r.cleared ?? {}).filter(([, at]) => Number(at) > 0)),
       challenge: typeof r.challenge === 'string' ? r.challenge : null,
-      problems: Object.fromEntries(Object.entries(r.problems ?? {}).filter(([, p]) => ['attempted', 'solved', 'review'].includes(p?.status))),
+      problems: Object.fromEntries(Object.entries(r.problems ?? {}).filter(([, p]) => ['attempted', 'solved', 'review'].includes(p?.status))
+        .map(([k, { help, ...p }]) => [k, isHelp(help) ? { ...p, help } : p])),
       cards: Object.fromEntries(Object.entries(r.cards ?? {}).filter(([, k]) => Number(k?.due) > 0 && Number(k?.ef) > 0 && Number(k?.at) > 0)),
+      attempts: Object.fromEntries(Object.entries(r.attempts ?? {}).map(([k, a]) => [k, cleanAttempt(a)]).filter(([, a]) => a)),
     };
   }
   return out;

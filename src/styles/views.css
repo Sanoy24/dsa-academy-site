@@ -258,6 +258,8 @@ a.map-cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .topic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .topic-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px var(--space-2); font: 400 var(--ui-sm)/1.4 var(--font-ui); }
 .topic-list .status-mark { margin-top: 1px; }
+.topic-list.notes-list li { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.notes-list .topic-detail { grid-column: 1; justify-self: start; }
 .topic-detail { grid-column: 2; font-size: var(--ui-xs); color: var(--muted); }
 .stats-table td { text-align: right; }
 .stats-table thead th:not(:first-child) { text-align: right; }
