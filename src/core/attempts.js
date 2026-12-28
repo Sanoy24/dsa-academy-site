@@ -67,7 +67,7 @@ export function cleanAttempt(a) {
 
 /**
  * What stopped the reader, over every problem's latest attempt. Problems since solved without help
- * no longer count. Most common first; the more recent reason wins a tie.
+ * no longer count, unless the latest redo went wrong. Most common first; the more recent reason wins a tie.
  * @returns {{ total: number, reasons: { value: string, count: number, last: number }[],
  *   notes: { chapter: string, problem: string, text: string, at: number }[] }}
  */
@@ -77,7 +77,8 @@ export function blockers(state) {
   for (const [chapter, r] of Object.entries(state.chapters)) {
     for (const [problem, a] of Object.entries(r.attempts ?? {})) {
       const p = r.problems[problem];
-      if (p?.status === 'solved' && p.help === 'none') continue;
+      const redone = r.redos?.[problem]?.log.at(-1)?.help ?? 'none';
+      if (p?.status === 'solved' && p.help === 'none' && redone === 'none') continue;
       if (a.next) notes.push({ chapter, problem, text: a.next, at: a.at });
       if (!reasonIds.has(a.why)) continue;
       total++;

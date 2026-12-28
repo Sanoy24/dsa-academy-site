@@ -13,7 +13,7 @@ export const GRADES = [
 const START_EF = 2.5, MIN_EF = 1.3;
 
 /** Local midnight `days` days from `now`, so a card is due for the whole of its day. */
-function dayStart(now, days) {
+export function dayStart(now, days) {
   const d = new Date(now);
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + days);

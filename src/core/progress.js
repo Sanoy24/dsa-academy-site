@@ -4,7 +4,8 @@
 import { storage, storageAvailable } from './storage.js';
 import { latestSessions, mergeRecord, mergeState } from './merge.js';
 import { restoreCode, savedCode } from './code-store.js';
-import { cleanAttempt, isHelp, newAttempt } from './attempts.js';
+import { cleanAttempt, isBetter, isHelp, newAttempt } from './attempts.js';
+import { cleanRedo, nextRedo } from '../revision/redo.js';
 
 const KEY = 'dsa.progress.v1';
 const FORMAT = 'dsa-mastery-progress';
@@ -22,6 +23,7 @@ export const WEAK_THRESHOLD = 0.6;
  *   challenge: string|null,
  *   problems: Record<string, ProblemRecord>,
  *   attempts: Record<string, import('./attempts.js').Attempt>,
+ *   redos: Record<string, import('../revision/redo.js').RedoState>,
  *   cards: Record<string, import('../revision/srs.js').CardState>
  * }} ChapterRecord
  * @typedef {{ at: number, preset: string, minutes: number, used: number,
@@ -41,7 +43,7 @@ let state = sanitize(storage.get(KEY)) ?? empty();
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function chapter(id) {
-  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {}, cards: {}, attempts: {} });
+  return (state.chapters[id] ??= { visitedAt: 0, updatedAt: 0, sections: { total: 0, seen: [] }, quiz: { total: 0, answers: {} }, quizResetAt: 0, challenge: null, problems: {}, cleared: {}, cards: {}, attempts: {}, redos: {} });
 }
 
 function commit(id, { activity = false } = {}) {
@@ -98,12 +100,12 @@ export const progress = {
   },
 
   /**
-   * @param {ProblemStatus|null} status  null clears the record and its attempt ("not started")
+   * @param {ProblemStatus|null} status  null clears the record, its attempt and its redos ("not started")
    * @param {import('./attempts.js').Help} [help]  how it was solved; left out, what is recorded stays
    */
   setProblem(id, pid, { level, title }, status, help) {
     const c = chapter(id);
-    if (!status) { delete c.problems[pid]; delete c.attempts[pid]; c.cleared[pid] = Date.now(); }
+    if (!status) { delete c.problems[pid]; delete c.attempts[pid]; delete c.redos[pid]; c.cleared[pid] = Date.now(); }
     else {
       const kept = help ?? c.problems[pid]?.help;
       c.problems[pid] = { status, level, title, at: Date.now(), ...(kept ? { help: kept } : {}) };
@@ -118,6 +120,20 @@ export const progress = {
     commit(id);
   },
   attempt(id, pid) { return state.chapters[id]?.attempts?.[pid] ?? null; },
+
+  /**
+   * A finished redo of a solved problem: schedules its return. The problem stays "solved" however
+   * it went; a result with less help than the recorded one replaces it.
+   * @param {import('./attempts.js').Help} help  'solution' also when it was not solved
+   */
+  recordRedo(id, pid, help, { hints = 0 } = {}) {
+    const c = chapter(id), now = Date.now(), p = c.problems[pid];
+    c.redos[pid] = nextRedo(c.redos[pid] ?? null, help, now);
+    c.attempts[pid] = { ...c.attempts[pid], ...newAttempt(), hints, solution: help === 'solution', passed: help !== 'solution', at: now };
+    if (p && isBetter(help, p.help)) c.problems[pid] = { ...p, help, at: now };
+    commit(id, { activity: true });
+  },
+  redo(id, pid) { return state.chapters[id]?.redos?.[pid] ?? null; },
 
   /** Spaced repetition: the scheduler (revision/srs.js) computes the state, this stores it. */
   rateCard(id, cardId, card) {
@@ -266,6 +282,7 @@ function sanitize(x) {
         .map(([k, { help, ...p }]) => [k, isHelp(help) ? { ...p, help } : p])),
       cards: Object.fromEntries(Object.entries(r.cards ?? {}).filter(([, k]) => Number(k?.due) > 0 && Number(k?.ef) > 0 && Number(k?.at) > 0)),
       attempts: Object.fromEntries(Object.entries(r.attempts ?? {}).map(([k, a]) => [k, cleanAttempt(a)]).filter(([, a]) => a)),
+      redos: Object.fromEntries(Object.entries(r.redos ?? {}).map(([k, x]) => [k, cleanRedo(x)]).filter(([, x]) => x)),
     };
   }
   return out;

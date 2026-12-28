@@ -1,6 +1,8 @@
 // Weakness analysis: turns the whole progress state into per-part, per-pattern and per-chapter
 // findings. Pure (no DOM, no storage) so the report, the revision plan and Node checks share it.
 
+import { redoList } from '../revision/redo.js';
+
 /** A chapter needs work when fewer than this share of its answers are right. */
 export const FIX_BELOW = 0.8;
 /** A flashcard is shaky once its SM-2 ease has fallen this low, or it was just forgotten. */
@@ -22,7 +24,7 @@ const isShaky = (card) => card.ef <= SHAKY_EF || card.reps === 0;
 
 /**
  * @param {{ state: import('../core/progress.js').State, chapters: { id: string, part: string, label: string, kind: string }[],
- *   problems: { id: string, chapter: string, patterns: string[] }[], status: (id: string) => string }} input
+ *   problems: { id: string, chapter: string, title: string, level: string, patterns: string[] }[], status: (id: string) => string }} input
  */
 export function analyze({ state, chapters, problems, status }) {
   const lessons = chapters.filter((c) => c.kind === 'lesson');
@@ -73,6 +75,7 @@ export function analyze({ state, chapters, problems, status }) {
     parts: [...parts.values()],
     weak: findings.filter((f) => f.reasons.length).sort((a, b) => b.severity - a.severity || a.order - b.order),
     patterns: patternStats(state, problems),
+    redos: redoList(state, problems),
     sessions,
   };
 }

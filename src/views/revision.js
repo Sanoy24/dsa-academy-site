@@ -1,5 +1,5 @@
-// Revision: spaced-repetition review of chapter flashcards (SM-2), what needs attention, the
-// summary sheets, and a reference of complexity tables and code templates.
+// Revision: spaced-repetition review of chapter flashcards (SM-2), what needs attention, solved
+// problems to redo (revision/redo-view.js), the summary sheets, and a reference of complexity tables and code templates.
 import { el, icon } from '../core/dom.js';
 import { inline } from '../render/inline.js';
 import { codePanel, segmented, selectField, sectionHead, statusIcon } from '../ui/kit.js';
@@ -7,6 +7,7 @@ import { progress, WEAK_THRESHOLD } from '../core/progress.js';
 import { loadChapter } from '../core/loader.js';
 import { complexityTable, summary } from './chapter-sections.js';
 import { GRADES, intervalLabel, isDue, schedule } from '../revision/srs.js';
+import { redoTab } from '../revision/redo-view.js';
 import { PARTS, CHAPTERS, chapterById } from '../data/curriculum.js';
 
 const NEW_PER_SESSION = 10;
@@ -198,7 +199,10 @@ function referenceTab() {
   ];
 }
 
-const TABS = { review: reviewTab, summaries: summariesTab, reference: referenceTab };
+const TABS = { review: reviewTab, redo: redoTab, summaries: summariesTab, reference: referenceTab };
+
+/** For links to one tab: call it on click, before the page opens. */
+export const openTab = (tab) => { view.tab = tab; };
 
 /** @returns {{ node: HTMLElement }} */
 export function renderRevision() {
@@ -206,7 +210,7 @@ export function renderRevision() {
   const tabs = segmented({
     label: 'Revision', value: view.tab,
     onChange: (v) => { view.tab = v; root.redraw(); },
-    options: [{ value: 'review', label: 'Flashcard review' }, { value: 'summaries', label: 'Summary sheets' }, { value: 'reference', label: 'Cheat sheet' }],
+    options: [{ value: 'review', label: 'Flashcard review' }, { value: 'redo', label: 'Redo problems' }, { value: 'summaries', label: 'Summary sheets' }, { value: 'reference', label: 'Cheat sheet' }],
   });
   tabs.classList.add('revision-tabs');
   root.redraw();
@@ -214,7 +218,7 @@ export function renderRevision() {
     node: el('article', { class: 'article app-page' },
       el('header', { class: 'page-head' },
         el('h1', { class: 'page-title' }, 'Keep what you learned'),
-        el('p', { class: 'dek' }, 'Answer from memory first. Each grade sets when the card returns: sooner if it was hard, later each time it is easy.')),
+        el('p', { class: 'dek' }, 'Answer from memory first. Each result sets when a card or a problem returns: sooner if it was hard, later each time it is easy.')),
       tabs, root.body),
   };
 }

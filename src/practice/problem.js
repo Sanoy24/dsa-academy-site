@@ -12,7 +12,7 @@ import { playground } from '../playground/playground.js';
 import { FRESH_DAYS, HELP, helpLabel, helpOf, isBetter, isOver, newAttempt, NUDGE_MINUTES, REASONS } from '../core/attempts.js';
 import { timeWork } from './work-clock.js';
 
-const patternTitle = (id) => PATTERNS.find((p) => p.id === id)?.title ?? id;
+export const patternTitle = (id) => PATTERNS.find((p) => p.id === id)?.title ?? id;
 const sentence = (s) => s[0].toUpperCase() + s.slice(1);
 const STATUS = [
   { value: '', label: 'Not started' },
@@ -70,7 +70,7 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
   });
   const helpControl = segmented({ label: `How you solved ${p.title}`, options: HELP, value: '', onChange: (v) => setStatus('solved', v) });
   const helpRow = el('div', { class: 'foot-row' }, el('span', { class: 'label' }, 'How you solved it'), helpControl);
-  const stopped = whatStopped(p, { attempt, note });
+  const stopped = whatStopped({ attempt, note });
   let asked = false;   // the reader set a status on this visit: a good moment to ask what stopped them
 
   function setStatus(v, how) {
@@ -128,12 +128,8 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
   }) : null;
 
   const hintList = hints(p.hints, (n) => { if (isOpen()) note({ hints: Math.max(n, attempt()?.hints ?? 0) }); });
-  const solutions = [
-    approach('Brute force', p.bruteForce),
-    approach('Optimized', p.optimized),
-    disclosure({ summary: 'Why it works', className: 'solution', body: renderBlocks(p.whyItWorks, 4) }),
-  ].filter(Boolean);
-  for (const s of solutions) {
+  const answers = solutions(p);
+  for (const s of answers) {
     s.addEventListener('toggle', () => { if (s.open && isOpen() && !attempt()?.solution) { note({ solution: true }); syncFoot(); } });
   }
 
@@ -146,7 +142,7 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
     el('p', { class: 'try-first' }, 'Try it yourself before opening the solutions. Writing the brute force first is part of the method.',
       afterwards ? null : ` Help you open before your code passes is noted for your own record, and forgotten after ${FRESH_DAYS} days.`),
     runner, after,
-    solutions,
+    answers,
     el('div', { class: 'problem-foot' },
       el('div', { class: 'foot-row' }, el('span', { class: 'label' }, 'Your status'), statusControl),
       helpRow, stopped.node));
@@ -169,9 +165,8 @@ export function renderProblem(p, { chapterId, challenge = false, open = false, o
 }
 
 /** One question after a helped or failed attempt, and one optional line. Both are saved as they are given. */
-function whatStopped(p, { attempt, note }) {
+export function whatStopped({ attempt, note }) {
   const why = segmented({ label: 'What stopped you?', options: REASONS, value: '', onChange: (v) => note({ why: v }) });
-  
   const next = el('input', { class: 'field-input', type: 'text', maxlength: 200, autocomplete: 'off', placeholder: 'for example: check what happens when the array is empty' });
   let timer = null;
   const save = () => { clearTimeout(timer); timer = null; note({ next: next.value.trim() }); };
@@ -204,7 +199,7 @@ function examples(list = []) {
  * Hints are revealed one at a time, so the reader takes only as much help as they need.
  * @param {(shown: number) => void} onShow
  */
-function hints(list = [], onShow) {
+export function hints(list = [], onShow) {
   if (!list.length) return null;
   const ol = el('ol', { class: 'hints' });
   let shown = 0;
@@ -225,6 +220,13 @@ function hints(list = [], onShow) {
   sync();
   return { node: el('div', { class: 'problem-part' }, el('span', { class: 'label' }, 'Hints'), ol, btn), left: () => list.length - shown, reveal };
 }
+
+/** The course's own answers, each closed until opened. */
+export const solutions = (p) => [
+  approach('Brute force', p.bruteForce),
+  approach('Optimized', p.optimized),
+  disclosure({ summary: 'Why it works', className: 'solution', body: renderBlocks(p.whyItWorks, 4) }),
+].filter(Boolean);
 
 function approach(name, a) {
   if (!a) return null;
