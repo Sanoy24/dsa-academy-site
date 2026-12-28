@@ -10,7 +10,7 @@ const LOCAL = new URL(`../vendor/pyodide/${VERSION}/`, HERE).href;
 
 // Runs the reader's code, then each test in the same namespace (as tools/verify/run.py does).
 const HARNESS = `
-import io, json, sys, traceback
+import ast, io, json, sys, traceback
 from contextlib import redirect_stdout, redirect_stderr
 
 class _Out(io.StringIO):
@@ -37,10 +37,17 @@ def _run(payload):
     req = json.loads(payload)
     sys.setrecursionlimit(3000)
     out, ns = _Out(), {"__name__": "__main__"}
-    res = {"error": None, "tests": [], "call": None, "callError": False}
+    res = {"error": None, "tests": [], "call": None, "callError": False, "value": None}
     with redirect_stdout(out), redirect_stderr(out):
         try:
-            exec(compile(req["code"], "solution.py", "exec"), ns)
+            tree, last = ast.parse(req["code"], "solution.py"), None
+            if req.get("echo") and tree.body and isinstance(tree.body[-1], ast.Expr):
+                last = compile(ast.Expression(tree.body.pop().value), "solution.py", "eval")
+            exec(compile(tree, "solution.py", "exec"), ns)
+            if last:
+                v = eval(last, ns)
+                if v is not None:
+                    res["value"] = _short(v)
         except BaseException as e:
             res["error"] = _error(e)
         else:
@@ -131,7 +138,7 @@ function load(onProgress, onRetry) {
 }
 
 self.onmessage = async ({ data }) => {
-  const { id, code, tests, call } = data;
+  const { id, code, tests, call, echo } = data;
   try {
     let last = 0;
     let fraction = 0;
@@ -143,7 +150,7 @@ self.onmessage = async ({ data }) => {
     }, () => self.postMessage({ id, progress: fraction, total: TOTAL, retrying: true }));
     self.postMessage({ id, ready: true });
     const run = py.globals.get('_run');
-    const json = run(JSON.stringify({ code, tests, call }));
+    const json = run(JSON.stringify({ code, tests, call, echo }));
     run.destroy();
     self.postMessage({ id, result: JSON.parse(json) });
   } catch (e) {

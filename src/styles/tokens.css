@@ -71,6 +71,7 @@
   --rail-gap: 56px;
   --out-l: calc((min(var(--column), 100vw - 32px) - min(var(--wide), 100vw - 32px)) / 2);
   --out-r: var(--out-l);
+  --pad: min(620px, 100vw - 712px);   /* the scratchpad beside the page (≥ 1180px): always leaves room for the column */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: 240ms;
   --dur-fast: 140ms;
@@ -96,8 +97,11 @@
   --status-progress: var(--accent);
   --status-done: var(--good);
 }
+/* data-tight: the scratchpad is open beside the page and leaves less than the page grid, so the page
+   uses its layout from below 1180px. Wide-screen rules about the page must exclude it. */
+:root[data-tight] { --out-l: 0px; --out-r: 0px; }
 @media (min-width: 1180px) {
-  :root { --out-l: 0px; --out-r: calc(var(--column) - min(var(--wide), 100vw - var(--rail) - var(--rail-gap) - 48px)); }
+  :root:not([data-tight]) { --out-l: 0px; --out-r: calc(var(--column) - min(var(--wide), 100vw - var(--rail) - var(--rail-gap) - 48px)); }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

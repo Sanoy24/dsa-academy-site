@@ -3,8 +3,9 @@
 // Inside $math$: x_i, x_(i−1), x_{i−1} → subscript; 2^k, n^(log_b a), 2^|m| → superscript.
 import { el } from '../core/dom.js';
 
-// Code and math stay on one line, except long ones inside tables (see components.css).
-const long = (s) => (s.length > 12 ? '' : null);
+// Code and math stay on one line, except long ones inside tables (components.css) and ones that may
+// not fit the reading column at all ("line", reader.css).
+const long = (s) => (s.length > 44 ? 'line' : s.length > 12 ? '' : null);
 
 export const TOKEN = /`([^`]+)`|\*\*(.+?)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)\s]+)\)|\$([^$]+)\$/g;
 
