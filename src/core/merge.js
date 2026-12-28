@@ -32,6 +32,7 @@ export function mergeRecord(a, b) {
     problems: newest(older.problems, newer.problems, (k) => cleared[k] ?? 0),
     cleared,
     cards: newest(older.cards, newer.cards),
+    attempts: newest(older.attempts, newer.attempts, (k) => cleared[k] ?? 0),
   };
 }
 

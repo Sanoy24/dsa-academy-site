@@ -67,7 +67,7 @@ export function pick(preset, pool, needsTests = false) {
   const chosen = [];
   for (const levels of preset.slots) {
     const free = PROBLEMS.filter((p) => inPool(p) && levels.includes(p.level) && !chosen.some((x) => x.chapter === p.chapter));
-    const fresh = free.filter((p) => !progress.problem(p.chapter, p.id));
+    const fresh = free.filter((p) => !progress.problem(p.chapter, p.id) && !progress.attempt(p.chapter, p.id)?.solution);
     const unsolved = free.filter((p) => progress.problem(p.chapter, p.id) !== 'solved');
     const best = [fresh, unsolved, free].find((l) => l.length) ?? [];
     const tested = best.filter((p) => p.hasTests);
@@ -225,7 +225,7 @@ function timedRounds(mode) {
       for (const i of current.items) {
         // Never downgrade a problem already solved outside the clock.
         if (!(progress.problem(i.chapter, i.problem) === 'solved' && i.outcome === 'partly'))
-          progress.setProblem(i.chapter, i.problem, { level: i.level, title: i.title }, STATUS_OF[i.outcome]);
+          progress.setProblem(i.chapter, i.problem, { level: i.level, title: i.title }, STATUS_OF[i.outcome], i.outcome === 'solved' ? 'none' : undefined);   // no help exists during a round
         storage.remove(codeStore(`iv.${current.startedAt}.${i.problem}`));
       }
       progress.addSession({ at: current.startedAt, kind: mode.kind, preset: current.preset, minutes: current.minutes, used, items: current.items.map((i) => ({ chapter: i.chapter, problem: i.problem, title: i.title, level: i.level, outcome: i.outcome, steps: steps(i) })) });
@@ -238,7 +238,7 @@ function timedRounds(mode) {
       el('p', { class: 'practice-line' }, el('strong', {}, `Time used: ${used} of ${current.minutes} minutes.`), mode.checklist ? ' Compare your approach with the solutions, then grade yourself. “Not solved” puts the problem on your review list.' : ` Tests passed in time on ${current.items.filter((i) => i.passed).length} of ${current.items.length}. Grade the rest yourself: “Not solved” puts a problem on your review list.`),
       ...current.items.map((item, n) => {
         const slot = el('div', {}, el('p', { class: 'muted-p', role: 'status' }, 'Loading the solutions…'));
-        problemOf(item).then((p) => slot.replaceChildren(renderProblem(p, { chapterId: item.chapter, codeKey: `iv.${current?.startedAt}.${p.id}` })))
+        problemOf(item).then((p) => slot.replaceChildren(renderProblem(p, { chapterId: item.chapter, codeKey: `iv.${current?.startedAt}.${p.id}`, afterwards: true })))
           .catch((e) => { console.error(e); slot.replaceChildren(el('p', { class: 'muted-p' }, 'The solutions could not load.')); });
         const missed = STEPS.filter(([id]) => !item.checks[id]).map(([, name]) => name.toLowerCase());
         return el('section', { class: 'iv-review' },

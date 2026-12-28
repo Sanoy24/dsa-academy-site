@@ -164,7 +164,7 @@ export function renderExam() {
     if (paper === 'written') record(paper, { form, at, used, answers: current.answers, ...markWritten(content.questions, current.answers) });
     else {
       record(paper, { form, at, used, items: current.items, ...markCoding(current.items) });
-      current.items.forEach((i, n) => progress.setProblem(ID, i.id, content.problems[n], i.solved ? 'solved' : 'review'));
+      current.items.forEach((i, n) => progress.setProblem(ID, i.id, content.problems[n], ...(i.solved ? ['solved', 'none'] : ['review'])));
     }
     current = null;
     save();
@@ -211,7 +211,7 @@ export function renderExam() {
     // Code that never ran (no Python in this browser) may be judged by the reader; code that failed may not.
     const judge = (i, solved) => {
       const items = r.items.map((x, n) => (n === i ? { ...x, solved, judged: true } : x));
-      progress.setProblem(ID, items[i].id, problems[i], solved ? 'solved' : 'review');
+      progress.setProblem(ID, items[i].id, problems[i], ...(solved ? ['solved', 'none'] : ['review']));
       record('coding', { ...r, items, ...markCoding(items) });
       review('coding');
     };
@@ -223,7 +223,7 @@ export function renderExam() {
           el('h2', {}, `Problem ${i + 1}: ${p.title}`),
           el('p', { class: 'practice-line' }, el('strong', {}, item.solved ? 'Solved' : 'Not solved'), item.judged ? ', by your own judgement.' : item.ran ? (item.solved ? ': all tests passed in time.' : ': the tests did not all pass in time.') : ': the code was never run.'),
           item.notes ? el('pre', { class: 'iv-notes' }, item.notes) : null,
-          renderProblem(p, { chapterId: ID, codeKey: `exam.${r.at}.${p.id}` }),
+          renderProblem(p, { chapterId: ID, codeKey: `exam.${r.at}.${p.id}`, afterwards: true }),
           item.ran ? null : el('div', { class: 'problem-foot' }, el('span', { class: 'label' }, 'If Python could not run, trace the tests by hand'),
             segmented({ label: `Result for ${p.title}`, value: item.judged ? (item.solved ? 'yes' : 'no') : '', options: [{ value: 'yes', label: 'My code was right' }, { value: 'no', label: 'It was not' }], onChange: (v) => judge(i, v === 'yes') })));
       }),
