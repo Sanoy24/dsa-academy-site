@@ -29,7 +29,7 @@ export function playground({ key, summary, starter, tests = [], call, onRun }) {
     built = true;
     try {
       const code = typeof starter === 'function' ? await starter() : starter;
-      body.replaceChildren(build({ key, starter: code, title: 'Your solution', tests, call, onRun }).node);
+      body.replaceChildren(buildPlayground({ key, starter: code, title: 'Your solution', tests, call, onRun }).node);
     } catch (e) {
       console.error(e);
       built = false;
@@ -54,7 +54,7 @@ export function runnable({ key, code, title, highlight, tests = [], call }) {
   const host = el('div', { class: 'pg-host' }, panel);
   let current = panel.code;
   function open() {
-    const pg = build({ key, starter: code, title, highlight, tests, call });
+    const pg = buildPlayground({ key, starter: code, title, highlight, tests, call });
     current = pg;
     host.replaceChildren(pg.node);
     return pg;
@@ -62,7 +62,8 @@ export function runnable({ key, code, title, highlight, tests = [], call }) {
   return Object.assign(host, { code: { setRange: (a, b) => current.setRange(a, b) } });
 }
 
-function build({ key, starter, title, highlight, tests = [], call: sample = '', onRun }) {
+/** The panel itself, open: the scratchpad uses it directly. */
+export function buildPlayground({ key, starter, title, highlight, tests = [], call: sample = '', onRun, resetLabel = 'Reset' }) {
   const n = ++uid;
   const store = codeStore(key);
   const saved = storage.get(store);
@@ -82,7 +83,7 @@ function build({ key, starter, title, highlight, tests = [], call: sample = '', 
   let beforeReset = null;
   const reset = el('button', { class: 'btn btn-quiet btn-sm', type: 'button' });
   const syncReset = () => {
-    reset.textContent = beforeReset == null ? 'Reset' : 'Undo reset';
+    reset.textContent = beforeReset == null ? resetLabel : `Undo ${resetLabel.toLowerCase()}`;
     reset.hidden = beforeReset == null && editor.value === starter;
   };
   reset.addEventListener('click', () => {
@@ -152,6 +153,7 @@ function build({ key, starter, title, highlight, tests = [], call: sample = '', 
       el('p', { class: 'pg-hint', id: `pg-hint-${n}` }, 'Ctrl+Enter runs. Tab indents; press Esc, then Tab, to leave the editor.')));
   return {
     node,
+    get value() { return editor.value; },
     setRange: editor.setRange,
     focus: editor.focus,
     run: () => { runBtn.focus({ preventScroll: true }); return run(); },
