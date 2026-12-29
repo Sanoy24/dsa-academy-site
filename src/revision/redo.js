@@ -59,6 +59,13 @@ export function doneToday(state, problems, now = Date.now()) {
   return { count, pattern };
 }
 
+/** Redos of the last `days` days, and how many were solved without help. */
+export function redoScore(state, now = Date.now(), days = 30) {
+  const from = dayStart(now, 1 - days);
+  const log = Object.values(state.chapters).flatMap((r) => Object.values(r.redos ?? {})).flatMap((r) => r.log).filter((x) => x.at >= from);
+  return { alone: log.filter((x) => x.help === 'none').length, total: log.length };
+}
+
 /**
  * The next `n` redos due at `now`: the most overdue first, but not the same pattern twice in a row
  * while another pattern is waiting.

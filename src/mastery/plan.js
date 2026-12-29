@@ -3,6 +3,7 @@
 // the latest results every time and never goes stale.
 
 import { DAILY, GAPS, pickRedos } from '../revision/redo.js';
+import { isDue } from '../revision/srs.js';
 
 const CARD_MINUTES = 10;
 const COST = { fix: 30, resolve: 20, learn: 50, recall: 15, drill: 10, redo: 15 };
@@ -100,4 +101,50 @@ export function buildPlan(report, { weeks, days, minutes }, today = new Date()) 
     weeks: Array.from({ length: weeks }, (_, w) => ({ sessions: sessions.filter((s) => s.week === w).map(({ date, tasks }) => ({ date, tasks })) })),
     left: queue.length - next,
   };
+}
+
+/** Time choices for the Today list, in minutes. */
+export const TODAY_MINUTES = [20, 45, 90];
+const TODAY_REDO = 15, TODAY_TEST = 30, NEW_WORK = 20, SHORTEST = 10, WEEK = 7 * 86_400_000;
+
+/**
+ * The list for one sitting: redos, then due flashcards, then a weekly timed round, then new work
+ * with whatever time is left. Made fresh from today, so nothing in it is ever "late".
+ * @param {ReturnType<import('./analysis.js').analyze>} report
+ * @param {{ state: import('../core/progress.js').State, minutes: number, doneRedos: { count: number, pattern: string }, now?: number }} input
+ * @returns {(Task & { kind: Task['kind']|'exam', verb?: string, redos?: number })[]}
+ */
+export function buildToday(report, { state, minutes, doneRedos, now = Date.now() }) {
+  const records = Object.entries(state.chapters);
+  const first = report.chapters[0];
+  if (!report.sessions.length && !records.some(([, r]) => r.visitedAt)) return [{ kind: 'learn', chapter: first.id, verb: 'Start', minutes }];
+
+  const tasks = [];
+  let left = minutes;
+  const add = (task) => { tasks.push(task); left -= task.minutes; };
+
+  // Redos come first, but a longer sitting keeps room for new work. The limit is for the whole day.
+  const room = minutes >= NEW_WORK + TODAY_REDO * 2 ? minutes - NEW_WORK : TODAY_REDO;
+  const n = Math.min(DAILY, Math.floor(room / TODAY_REDO)) - doneRedos.count;
+  const redos = n > 0 ? pickRedos(report.redos, { now, n, after: doneRedos.pattern }) : [];
+  if (redos.length) add({ kind: 'redo', redos: redos.length, detail: redos.map((x) => x.title).join(', '), minutes: redos.length * TODAY_REDO });
+
+  // Cards: those due, or new ones from a chapter that was opened and never reviewed.
+  const due = records.flatMap(([, r]) => Object.values(r.cards ?? {})).filter((c) => isDue(c, now)).length;
+  const unseen = report.chapters.some((f) => f.status !== 'none' && !f.cards);
+  const cardTime = Math.min(CARD_MINUTES, left, due > 10 || (due && unseen) ? CARD_MINUTES : 5);
+  if ((due || unseen) && cardTime >= 5) add({ kind: 'cards', minutes: cardTime });
+
+  // A timed round once a week, when there is something to be timed on and the sitting can hold it.
+  const ready = report.chapters.some((f) => f.status === 'mastered') || report.chapters.reduce((a, f) => a + f.solved, 0) >= 3;
+  if (ready && left >= TODAY_TEST && !report.sessions.some((s) => now - s.at < WEEK)) add({ kind: 'test', minutes: TODAY_TEST });
+
+  if (left >= SHORTEST) {
+    const open = report.chapters.filter((f) => f.status !== 'mastered');
+    const last = open.find((f) => f.id === state.last);
+    const next = last ?? open.find((f) => f.label === 'essential') ?? open[0];
+    if (next) add({ kind: 'learn', chapter: next.id, verb: next.status === 'started' ? 'Continue' : 'Study', minutes: left });
+    else add({ kind: state.chapters['final-exam']?.quiz.answers.written ? 'mixed' : 'exam', minutes: left });
+  }
+  return tasks;
 }

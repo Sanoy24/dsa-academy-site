@@ -4,7 +4,8 @@
 import { el, icon } from '../core/dom.js';
 import { confirmButton, copyButton, levelBadge, LEVELS, meter, sectionHead, statusIcon, toast } from '../ui/kit.js';
 import { progress, MASTERY_THRESHOLD } from '../core/progress.js';
-import { clearPositions, continueOnClick, getPosition } from '../core/position.js';
+import { clearPositions } from '../core/position.js';
+import { renderToday } from '../mastery/plan-view.js';
 import { syncStatus, onSyncStatus } from '../core/sync.js';
 import { replaceCode } from '../core/code-store.js';
 import { setStats, statsHere, statsOn } from '../core/stats.js';
@@ -59,28 +60,12 @@ function build() {
         ? `${plural(d.mastered.length, 'chapter')} mastered of ${lessons.length}, ${d.started.length} in progress.${d.streak.current ? ` A ${d.streak.current}-day streak.` : ''}`
         : 'Nothing recorded yet. Progress appears here as you read, answer questions and solve problems.'),
       progress.persistent ? null : el('p', { class: 'warn-line', role: 'note' }, 'This browser is not saving data for this page, so progress lasts only until you close it. Export a backup below before you leave.')),
-    continueCard(d),
+    renderToday(),
     figures(d),
     courseMapSection(),
     topics(d),
     problemStats(d),
   ];
-}
-
-function continueCard(d) {
-  const last = d.st.last && d.st.last !== 'dashboard' ? d.st.last : null;
-  const firstOpen = lessons.find((c) => c.content && progress.status(c.id) !== 'mastered');
-  const target = chapterById.has(last) && progress.status(last) !== 'mastered' ? last : firstOpen?.id ?? 'final-exam';
-  const m = meta(target);
-  const read = progress.readFraction(target);
-  const place = getPosition(target);
-  return el('a', { class: 'continue', href: `#${target}`, onclick: continueOnClick(target) },
-    el('span', { class: 'label' }, place ? 'Where you left off' : d.ids.length ? 'Continue' : 'Start here'),
-    el('span', { class: 'continue-title' }, `${m.num}. ${m.title}`),
-    place ? el('span', { class: 'continue-place' }, 'Continue at ', el('em', {}, place.title)) : null,
-    el('span', { class: 'continue-meta' }, read ? `${Math.round(read * 100)}% read · ${progress.quizScore(target).correct} of ${progress.quizScore(target).total} questions correct` : m.blurb),
-    read ? meter(read, { label: 'Share of chapter read' }) : null,
-    el('span', { class: 'continue-arrow', 'aria-hidden': 'true' }, icon('arrow')));
 }
 
 function figures(d) {

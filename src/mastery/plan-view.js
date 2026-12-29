@@ -4,7 +4,11 @@ import { disclosure, segmented } from '../ui/kit.js';
 import { storage } from '../core/storage.js';
 import { chapterById } from '../data/curriculum.js';
 import { openTab } from '../views/revision.js';
-import { buildPlan } from './plan.js';
+import { buildPlan, buildToday, TODAY_MINUTES } from './plan.js';
+import { progress } from '../core/progress.js';
+import { continueOnClick, getPosition } from '../core/position.js';
+import { doneToday, redoScore } from '../revision/redo.js';
+import { PROBLEMS } from '../views/practice.js';
 import { currentReport } from './report.js';
 import { masteryPage } from './page.js';
 
@@ -25,6 +29,7 @@ const WORDS = {
   drill: ['Pattern recognition round', () => '#pattern-drill'],
   test: ['Timed assessment', () => '#timed-assessments'],
   mixed: ['Mixed challenge set', () => '#mixed-challenges'],
+  exam: ['Take the final exam', () => '#final-exam'],
 };
 
 const day = (d) => d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -37,6 +42,53 @@ function task(t) {
     el('div', {},
       el('a', { href: href(t), onclick: tab ? () => openTab(tab) : null }, chapter ? `${verb}: ${chapter.num}. ${chapter.title}` : verb),
       t.detail ? el('span', { class: 'topic-detail' }, t.detail) : null));
+}
+
+/** Fewer redos than this say nothing about memory yet. */
+const SCORE_FROM = 5;
+const TODAY_KEY = 'dsa.today.v1';
+
+function todayTask(t) {
+  const [verb, href, tab] = WORDS[t.kind];
+  const chapter = t.chapter ? chapterById.get(t.chapter) : null;
+  const place = chapter ? getPosition(chapter.id) : null;
+  const read = chapter ? progress.readFraction(chapter.id) : 0;
+  const words = t.kind === 'redo' ? `Redo ${t.redos === 1 ? 'a solved problem' : `${t.redos} solved problems`}` : t.kind === 'cards' ? 'Review flashcards' : verb;
+  const detail = chapter
+    ? (place ? `from ${place.title}` : read ? `${Math.round(read * 100)}% read` : chapter.blurb)
+    : t.detail ?? { cards: 'answer from memory first', test: 'your weekly round against the clock', mixed: 'problems from across the course', exam: 'every lesson is mastered' }[t.kind];
+  const click = chapter ? continueOnClick(chapter.id) : tab ? () => openTab(tab) : null;
+  return el('li', {},
+    el('span', { class: 'plan-min mono' }, `${t.minutes} min`),
+    el('div', {},
+      el('a', { href: href(t), onclick: click }, chapter ? `${t.verb}: ${chapter.num}. ${chapter.title}` : words),
+      detail ? el('span', { class: 'topic-detail' }, detail) : null));
+}
+
+/** The first thing on the dashboard: how long the reader has, and what to do with it. */
+export function renderToday() {
+  const saved = storage.get(TODAY_KEY, {})?.minutes;
+  let minutes = TODAY_MINUTES.includes(saved) ? saved : 45;
+  const list = el('ul', { class: 'plan-tasks' });
+  const report = currentReport();
+  const doneRedos = doneToday(progress.state, PROBLEMS);
+  const draw = () => list.replaceChildren(...buildToday(report, { state: progress.state, minutes, doneRedos }).map(todayTask));
+  draw();
+
+  const fresh = !report.sessions.length && !Object.values(progress.state.chapters).some((r) => r.visitedAt);
+  const score = redoScore(progress.state);
+  return el('section', { class: 'today', 'aria-label': 'What to do today' },
+    el('div', { class: 'today-head' },
+      el('h2', { class: 'label' }, 'Today'),
+      fresh ? null : segmented({
+        label: 'Time you have', value: minutes,
+        options: TODAY_MINUTES.map((v) => ({ value: v, label: `${v} min` })),
+        onChange: (v) => { minutes = Number(v); storage.set(TODAY_KEY, { minutes }); draw(); },
+      })),
+    list,
+    score.total < SCORE_FROM ? null : el('p', { class: 'today-score' },
+      el('strong', { class: 'mono' }, `${Math.round((score.alone / score.total) * 100)}%`),
+      ` of redos solved without help in the last 30 days (${score.alone} of ${score.total}).`));
 }
 
 export function renderPlan() {

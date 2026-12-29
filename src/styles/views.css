@@ -221,16 +221,13 @@
 .dashboard { max-width: var(--wide); }
 .dashboard .section-note, .dashboard .backup-import { max-width: var(--column); }
 .warn-line { font: 400 var(--ui-sm)/1.5 var(--font-ui); color: var(--advanced); background: var(--advanced-soft); padding: var(--space-3) var(--space-4); border-radius: var(--radius-2); }
-.continue { position: relative; display: grid; gap: var(--space-2); padding: var(--space-5) var(--space-8) var(--space-5) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-3); text-decoration: none; color: var(--ink); transition: border-color var(--dur) var(--ease); }
-.continue:hover { border-color: var(--accent); }
-.continue .label { color: var(--accent); }
-.continue-title { font: 700 1.5rem/1.2 var(--font-ui); letter-spacing: -.01em; }
-.continue-place { font: 400 var(--ui-md)/1.45 var(--font-ui); color: var(--ink-2); }
-.continue-meta { font: 400 var(--ui-sm)/1.5 var(--font-ui); color: var(--muted); }
-.continue .meter { max-width: 320px; margin-top: 4px; }
-.continue-arrow { position: absolute; right: var(--space-5); top: 50%; margin-top: -12px; color: var(--muted); transition: transform var(--dur) var(--ease), color var(--dur) var(--ease); }
-.continue-arrow svg { width: 24px; height: 24px; display: block; }
-.continue:hover .continue-arrow { transform: translateX(4px); color: var(--accent); }
+.today { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-3); }
+.today-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.today-head h2 { margin: 0; color: var(--accent); }
+.today .plan-tasks { gap: var(--space-4); }
+.today .plan-tasks li { font-size: var(--ui-md); }
+.today-score { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); font: 400 var(--ui-sm)/1.5 var(--font-ui); color: var(--muted); }
+.today-score strong { color: var(--ink); }
 .dash-section { margin-top: var(--space-8); }
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: var(--space-7); }
 .figure-stat { display: grid; gap: 4px; align-content: start; padding: var(--space-5) var(--space-4); }
