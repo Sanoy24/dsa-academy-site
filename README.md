@@ -111,7 +111,7 @@ To work on the code with an agent, see [AGENTS.md](AGENTS.md).
 
 ## Privacy
 
-Progress is saved in your browser, and **Progress → Backup** moves it to another device. The site counts visits anonymously with [GoatCounter](https://www.goatcounter.com), without cookies. [`src/core/stats.js`](src/core/stats.js) holds everything that is sent, and the [Progress page](https://sanoy24.github.io/dsa-academy-site/dashboard/) has a switch to turn it off.
+Progress is saved in your browser, and **Progress → Backup** moves it to another device. The site counts visits anonymously with [GoatCounter](https://www.goatcounter.com), without cookies. [`src/core/stats.js`](src/core/stats.js) holds everything that is sent, and the [Progress page](https://sanoy24.github.io/dsa-academy-site/dashboard/) has a switch to turn it off. The star count in the top bar is loaded from GitHub's public API, at most once an hour.
 
 ## Support
 

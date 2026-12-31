@@ -43,6 +43,23 @@
 
 /* Contents panel (below the rail's width): the same list in a drawer from the right. */
 .bar-contents[hidden] { display: none; }
+/* GitHub stars: in the bar, or at the head of the course drawer at the widths where the bar is full. */
+.star-link { gap: 5px; padding: 0 var(--space-2); text-decoration: none; }
+.star-link svg { width: 19px; height: 19px; flex: none; color: var(--ink); }
+.star-link svg + svg { width: 14px; height: 14px; margin-left: 2px; color: inherit; transition: fill var(--dur) var(--ease), color var(--dur) var(--ease); }
+.star-link:is(:hover, :focus-visible) svg + svg { fill: var(--mark); color: var(--mark); }
+.star-count { font-size: var(--ui-xs); font-variant-numeric: tabular-nums; }
+.bar .star-link { position: relative; margin-left: var(--space-2); }
+.bar .star-link::before { content: ""; position: absolute; left: calc(-1 * var(--space-2)); height: 18px; border-left: 1px solid var(--line); }   /* sets it apart from the course's own links */
+.star-count[hidden] { display: none; }
+.drawer-head .star-link { display: none; }
+@media (min-width: 900px) and (max-width: 1099px) { .bar-row { gap: var(--space-2); } }
+@media (max-width: 720px), (min-width: 900px) and (max-width: 1099px) {
+  .bar .star-link { display: none; }
+  .drawer-head .star-link { display: inline-flex; min-height: 44px; }
+  .drawer-head:has(.star-link) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .drawer-head .star-link + .btn { grid-column: 3; }
+}
 .drawer.is-right .drawer-panel { left: auto; right: 0; width: min(340px, 90vw); border-right: 0; border-left: 1px solid var(--line); transform: translateX(100%); padding-left: 0; padding-right: env(safe-area-inset-right, 0px); }
 .drawer.is-right.open .drawer-panel { transform: none; }
 /* Scratchpad: an empty editor in the same kind of panel, on every page. */
