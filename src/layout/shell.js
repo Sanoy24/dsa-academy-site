@@ -1,10 +1,11 @@
-// App shell: a quiet top bar (course menu, brand, current page, progress, theme) with a
+// App shell: a quiet top bar (course menu, brand, current page, progress, GitHub stars, theme) with a
 // reading-progress hairline, a slide-in course drawer (course map) and, on chapter pages, a
 // contents panel once the chapter's own Contents list has scrolled away.
 import { el, svg, icon } from '../core/dom.js';
 import { courseMap, filterCourseMap, courseCounts } from './sidebar.js';
 import { progress } from '../core/progress.js';
 import { createDrawer } from './drawer.js';
+import { starLink } from './star.js';
 import { createScratchpad } from '../playground/scratchpad.js';
 
 function logo() {
@@ -37,6 +38,7 @@ export function createShell({ themeButton }) {
       contentsBtn,
       scratch.button,
       progressLink,
+      starLink(),
       themeButton),
     el('div', { class: 'bar-progress', 'aria-hidden': 'true' }, bar_progress));
 
@@ -45,7 +47,7 @@ export function createShell({ themeButton }) {
   const sub = el('span', { class: 'drawer-sub' });
   const closeBtn = el('button', { class: 'btn btn-quiet btn-icon', type: 'button', 'aria-label': 'Close course menu' }, icon('close'));
   const panel = el('div', { class: 'drawer-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Course' },
-    el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Course'), sub, closeBtn),
+    el('div', { class: 'drawer-head' }, el('span', { class: 'drawer-title' }, 'Course'), sub, starLink(), closeBtn),
     drawerModes,
     el('label', { class: 'dl-search-wrap' }, icon('search'), search),
     listHost);
