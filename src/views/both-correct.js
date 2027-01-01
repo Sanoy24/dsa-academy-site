@@ -149,7 +149,7 @@ export function bothCorrectArticle() {
     el('div', { id: 'bc-lang', class: 'bc-switch' }),
     el('div', { class: 'bc-pair', 'data-lang': 'js' }, panel('Program A', SLOW), panel('Program B', FAST)),
     el('div', { class: 'bc-pair', 'data-lang': 'py', hidden: true }, panel('Program A', SLOW_PY, 'python', 'Python'), panel('Program B', FAST_PY, 'python', 'Python'),
-      el('p', { class: 'bc-note' }, 'The same two programs in Python. Below, your browser runs the JavaScript version, because Python would be a 12 MB download first. In Python a shorter list is enough: on our laptop, one million items took Program B half a second, and Program A would need 7 to 10 hours.')),
+      el('p', { class: 'bc-note' }, 'The same two programs in Python. Below, your browser runs the JavaScript version, because Python would be a 12 MB download first. In Python a shorter list is enough: on our laptop, one million items took Program B about half a second or less, and Program A would need 7 to 16 hours, depending on the run.')),
     section('First, the tests', el('div', { id: 'bc-tests' }, el('p', {}, 'Five short lists, and five right answers from each program.'))),
     section('Now give them a long list',
       el('p', {}, 'Tests use short lists. Say you have 10 million accounts, and you want to know whether two of them share a number.'),
