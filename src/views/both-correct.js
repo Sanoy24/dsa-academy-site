@@ -5,7 +5,7 @@ import { el, svg, icon } from '../core/dom.js';
 import { pageHref, site } from '../core/links.js';
 import { countOnce } from '../core/stats.js';
 import { codeBlock } from '../render/code.js';
-import { copyButton } from '../ui/kit.js';
+import { copyButton, segmented } from '../ui/kit.js';
 
 const SLOW = `function hasDuplicate(items) {
   const n = items.length;
@@ -28,16 +28,14 @@ const FAST = `function hasDuplicate(items) {
   }
   return false;
 }`;
-const PYTHON = `# Program A
-def has_duplicate(items):
-    for i in range(len(items)):
-        for j in range(i + 1, len(items)):
+const SLOW_PY = `def has_duplicate(items):
+    n = len(items)
+    for i in range(n):
+        for j in range(i + 1, n):
             if items[i] == items[j]:
                 return True
-    return False
-
-# Program B
-def has_duplicate(items):
+    return False`;
+const FAST_PY = `def has_duplicate(items):
     seen = set()
     for item in items:
         if item in seen:
@@ -148,7 +146,10 @@ export function bothCorrectArticle() {
     el('header', { class: 'page-head' },
       el('h1', { class: 'page-title' }, 'Both programs are correct'),
       el('p', { class: 'dek' }, 'They look for duplicates in a list. They give the same answers and pass the same tests. Ask an AI for one and you could get either.')),
-    el('div', { class: 'bc-pair' }, panel('Program A', SLOW), panel('Program B', FAST)),
+    el('div', { id: 'bc-lang', class: 'bc-switch' }),
+    el('div', { class: 'bc-pair', 'data-lang': 'js' }, panel('Program A', SLOW), panel('Program B', FAST)),
+    el('div', { class: 'bc-pair', 'data-lang': 'py', hidden: true }, panel('Program A', SLOW_PY, 'python', 'Python'), panel('Program B', FAST_PY, 'python', 'Python'),
+      el('p', { class: 'bc-note' }, 'The same two programs in Python. Below, your browser runs the JavaScript version, because Python would be a 12 MB download first. In Python a shorter list is enough: on our laptop, one million items took Program B half a second, and Program A would need 7 to 10 hours.')),
     section('First, the tests', el('div', { id: 'bc-tests' }, el('p', {}, 'Five short lists, and five right answers from each program.'))),
     section('Now give them a long list',
       el('p', {}, 'Tests use short lists. Say you have 10 million accounts, and you want to know whether two of them share a number.'),
@@ -170,10 +171,8 @@ export function bothCorrectArticle() {
         el('li', {}, el('strong', {}, 'How long can the real list get?'), ' For 100 items, Program A is fine. Slow code is only a problem when the data is big enough.')),
       el('p', {}, 'You can learn to see this by reading code, without running it. ', el('a', { href: '#time-complexity' }, 'Start with how to count steps'), ', one of 100 free lessons. No account needed.')),
     el('div', { class: 'bc-notes' },
-      el('details', {}, el('summary', {}, 'The same two programs in Python'), panel('Programs A and B', PYTHON, 'python', 'Python'),
-        el('p', {}, 'Python is slower here, so a shorter list is enough. On our laptop (Python 3.13), one million items took Program B half a second. Program A would need about 8 hours.')),
       el('details', {}, el('summary', {}, 'How the times are worked out'),
-        el('p', {}, 'Your browser runs exactly the code shown above on shuffled lists with no duplicates, which is the longest case for both programs. Program A is timed up to 30,000 items and Program B up to 1 million, and the fastest of several runs counts. Times marked “about” are worked out from those runs: 10 times more items means 100 times more comparisons for Program A. Very long lists run a little slower than that, so Program A would probably take longer than it says here.'),
+        el('p', {}, 'Your browser runs exactly the JavaScript shown above on shuffled lists with no duplicates, which is the longest case for both programs. Program A is timed up to 30,000 items and Program B up to 1 million, and the fastest of several runs counts. Times marked “about” are worked out from those runs: 10 times more items means 100 times more comparisons for Program A. Very long lists run a little slower than that, so Program A would probably take longer than it says here.'),
         el('p', {}, `The count of ${pass} gives each slow solution 8 seconds for all its tests. The script that counts them is public, with the rest of the course's code. Your own times stay in your browser.`))));
 }
 
@@ -270,5 +269,7 @@ export function renderBothCorrect() {
   const node = bothCorrectArticle(), at = (id) => node.querySelector(`#${id}`);
   const stops = [startTests(at('bc-tests')), startRun(at('bc-run'))];
   startWhy(at('bc-why'));
+  const pairs = [...node.querySelectorAll('.bc-pair')];
+  at('bc-lang').append(segmented({ label: 'Language of the code', value: 'js', options: [{ value: 'js', label: 'JavaScript' }, { value: 'py', label: 'Python' }], onChange: (lang) => pairs.forEach((p) => { p.hidden = p.dataset.lang !== lang; }) }));
   return { node, destroy: () => stops.forEach((stop) => stop()) };
 }
