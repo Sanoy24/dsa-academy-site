@@ -6,7 +6,7 @@ chapter: 6
 part: "Foundations"
 label: Essential
 prerequisites: ["how-programs-run","math-foundations"]
-updated: 2026-12-25
+updated: 2027-01-01
 license: "Text: CC BY-NC-SA 4.0. Code: MIT."
 ---
 
@@ -43,6 +43,8 @@ This chapter turns that idea into a method. You will count the steps an algorith
 **Predict:** A function compares every element of a list with every other element. On a list of 1,000 items it takes 2 seconds. Roughly how many seconds will it take on 2,000 items?
 
 **Answer:** 8. **About 8 seconds.** Every-pair work grows with `n²`. Doubling `n` multiplies `n²` by `2² = 4`, so 2 seconds becomes about 8. A single pass over the list would only double (4 seconds). Recognizing this from the code alone is what this chapter teaches.
+
+To watch this happen on your own machine, run both kinds of program on [the page with two correct programs](https://sanoy24.github.io/dsa-academy-site/both-correct/). One of them needs hours.
 
 ## What we measure, and in terms of what
 
