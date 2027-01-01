@@ -49,7 +49,7 @@
      Atkinson Hyperlegible keeps 0/O and 1/l/I apart, which O(1), l and a[0] need on every line. */
   --font-read: "STIX Two Text", "Times New Roman", serif;
   --font-ui: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
-  --font-head: var(--font-ui);
+  --font-head: "DSA Zero", var(--font-ui);   /* headlines: the same face with a plain zero (zero.css) */
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
   --text: 1.1875rem;        /* 19px reading size */
