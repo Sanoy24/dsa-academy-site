@@ -5,9 +5,9 @@ import { chapterById } from '../data/curriculum.js';
 import { pageHref, site } from './links.js';
 
 /** App pages with their own view, besides the chapters. */
-export const PAGES = ['home', 'roadmap', 'dashboard', 'practice', 'revision', 'interview'];
+export const PAGES = ['home', 'roadmap', 'dashboard', 'practice', 'revision', 'interview', 'both-correct'];
 
-/** @typedef {{ view: 'home'|'roadmap'|'chapter'|'dashboard'|'practice'|'revision'|'interview', id: string }} Route */
+/** @typedef {{ view: 'home'|'roadmap'|'chapter'|'dashboard'|'practice'|'revision'|'interview'|'both-correct', id: string }} Route */
 
 /** @returns {Route|null} */
 const routeOf = (id) => PAGES.includes(id) ? { view: id, id } : chapterById.has(id) ? { view: 'chapter', id } : null;
