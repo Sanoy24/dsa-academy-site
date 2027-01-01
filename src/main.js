@@ -14,6 +14,7 @@ import { renderDashboard } from './views/dashboard.js';
 import { renderPractice } from './views/practice.js';
 import { renderRevision } from './views/revision.js';
 import { renderInterview } from './views/interview.js';
+import { renderBothCorrect } from './views/both-correct.js';
 import { MASTERY_VIEWS } from './mastery/index.js';
 import { progress } from './core/progress.js';
 import { takeContinue } from './core/position.js';
@@ -32,6 +33,7 @@ const PAGE_VIEWS = {
   practice: ['Practice', renderPractice],
   revision: ['Revision', renderRevision],
   interview: ['Interview', renderInterview],
+  'both-correct': ['Both programs are correct', renderBothCorrect],
 };
 
 let teardown = null;
